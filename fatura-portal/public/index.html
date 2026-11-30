@@ -3892,17 +3892,35 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       $("bilBas").innerHTML = h; $("bilBit").innerHTML = h; d.textContent = r.donemler.length ? "" : "SGK dönem listesi boş geldi.";
     }, function(er){ VD.bilYuklendi = false; vdSgkHata(er); });
   }
+  /* Paylaşılacak dosya adı: sütun başlığı + satırdaki dönem (örn. 2026/09) — Türkçe karakterler sadeleştirilir */
+  function bilDosyaAdi(baslik, sat){
+    var donem = ""; (sat.hucreler || []).some(function(h){ var m = /\b(\d{4})\s*[\/.\-]\s*(\d{1,2})\b/.exec(h.metin || ""); if (m) { donem = m[1] + "-" + ("0" + m[2]).slice(-2); return true; } return false; });
+    var t = String(baslik || "belge").replace(/[çÇ]/g, "c").replace(/[ğĞ]/g, "g").replace(/[ıİ]/g, "i").replace(/[öÖ]/g, "o").replace(/[şŞ]/g, "s").replace(/[üÜ]/g, "u").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return "sgk-" + (t || "belge") + (donem ? "-" + donem : "") + ".pdf";
+  }
   function bilHtml(r){
     if (!r.satirlar.length) return '<p class="not">Bu dönemde onaylı bildirge bulunamadı.' + (r.hamMetin ? " SGK’nın cevabı: " + esc(r.hamMetin) : "") + '</p>';
     var uygun = r.basliklar.length === r.satirlar[0].hucreler.length;
     return r.satirlar.map(function(sat){
       var alanlar = sat.hucreler.filter(function(c){ return !c.belgeler.length && c.metin; }).map(function(c){ return '<span>' + esc(uygun ? r.basliklar[c.k] : "Alan " + (c.k + 1)) + '</span><span style="color:var(--fg)">' + esc(c.metin) + '</span>'; }).join("");
       var belge = sat.hucreler.filter(function(c){ return c.belgeler.length; }).map(function(c){
-        return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="min-width:6em;font-size:.85rem">' + esc(uygun ? r.basliklar[c.k] : "Belge") + '</b>' + c.belgeler.map(function(b){ return b.var ? '<a class="btn ikincil" style="text-decoration:none;min-height:36px;padding:4px 12px" target="_blank" rel="noopener" href="/api/sgk/belge?mid=' + encodeURIComponent(VD.mid) + '&ix=' + (VD.sgkIx || 0) + '&n=' + sat.n + '&k=' + c.k + '&j=' + b.j + '">' + esc(b.baslik || (b.j === 0 ? "Görüntüle" : b.j === 1 ? "İndir" : "Aç")) + '</a>' : '<span class="not" style="margin:0">(bağlantı yok)</span>'; }).join("") + '</div>';
+        return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="min-width:6em;font-size:.85rem">' + esc(uygun ? r.basliklar[c.k] : "Belge") + '</b>' + c.belgeler.map(function(b){ return b.var ? '<a class="btn ikincil" style="text-decoration:none;min-height:36px;padding:4px 12px" target="_blank" rel="noopener" href="/api/sgk/belge?mid=' + encodeURIComponent(VD.mid) + '&ix=' + (VD.sgkIx || 0) + '&n=' + sat.n + '&k=' + c.k + '&j=' + b.j + '">' + esc(b.baslik || (b.j === 0 ? "Görüntüle" : b.j === 1 ? "İndir" : "Aç")) + '</a>' : '<span class="not" style="margin:0">(bağlantı yok)</span>'; }).join("") + (c.belgeler.some(function(b){ return b.var; }) ? '<button class="k" type="button" data-bbp="' + sat.n + ':' + c.k + ':' + c.belgeler.filter(function(b){ return b.var; })[0].j + '" data-bbad="' + esc(bilDosyaAdi(uygun ? r.basliklar[c.k] : "belge", sat)) + '" style="min-height:36px;padding:4px 12px">↗ Paylaş</button>' : "") + '</div><div class="durum" data-bbd="' + sat.n + ':' + c.k + '"></div>';
       }).join("");
       return '<div class="kayit"><div class="not" style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.84rem">' + alanlar + '</div>' + belge + '</div>';
     }).join("") + (r.ham ? '<details class="alt2 teknik"><summary>Teknik ayrıntı (belge düğmeleri çalışmazsa bunu gönderin)</summary><div class="icerik"><pre id="bilHam" style="white-space:pre-wrap;word-break:break-all;font-size:.7rem;margin:0;max-height:260px;overflow:auto">' + esc("İşlem işlevi (" + ((r.ham.islem && r.ham.islem.dosya) || "bulunamadı") + "):\n" + ((r.ham.islem && r.ham.islem.kaynak) || "") + "\n\nFormlar:\n" + JSON.stringify(r.ham.formlar || []) + "\n\nSatır:\n" + r.ham.satir + "\n\nBetik:\n" + r.ham.betik) + '</pre><button class="k" type="button" id="bilHamKopya">Kopyala</button></div></details>' : "") + (r.onclickOrnek && r.onclickOrnek.length ? '<p class="not" style="font-size:.74rem;word-break:break-all">Belge düğmesi örnekleri: ' + esc(r.onclickOrnek.join(" | ")) + '</p>' : "");
   }
+  /* e-Bildirge belgesini (hizmet listesi, tahakkuk fişi…) PDF olarak telefonun paylaşım menüsüne verir (işe giriş bildirgesindeki gibi) */
+  $("bilSonuc").addEventListener("click", function(e){
+    var b = e.target.closest("[data-bbp]"); if (!b) return;
+    var k = b.getAttribute("data-bbp"), s = k.split(":"), d = document.querySelector('[data-bbd="' + s[0] + ":" + s[1] + '"]') || $("vdSgkDurum"), t0 = Date.now(), ad = b.getAttribute("data-bbad") || "sgk-belge.pdf";
+    b.disabled = true; d.className = "durum"; d.textContent = "Belge SGK’dan alınıyor…";
+    fetch("/api/sgk/belge?mid=" + encodeURIComponent(VD.mid) + "&ix=" + (VD.sgkIx || 0) + "&n=" + s[0] + "&k=" + s[1] + "&j=" + s[2] + "&p=1", { credentials: "same-origin" }).then(function(r){
+      if (!r.ok) return r.text().then(function(m){ throw new Error(m || "Belge alınamadı."); });
+      return r.blob().then(function(bl){ return new File([bl], ad, { type: "application/pdf" }); });
+    }).then(function(dosya){ d.textContent = ""; return pdfVer(dosya, ad.replace(/\.pdf$/, ""), d, Date.now() - t0 < 4000); })
+      .catch(function(er){ if (er && er.name === "AbortError") return; if (!oturumDustu(er)) { d.className = "durum hata"; d.textContent = (er && er.message || "Belge hazırlanamadı.").slice(0, 200); } })
+      .then(function(){ b.disabled = false; });
+  });
   $("bilSonuc").addEventListener("click", function(e){ if (e.target.id !== "bilHamKopya") return; var t = $("bilHam").textContent; try { navigator.clipboard.writeText(t); e.target.textContent = "Kopyalandı"; } catch (x) { var r = document.createRange(); r.selectNodeContents($("bilHam")); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); } });
   $("bilGetir").addEventListener("click", function(){
     var b = this, d = $("vdSgkDurum"); b.disabled = true; d.className = "durum"; d.textContent = "SGK’dan bildirgeler getiriliyor…";

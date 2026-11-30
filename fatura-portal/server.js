@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2026-11-28-328";
+const SURUM = "2026-11-30-329";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -549,7 +549,7 @@ async function api(req, res, yol) {
     if (!depo.yetkili(o, mid)) return duz(403, "Bu mükellef için yetkiniz yok.");
     const an = sgkAnahtar(mid, "ebildirge", sgkIx(q.get("ix"))), x = sgkler.get(an); if (!x || !x.girdi) return duz(409, "Önce SGK e-Bildirge'ye bağlanın (SGK sekmesi).");
     try {
-      sgkKontrol(an, "b"); sgkZamanla(an);
+      sgkKontrol(an, q.get("p") ? "bp" : "b"); sgkZamanla(an); /* görüntüle ve paylaş ayrı sayaç */
       const d = await x.bildirgeBelge(Number(q.get("n")), Number(q.get("k")), Number(q.get("j")));
       gunluk(o, mid, "SGK belgesi açıldı", d.ad);
       res.writeHead(200, Object.assign({}, GUV, { "content-type": d.tur, "content-disposition": (d.satir ? "inline" : "attachment") + "; filename*=UTF-8''" + encodeURIComponent(d.ad), "cache-control": "no-store", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:" }));
