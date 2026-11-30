@@ -2498,7 +2498,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   }
   function mukellefAyarHtml(m){
     if (ROL !== "ofis") return '<div class="duz" data-mid="' + m.id + '" style="display:flex;flex-direction:column;gap:10px"><p class="not" style="margin:0"><b>' + esc(m.ad || "(adsız)") + '</b> · ' + esc(m.vkn) + '</p>' + mukellefBolumler(m, false) + '</div>';
-    return '<details class="kayit" data-mid="' + m.id + '" data-ak="m:' + m.id + '"' + ac("m:" + m.id) + '><summary><span data-ozet>' + esc(m.ad || "(adsız)") + '</span><small data-ozet2>' + esc(m.vkn) + '</small></summary><div class="icerik">' + mukellefBolumler(m, true) + '</div></details>';
+    return '<details class="kayit" data-mid="' + m.id + '" data-ak="m:' + m.id + '"' + ac("m:" + m.id) + '><summary><span data-ozet>' + esc(m.ad || "(adsız)") + '</span><small data-ozet2>' + esc(m.vkn) + '</small></summary><div class="icerik">' + (ayarAcik["m:" + m.id] ? mukellefBolumler(m, true) : "") + '</div></details>'; /* kapalı mükellefin ayrıntıları açılınca çizilir: yüzlerce firmada sayfa şişmesin (telefonda yazı yazmayı geciktiriyordu) */
   }
   /* ---------- GİB’deki eski faturalardan cari + hizmet listesi ---------- */
   var IA = {};
@@ -2707,6 +2707,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var s = $("mAyAraSay"); if (s) s.textContent = q ? n + " mükellef bulundu." : "";
   }
   function cizAyar(){
+    if (aktifSekme !== "ayar") { if ($("ayarIc").firstChild) $("ayarIc").innerHTML = ""; return; } /* Ayarlar yalnız açıkken çizilir; gizliyken yüzlerce alanlı sayfa telefonda klavyeyi yavaşlatıyordu */
     var ofis = ROL === "ofis", h = hesabimHtml();
     if (ofis && PERSONEL) h += '<details class="grup" data-ak="g:m"' + ac("g:m") + '><summary>Mükellefler <small>' + V.mukellefler.length + '</small></summary><div class="icerik">' + mAraHtml() + mAyarListe() + '</div></details>';
     else if (ofis) h += '<details class="grup" data-ak="g:m"' + ac("g:m") + '><summary>Mükellefler <small>' + V.mukellefler.length + '</small></summary><div class="icerik">' + mukellefEkleHtml() + firmaListeHtml() + topluHtml() + mukerrerHtml() + iaTopluHtml() + mAraHtml() + mAyarListe() + '</div></details>' + personelHtml() + htHtml() + duyuruHtml() + yedekHtml() + girisKayitHtml();
@@ -2808,6 +2809,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   }
   $("ayarIc").addEventListener("toggle", function(e){
     var k = e.target.getAttribute && e.target.getAttribute("data-ak"); if (!k) return; ayarAcik[k] = e.target.open;
+    if (e.target.open && /^m:/.test(k)) { var ic0 = e.target.querySelector(":scope > .icerik"), m0 = mBul(k.slice(2)); if (ic0 && m0 && !ic0.firstChild) { ic0.innerHTML = mukellefBolumler(m0, true); sifreleriHazirla(ic0); } }
     if (e.target.open && k === "g:ht") htYukle();
     if (e.target.open && k === "g:dy") duyuruAyarYukle();
     if (e.target.open && /^pf:/.test(k)) { var pid0 = k.slice(3); if (!PROF_GIB[pid0]) { PROF_GIB[pid0] = true; profilGibdenDoldur(pid0, false, true).then(function(){ if (!PROF_SICIL[pid0] && VD.bagli && VD.mid === pid0) { PROF_SICIL[pid0] = true; profilSicilDoldur(pid0, false, true); } }, function(){ if (!PROF_SICIL[pid0] && VD.bagli && VD.mid === pid0) { PROF_SICIL[pid0] = true; profilSicilDoldur(pid0, false, true); } }); } else if (!PROF_SICIL[pid0] && VD.bagli && VD.mid === pid0) { PROF_SICIL[pid0] = true; profilSicilDoldur(pid0, false, true); } }
@@ -4171,7 +4173,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   var EAGRUP = ["yeni", "taslak", "gecmis"], EASON = "yeni";
   function sekme(ad){
     if (ad === "earsiv") ad = EASON;
-    aktifSekme = ad; var grupta = EAGRUP.indexOf(ad) >= 0; if (grupta) EASON = ad;
+    aktifSekme = ad; var grupta = EAGRUP.indexOf(ad) >= 0; if (grupta) EASON = ad; if (V) cizAyar();
     document.querySelectorAll("[data-sayfa]").forEach(function(x){ x.hidden = x.getAttribute("data-sayfa") !== ad; });
     var nav = grupta ? "earsiv" : ad;
     document.querySelectorAll("#sekmeler [data-sekme]").forEach(function(b){ if (b.getAttribute("data-sekme") === nav) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
