@@ -1791,12 +1791,12 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       d.innerHTML = (not || et.hazir) + " (" + kb + " KB). " + (paylasabilir ? '<button class="k" type="button" data-pdf="paylas">Paylaş</button> ' : "") + '<button class="k" type="button" data-pdf="ac">' + et.ac + '</button>';
       d.onclick = function(e){
         var t = e.target.getAttribute && e.target.getAttribute("data-pdf");
-        if (t === "paylas") navigator.share({ files: [dosya], title: baslik }).then(function(){ d.textContent = ""; d.onclick = null; }, function(er){ if (er && er.name === "AbortError") return; ac(); panel("Paylaşım açılamadı, dosya indirildi"); });
+        if (t === "paylas") navigator.share({ files: [dosya] }).then(function(){ d.textContent = ""; d.onclick = null; }, function(er){ if (er && er.name === "AbortError") return; ac(); panel("Paylaşım açılamadı, dosya indirildi"); });
         else if (t === "ac") ac();
       };
     }
     if (paylasabilir && hizli) {
-      return navigator.share({ files: [dosya], title: baslik }).then(function(){ d.textContent = ""; }, function(er){ if (er && er.name === "AbortError") return; panel(); });
+      return navigator.share({ files: [dosya] }).then(function(){ d.textContent = ""; }, function(er){ if (er && er.name === "AbortError") return; panel(); });
     }
     panel();
   }
@@ -1831,8 +1831,9 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   }
   /* Paylaşılan dosyanın adı: önce faturanın kesildiği firmanın ünvanı, sonra fatura numarası (örn. “ALİ VELİ LTD ŞTİ - GIB2026000000012”) */
   function faturaDosyaAdi(unvan, no, uz){
-    var temiz = function(t){ return String(t || "").replace(/[\\/:*?"<>|\r\n\t]+/g, " ").replace(/\s+/g, " ").trim(); }, u = temiz(unvan).slice(0, 70), n = temiz(no).slice(0, 40);
-    var ad = u && n ? u + " - " + n : u || n || "fatura"; return ad + "." + uz;
+    /* Dosya adı yalnız ASCII harf/rakam ve tireden oluşur: Türkçe harf, boşluk ve özel işaretli adlar iPhone’da WhatsApp’a aktarılırken (özellikle logolu faturalarda) ünlemle başarısız olabiliyordu */
+    var temiz = function(t){ return String(t || "").replace(/ç/g, "c").replace(/Ç/g, "C").replace(/ğ/g, "g").replace(/Ğ/g, "G").replace(/ı/g, "i").replace(/İ/g, "I").replace(/ö/g, "o").replace(/Ö/g, "O").replace(/ş/g, "s").replace(/Ş/g, "S").replace(/ü/g, "u").replace(/Ü/g, "U").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }, u = temiz(unvan).slice(0, 40).replace(/-+$/, ""), n = temiz(no).slice(0, 30);
+    var ad = u && n ? u + "-" + n : u || n || "fatura"; return ad + "." + uz;
   }
   function zipIslem(mid, uuid, ad, durumId, adres, ozet, unvan){
     var d = typeof durumId === "string" ? $(durumId) : durumId, t0 = Date.now(), sayac; function goster(m){ d.className = "durum"; d.textContent = "⏳ " + m + "… (" + Math.round((Date.now() - t0) / 1000) + " sn)"; }
