@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2026-11-30-330";
+const SURUM = "2026-12-01-331";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -89,6 +89,17 @@ const markaTemiz = (m) => {
 };
 /* Alıcı T.C. kimlik numarasını vermek istemezse, tutarı bu sınırı aşmayan e-Arşiv faturalarında kimlik alanına 11111111111 yazılır */
 const KIMLIKSIZ_VKN = "11111111111", KIMLIKSIZ_LIMIT = 12000;
+/* VUK 231: fatura işlemden itibaren en geç 7 gün içinde düzenlenir; daha eski tarihle fatura kesilmesine / onaylanmasına izin verilmez */
+const FATURA_SURE_GUN = 7;
+function tarihGunFarki(t) { // "2026-11-20" ya da "20-11-2026" → bugünden kaç gün önce (okunamazsa 0)
+  const x = String(t || ""), a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x) || ((b) => b && [b[0], b[3], b[2], b[1]])(/^(\d{2})[-./](\d{2})[-./](\d{4})$/.exec(x)), y = /^(\d{4})-(\d{2})-(\d{2})$/.exec(gib.trBugunStr());
+  return a && y ? Math.round((Date.UTC(+y[1], y[2] - 1, +y[3]) - Date.UTC(+a[1], a[2] - 1, +a[3])) / 864e5) : 0;
+}
+function gecTarihHata(t) {
+  const g = tarihGunFarki(t); if (g <= FATURA_SURE_GUN) return "";
+  const y = gib.trBugunStr().split("-"), d = new Date(Date.UTC(+y[0], y[1] - 1, +y[2] - FATURA_SURE_GUN)), p = (n) => String(n).padStart(2, "0");
+  return "Fatura tarihi bugünden " + g + " gün önce. Fatura işlemden itibaren en geç " + FATURA_SURE_GUN + " gün içinde düzenlenmelidir; daha eski tarihle kesilemez. Bugün için en eski tarih: " + p(d.getUTCDate()) + "." + p(d.getUTCMonth() + 1) + "." + d.getUTCFullYear() + ".";
+}
 const HIZMET_BIRIM = ["C62", "GRM", "KGM", "TNE", "LTR", "MTR", "MTK", "MTQ", "DAY", "MON", "HUR", "PA", "BX"]; /* hizmetin varsayılan birimi (boş = Adet; konaklamada Gün) */
 const hizmetTemiz = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 100).map((h, i) => ({
   id: String(h.id || "h" + i).slice(0, 40), etiket: String(h.etiket || "").slice(0, 120), ad: String(h.ad || "").slice(0, 150), kdv: Number(h.kdv) >= 0 ? Number(h.kdv) : 20,
@@ -368,6 +379,7 @@ function modelTemiz(g, tam, banka) {
     if (alici.vkn === "2222222222" && !alici.ulke) throw new Error("Yurtdışı alıcıda ülke zorunludur (e-Arşiv ülke alanı boş bırakılamaz); ülkeyi yazın.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih)) tarih = yerel;
     if (tarih > yerel) throw new Error("Fatura tarihi bugünden ileri olamaz.");
+    const gecH = gecTarihHata(tarih); if (gecH) throw new Error(gecH);
   }
   let iade = null;
   if (tip === "IADE") {
@@ -904,6 +916,7 @@ async function api(req, res, yol) {
   if (yol === "/api/sms") return cevap(res, 200, await istemci(m, 8 * 60e3).smsGonder());
   if (yol === "/api/imzala") {
     if (!g.uuid || !/^[A-Za-z0-9]{4,12}$/.test(String(g.kod || "").trim())) return cevap(res, 400, { hata: "SMS kodunu yazın." });
+    const gecH = gecTarihHata(g.tarih); if (gecH) return cevap(res, 400, { hata: gecH + " Taslağı düzenleyip tarihi güncelleyin." });
     const r = await istemci(m).imzala(g.uuid, String(g.kod).trim(), g.oid, g.tarih);
     const kayit = bekleyen.get(g.uuid) && bekleyen.get(g.uuid).mukellefId === m.id ? bekleyen.get(g.uuid) : null;
     if (kayit) { kayit.durum = "Onaylandı"; kayit.onayZamani = new Date().toISOString(); m.gecmis.push(kayit); if (m.gecmis.length > 2000) m.gecmis.shift(); bekleyen.delete(g.uuid); depo.kaydet(mid); }

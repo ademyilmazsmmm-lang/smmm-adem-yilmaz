@@ -1034,7 +1034,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function gecUyariMetni(iso){
     var g = gunFarki(iso); if (g <= FATURA_SURE) return "";
     var b = bugunStr().split("-"), d = new Date(Date.UTC(+b[0], b[1] - 1, +b[2] - FATURA_SURE)), p2 = function(n){ return String(n).padStart(2, "0"); };
-    return "⚠ Fatura tarihi bugünden " + g + " gün önce. Fatura, işlemden itibaren en geç " + FATURA_SURE + " gün içinde düzenlenmelidir; geç düzenlenirse ceza uygulanır. Bugün için en eski tarih: " + p2(d.getUTCDate()) + "." + p2(d.getUTCMonth() + 1) + "." + d.getUTCFullYear() + ".";
+    return "⛔ Fatura tarihi bugünden " + g + " gün önce. Fatura, işlemden itibaren en geç " + FATURA_SURE + " gün içinde düzenlenmelidir; daha eski tarihle kesilemez. Bugün için en eski tarih: " + p2(d.getUTCDate()) + "." + p2(d.getUTCMonth() + 1) + "." + d.getUTCFullYear() + ".";
   }
   function tarihUyariYaz(){ var m = gecUyariMetni($("tarih").value), e = $("tarihUyari"); if (!e) return; e.hidden = !m; e.textContent = m; }
   function bugunStr(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -1284,7 +1284,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     if (!g.mukellefId) eksik.push("mükellef");
     if (!g.aliciUnvan) eksik.push("alıcı unvanı");
     if (!/^\d{10,11}$/.test(g.aliciVkn)) eksik.push("alıcı VKN/TCKN (10 ya da 11 hane)");
-    if (!g.tarih) eksik.push("fatura tarihi");
+    if (!g.tarih) eksik.push("fatura tarihi"); else if (gunFarki(g.tarih) > FATURA_SURE) eksik.push("fatura tarihi en fazla " + FATURA_SURE + " gün öncesi olabilir");
     if (g.para !== "TRY" && !(g.kur > 0)) eksik.push("döviz kuru");
     if (g.tip === "IADE") {
       if (!g.iadeNo) eksik.push("iade edilen fatura numarası");
@@ -1357,7 +1357,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function taslakOlustur(){
     var g = girdi(), t = sonHesap && sonHesap.toplam, dz = F.duzenle;
     if (dz && dz.mid !== mSec) { alert("Düzenlenen taslak başka bir mükellefe ait. “Düzenlemeden vazgeç”e basın ya da ilgili mükellefi seçin."); return; }
-    var ozet = g.aliciUnvan + " (" + g.aliciVkn + ")\n" + g.kalemler.length + " satır" + (t ? " — ödenecek " + fmt(t.odenecek) + " " + PARASEM[g.para] : "") + (gecUyariMetni(g.tarih) ? "\n\n" + gecUyariMetni(g.tarih) + "\nYine de devam edilsin mi?" : "");
+    if (gecUyariMetni(g.tarih)) { alert(gecUyariMetni(g.tarih)); return; }
+    var ozet = g.aliciUnvan + " (" + g.aliciVkn + ")\n" + g.kalemler.length + " satır" + (t ? " — ödenecek " + fmt(t.odenecek) + " " + PARASEM[g.para] : "");
     if (!confirm(dz ? "Taslak güncellensin mi?\n\n" + ozet + "\n\nYeni taslak oluşturulacak ve eski taslak" + (dz.belgeNo ? " (" + dz.belgeNo + ")" : "") + " silinecek." : "GİB’de taslak oluşturulsun mu?\n\n" + ozet)) return;
     yurut($("devam"), function(){ durum(dz ? "Taslak güncelleniyor…" : "Taslak oluşturuluyor…"); return api("/api/taslak", "POST", g).then(function(r){
       if (!dz) return r; /* düzenleme: önce yeni taslak oluştu; eskisi şimdi silinir (yeni oluşmadan eskiyi silmeyiz: hata olursa hiçbir şey kaybolmaz) */
@@ -1386,7 +1387,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var od = $("onayDurum"); od.className = "durum"; od.textContent = "";
     $("onayPanel").hidden = false; $("onayPanel").scrollIntoView({ block: "start" }); /* anında: kaydırma animasyonu sürerken dokunuşlar kutuya ulaşmaz */
     var gu = gecUyariMetni(tarihIso(x.tarih));
-    if (!confirm((gu ? gu + "\n\n" : "") + "Onay için mükellefin telefonuna SMS kodu gönderilsin mi?\n\n" + x.alici + " — " + x.belgeNo)) { onayKapat(); return; }
+    if (gu) { alert(gu + "\n\nBu taslak onaylanamaz. “Düzenle” ile tarihini güncelleyip yeni taslak oluşturun."); onayKapat(); return; }
+    if (!confirm("Onay için mükellefin telefonuna SMS kodu gönderilsin mi?\n\n" + x.alici + " — " + x.belgeNo)) { onayKapat(); return; }
     smsGonder();
   }
   $("smsTekrar").addEventListener("click", smsGonder);
