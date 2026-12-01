@@ -1774,6 +1774,24 @@
   ]
 }
   </script>
+  <style>
+      .sdizin{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;align-items:start;}
+      @media(max-width:900px){.sdizin{grid-template-columns:repeat(2,1fr);}}
+      @media(max-width:600px){.sdizin{grid-template-columns:1fr;gap:12px;}}
+      .sdizin-grp{background:#fff;border:1px solid #eef1f6;border-top:3px solid var(--gold,#d4af5a);border-radius:16px;padding:6px 24px 10px;box-shadow:0 4px 20px rgba(15,33,55,.06);}
+      .sdizin-grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;}
+      .sdizin-grp summary::-webkit-details-marker{display:none;}
+      .sdizin-t{display:flex;align-items:center;gap:12px;font-family:'Poppins','DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-900,#0f1e35);}
+      .sdizin-ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--navy-mid,#1a3052),var(--navy-950,#081222));color:var(--gold-light,#f0dfa8);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+      .sdizin-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+      .sdizin-n{font-size:.75rem;font-weight:700;color:var(--gold-dark,#b8943f);background:rgba(212,175,90,.14);border-radius:999px;padding:3px 10px;}
+      .sdizin-grp[open] summary{border-bottom:1px solid #eef1f6;margin-bottom:6px;}
+      .sdizin-grp ul{list-style:none;margin:0;padding:0;}
+      .sdizin-grp li a{display:block;padding:7px 0;color:var(--muted,#5c7086);font-size:.9rem;text-decoration:none;transition:.2s;}
+      .sdizin-grp li a strong{color:var(--navy-900,#0f1e35);}
+      .sdizin-grp li a:hover{color:var(--navy-900,#0f1e35);padding-left:6px;}
+      .sdizin-more{text-align:center;margin:28px 0 0;}
+  </style>
 </head>
 
 <body>
@@ -2383,338 +2401,125 @@
 
         <h2>Rehberler</h2>
 
-        <p class="subtitle">Sektörünüze özel mevzuat rehberleri ve pratik bilgiler.</p>
+        <p class="subtitle">Şirket kuruluşundan vergi, SGK ve ihracata kadar mevzuat rehberleri ve pratik bilgiler.</p>
 
         <div class="gold-rule"></div>
 
       </div>
 
-      <div class="pratik-grid">
-
-        <a class="pratik-link reveal reveal-delay-1" href="konut-kdv-oranlari.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-
-          </div>
-
-          Konut Teslimlerinde KDV Oranları
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="emeklilik.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-
-          </div>
-
-          Ne Zaman Emekli Olurum?
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="il.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-
-          </div>
-
-          Hizmet Verdiğimiz Bölgeler
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="diyetisyen.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-
-          </div>
-
-          Diyetisyen ve SMHB Ruhsat Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="fitness.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-
-          </div>
-
-          Antrenör ve Sporcular için Vergi Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="airbnb.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"></path><path d="M9 21V12h6v9"></path></svg>
-
-          </div>
-
-          Airbnb ve Kısa Dönem Kiralama Vergisi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="genc-girisimci-istisnasi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-
-          </div>
-
-          Genç Girişimci Kazanç İstisnası Nedir?
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="hizmet-ihracati-istisnasi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-
-          </div>
-
-          Yurt Dışı Hizmet İhracatı İstisnası
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="sahis-mi-limited-mi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-
-          </div>
-
-          Şahıs Şirketi mi Limited Şirket mi?
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="yapilandirma.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
-
-          </div>
-
-          Vergi Borçları Yapılandırma Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="2026-had.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-
-          </div>
-
-          2026 Defter Tutma Hadleri
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="galeri-yetki-belgesi-ozel-matrahli-arac-satisi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm14 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM5 17V9l2-5h10l2 5v8"></path></svg>
-
-          </div>
-
-          Oto Galeri Yetki Belgesi Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="vergiacilis.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-
-          </div>
-
-          Yeni Mükellef Rehberi: Şirket Açarken Bilmeniz Gerekenler
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="kooperatif.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>
-
-          </div>
-
-          Kooperatif Kuruluşu Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="sskbagkur.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"></path></svg>
-
-          </div>
-
-          Şirket Ortaklarında Sigortalılık Statüsü
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="gv20b.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3H8l-2 4h12z"></path><circle cx="12" cy="14" r="3"></circle></svg>
-
-          </div>
-
-          Sosyal İçerik Üreticiliğinde GVK 20/B İstisnası ve Bağ-Kur
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="gmsi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
-
-          </div>
-
-          GMSİ Rehberi: Kira Geliri ve Değer Artış Kazancı
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="taksi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="1" y="9" width="22" height="9" rx="2"></rect><circle cx="7" cy="20" r="2"></circle><circle cx="17" cy="20" r="2"></circle><path d="M4 9l2-5h12l2 5"></path></svg>
-
-          </div>
-
-          Taksiciler için 2026 Vergi Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="motor-kurye-muhasebesi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 18h6M15 6h2l3 5v4h-3M4 18l3-9h5l3 6"></path></svg>
-
-          </div>
-
-          Motor Kurye Muhasebesi: Esnaf Kurye ve Bağ-Kur
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-3" href="dijital-profesyoneller.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"></path></svg>
-
-          </div>
-
-          Dijital Profesyoneller için %100 Hizmet İhracatı Teşviki
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="mikro-ihracat.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3H8L4 7h16l-4-4z"></path><path d="M2 12h20"></path></svg>
-
-          </div>
-
-          Etsy, Amazon, Shopify Satıcıları için Mikro İhracat ve %0 KDV
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="pazaryeri-muhasebesi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"></path><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"></path><path d="M9 21V13h6v8"></path></svg>
-
-          </div>
-
-          Trendyol, Hepsiburada, N11 Satıcıları için Pazaryeri Muhasebesi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-3" href="eczane-muhasebesi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"></path><path d="M9 21v-6h6v6"></path><path d="M12 3v6M9 6h6"></path></svg>
-
-          </div>
-
-          Eczane Muhasebesi ve Açılışı
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="sektorlere-ozel-muhasebe.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-
-          </div>
-
-          Sektöre Özel Muhasebe Rehberleri (29 Sektör)
-
-        </a>
+      <div class="sdizin reveal">
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"></path><path d="M9 21v-6h6v6"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></span>Şirket Kuruluşu ve Mükellefiyet</span><span class="sdizin-n">10</span></summary>
+        <ul>
+          <li><a href="hangi-sirket-turu-uygun.html">Hangi Şirket Türü Size Daha Uygun?</a></li>
+          <li><a href="kurulus.html">Şahıs Şirketi Kurulum Rehberi</a></li>
+          <li><a href="limited-sirket-kurulus.html">Limited Şirket Kuruluşu</a></li>
+          <li><a href="anonim-sirket-kurulus.html">Anonim Şirket Kuruluşu</a></li>
+          <li><a href="sahis-mi-limited-mi.html">Şahıs Şirketi mi Limited mi?</a></li>
+          <li><a href="vergiacilis.html">Yeni Mükellef Rehberi</a></li>
+          <li><a href="genc.html">Genç Girişimci Teşviki</a></li>
+          <li><a href="genc-girisimci-istisnasi.html">Genç Girişimci Kazanç İstisnası</a></li>
+          <li><a href="basit-usulden-gercek-usule-gecis.html">Basit Usulden Gerçek Usule Geçiş</a></li>
+          <li><a href="kooperatif.html">Kooperatif Kuruluşu Rehberi</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>Vergi, Beyan ve Kira Geliri</span><span class="sdizin-n">13</span></summary>
+        <ul>
+          <li><a href="gmsi.html">GMSİ: Kira Geliri ve Değer Artış Kazancı</a></li>
+          <li><a href="gmsi2025.html">Mart 2027 Gelir Vergisi Beyan Rehberi</a></li>
+          <li><a href="2025-kira-geliri-beyan-rehberi.html">Kira Geliri Beyan Rehberi</a></li>
+          <li><a href="2025gmsi.html">Konut Kira Geliri İstisnası</a></li>
+          <li><a href="kdv-oranlari-uygulama.html">KDV Oranları ve Uygulamaları</a></li>
+          <li><a href="konut-kdv-oranlari.html">Konut Teslimlerinde KDV Oranları</a></li>
+          <li><a href="kat-karsiligi-daire-satisi-5-yil-kurali.html">Kat Karşılığı Daire Satışı ve 5 Yıl Kuralı</a></li>
+          <li><a href="kdv-iade-rehberi.html">KDV İade ve Mahsup Rehberi</a></li>
+          <li><a href="gider.html">Hangi Harcamalar Gider Yazılır?</a></li>
+          <li><a href="gider-pusulasi.html">Gider Pusulası Nedir?</a></li>
+          <li><a href="vergi-tur-kodlari.html">Vergi Türü Kodları</a></li>
+          <li><a href="yapilandirma.html">Vergi Borçları Yapılandırma</a></li>
+          <li><a href="tecil-hesaplama.html">Tecil ve Taksitlendirme Hesaplama</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg></span>E-Dönüşüm, E-Ticaret ve İhracat</span><span class="sdizin-n">11</span></summary>
+        <ul>
+          <li><a href="e-fatura-rehberi.html">E-Fatura ve E-Arşiv Rehberi</a></li>
+          <li><a href="pazaryeri-muhasebesi.html">Trendyol, Hepsiburada Muhasebesi</a></li>
+          <li><a href="eticaret.html">E-Ticaret ve Pazaryeri Muhasebesi</a></li>
+          <li><a href="eticaret1.html">E-Ticaret Mali Müşavirlik Hizmeti</a></li>
+          <li><a href="mikro-ihracat.html">Mikro İhracat ve %0 KDV (Etsy, Amazon)</a></li>
+          <li><a href="ihrac-kayitli-satislar-rehberi.html">İhraç Kayıtlı Satışlar Rehberi</a></li>
+          <li><a href="hizmet-ihracati-istisnasi.html">Yurt Dışı Hizmet İhracatı İstisnası</a></li>
+          <li><a href="hizmet-ihraci.html">Yurt Dışına Hizmet Verenlere Vergi Avantajı</a></li>
+          <li><a href="rehber.html">%100 Hizmet İhracatı İndirimi</a></li>
+          <li><a href="yazilim-ihracatinda-vergi-istisnalari.html">Yazılım ve Bilişim İhracatı</a></li>
+          <li><a href="dijital-profesyoneller.html">Dijital Profesyoneller için Teşvik</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>SGK, Bağ-Kur ve Emeklilik</span><span class="sdizin-n">10</span></summary>
+        <ul>
+          <li><a href="emeklilik.html">Ne Zaman Emekli Olurum?</a></li>
+          <li><a href="eyt-erken-emeklilik.html">EYT ve Erken Emeklilik</a></li>
+          <li><a href="sgk-bagkur-emeklilik.html">SGK / Bağ-Kur Emeklilik Planlaması</a></li>
+          <li><a href="sskbagkur.html">Şirket Ortaklarında Sigortalılık</a></li>
+          <li><a href="gv20b.html">GVK 20/B ve Bağ-Kur (İçerik Üreticileri)</a></li>
+          <li><a href="asgari-ucret-agi-2025.html">Asgari Ücret ve AGİ</a></li>
+          <li><a href="resmi-tatil-ucretleri.html">Resmi Tatil Çalışma Ücretleri</a></li>
+          <li><a href="asgari-iscilik-hesabi.html">Asgari İşçilik Hesabı (Yapı İşleri)</a></li>
+          <li><a href="ssk-10-gun-siniri.html">SSK 10 Gün Sınırı</a></li>
+          <li><a href="apartman-kapici-istihdam.html">Apartman Kapıcısı İstihdam</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>Hadler, Enflasyon ve Duyurular</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="2026-had.html">2026 Defter Tutma Hadleri</a></li>
+          <li><a href="2026-hadler.html">VUK 177-179-180 Hadleri</a></li>
+          <li><a href="enflasyon-muhasebesi.html">Enflasyon Muhasebesi</a></li>
+          <li><a href="2025-enflasyon-duzeltmesi.html">Enflasyon Düzeltmesi Rehberi</a></li>
+          <li><a href="amortisman-enflasyon.html">Amortisman Nedir, Nasıl Hesaplanır?</a></li>
+          <li><a href="utts-uets-vergi-sgk-gss.html">UTTS, UETS ve Yükümlülükler</a></li>
+          <li><a href="2025-vergi-takvimi.html">Vergi Takvimi ve Önemli Tarihler</a></li>
+          <li><a href="2025-pratik-bilgiler.html">Pratik Bilgiler Konu Başlıkları</a></li>
+          <li><a href="2025-pratik-bilgiler-tablolar.html">Pratik Bilgiler Tabloları</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Hizmet Verdiğimiz Bölgeler</span><span class="sdizin-n">6</span></summary>
+        <ul>
+          <li><a href="il.html">Türkiye Geneli Online Mali Müşavir</a></li>
+          <li><a href="atasehir-mali-musavir.html">Ataşehir Mali Müşavir</a></li>
+          <li><a href="kadikoy-mali-musavir.html">Kadıköy Mali Müşavir</a></li>
+          <li><a href="uskudar-mali-musavir.html">Üsküdar Mali Müşavir</a></li>
+          <li><a href="cekmekoy-mali-musavir.html">Çekmeköy Mali Müşavir</a></li>
+          <li><a href="sancaktepe-mali-musavir.html">Sancaktepe Mali Müşavir</a></li>
+        </ul>
+      </details>
 
       </div>
 
-      <div class="pratik-more reveal">
-
-        <a class="btn btn-index" href="rehberler.html">
-
-          Tüm Rehberleri Görüntüle (106 Rehber ve Araç)
-
-        </a>
-
-      </div>
+      <p class="sdizin-more reveal"><a class="btn btn-index" href="rehberler.html">Tüm Rehberleri Görüntüle</a></p>
 
     </div>
 
+    <script>
+      (function(){ if (window.matchMedia && window.matchMedia('(max-width:600px)').matches) {
+        document.querySelectorAll('#pratik-bilgiler .sdizin-grp').forEach(function(d){ d.removeAttribute('open'); });
+      } })();
+    </script>
+
   </section>
 
-  <section class="section section-white" id="sektor-rehberleri">
+  <section class="section section-alt" id="sektor-rehberleri">
 
-    <style>
-      .sdizin{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;align-items:start;}
-      @media(max-width:900px){.sdizin{grid-template-columns:repeat(2,1fr);}}
-      @media(max-width:600px){.sdizin{grid-template-columns:1fr;gap:12px;}}
-      .sdizin-grp{background:#fff;border:1px solid #eef1f6;border-top:3px solid var(--gold,#d4af5a);border-radius:16px;padding:6px 24px 10px;box-shadow:0 4px 20px rgba(15,33,55,.06);}
-      .sdizin-grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;}
-      .sdizin-grp summary::-webkit-details-marker{display:none;}
-      .sdizin-t{display:flex;align-items:center;gap:12px;font-family:'Poppins','DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-900,#0f1e35);}
-      .sdizin-ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--navy-mid,#1a3052),var(--navy-950,#081222));color:var(--gold-light,#f0dfa8);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-      .sdizin-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-      .sdizin-n{font-size:.75rem;font-weight:700;color:var(--gold-dark,#b8943f);background:rgba(212,175,90,.14);border-radius:999px;padding:3px 10px;}
-      .sdizin-grp[open] summary{border-bottom:1px solid #eef1f6;margin-bottom:6px;}
-      .sdizin-grp ul{list-style:none;margin:0;padding:0;}
-      .sdizin-grp li a{display:block;padding:7px 0;color:var(--muted,#5c7086);font-size:.9rem;text-decoration:none;transition:.2s;}
-      .sdizin-grp li a strong{color:var(--navy-900,#0f1e35);}
-      .sdizin-grp li a:hover{color:var(--navy-900,#0f1e35);padding-left:6px;}
-      .sdizin-more{text-align:center;margin:28px 0 0;}
-    </style>
 
     <div class="container">
 
@@ -2801,10 +2606,11 @@
       </details>
 
       <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg></span>Ruhsat, Belge ve Programlar</span><span class="sdizin-n">10</span></summary>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg></span>Ruhsat, Belge ve Programlar</span><span class="sdizin-n">11</span></summary>
         <ul>
           <li><a href="programlar.html"><strong>Programlar</strong> (Muhasebe Ofisleri İçin)</a></li>
           <li><a href="galeri.html">Galeri Yetki Belgesi Başvurusu</a></li>
+          <li><a href="galeri-yetki-belgesi-ozel-matrahli-arac-satisi.html">Oto Galeri Yetki Belgesi ve Özel Matrah</a></li>
           <li><a href="galericilik-belgesi.html">Galericilik Belgesi</a></li>
           <li><a href="yapi-muteahhitligi-yetki-belgesi.html">Yapı Müteahhitliği Yetki Belgesi</a></li>
           <li><a href="arac-kiralama-yonetmeligi-2027.html">Araç Kiralama Yönetmeliği</a></li>
@@ -2830,7 +2636,7 @@
 
   </section>
 
-  <section class="section section-alt" id="hesaplama-araclari">
+  <section class="section section-white" id="hesaplama-araclari">
 
     <style>
       .hesap-tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;}
