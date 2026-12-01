@@ -1791,6 +1791,23 @@
       .sdizin-grp li a strong{color:var(--navy-900,#0f1e35);}
       .sdizin-grp li a:hover{color:var(--navy-900,#0f1e35);padding-left:6px;}
       .sdizin-more{text-align:center;margin:28px 0 0;}
+      /* Sektör dizini: koyu tema (Rehberler bölümünden görsel olarak ayrışsın) */
+      #sektor-rehberleri{background:linear-gradient(160deg,#081222 0%,#0f1e35 55%,#1a3052 100%);position:relative;overflow:hidden;}
+      #sektor-rehberleri::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 85% 10%,rgba(212,175,90,.14) 0%,transparent 60%);pointer-events:none;}
+      #sektor-rehberleri .container{position:relative;}
+      #sektor-rehberleri .section-head h2{color:#fff;}
+      #sektor-rehberleri .section-head .subtitle{color:rgba(255,255,255,.72);}
+      #sektor-rehberleri .sdizin-grp{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,90,.22);border-top:3px solid var(--gold,#d4af5a);box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(6px);}
+      #sektor-rehberleri .sdizin-t{color:#fff;}
+      #sektor-rehberleri .sdizin-ic{background:linear-gradient(135deg,var(--gold-light,#f0dfa8),var(--gold,#d4af5a));color:#081222;}
+      #sektor-rehberleri .sdizin-n{background:rgba(212,175,90,.18);color:var(--gold-light,#f0dfa8);}
+      #sektor-rehberleri .sdizin-grp[open] summary{border-bottom-color:rgba(255,255,255,.12);}
+      #sektor-rehberleri .sdizin-grp li a{color:rgba(255,255,255,.78);}
+      #sektor-rehberleri .sdizin-grp li a strong{color:var(--gold-light,#f0dfa8);}
+      #sektor-rehberleri .sdizin-grp li a:hover{color:var(--gold-light,#f0dfa8);}
+      #sektor-rehberleri .btn-index{background:linear-gradient(135deg,var(--gold-light,#f0dfa8),var(--gold,#d4af5a));color:#081222;border-color:transparent;}
+      #sektor-rehberleri .btn-index:hover{filter:brightness(1.06);}
+
   </style>
 </head>
 
