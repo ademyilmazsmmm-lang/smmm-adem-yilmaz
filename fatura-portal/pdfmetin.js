@@ -254,9 +254,13 @@ function muhtasarKiraTablodan(ogeler, metin) {
   }
   const tani = () => { const b = satirlar.findIndex((t) => t.includes("BILDIRIMI") && t.includes("MATRAH")), a = b >= 0 ? b : 0; return satirlar.slice(a, a + 8).map((t) => t.join(" ")).join(" | ").slice(0, 300); };
   if (!kodlar.length || !top) {
-    /* tablo okunamadı ama sayfanın hiçbir yerinde ayrı bir "041" kodu yoksa kira satırı da yoktur (kirası olmayan mükellef) */
-    const tumu = satirlar.flat().join(" "); if (!/(^|[^0-9])0\s?4\s?1([^0-9]|$)/.test(tumu)) return { yok: true };
-    return { belirsiz: true, tani: tani() };
+    /* Tablo (kod satırları + Toplam) okunamadı. Matrah ve Vergi Bildirimi bölümünde hiç "041" kodu yoksa kira satırı da yoktur (kirası olmayan mükellef);
+       bölüm bulunamazsa sayfanın tamamına bakılır. 041 görünüyorsa tutar uydurulmaz: belirsiz */
+    const b0 = satirlar.findIndex((t) => t.includes("BILDIRIMI") && t.includes("MATRAH")), e0 = b0 >= 0 ? satirlar.findIndex((t, i) => i > b0 && t.includes("TAHAKKUKA")) : -1;
+    const bolge = b0 >= 0 ? satirlar.slice(b0, e0 > b0 ? e0 : b0 + 40) : satirlar, metin041 = bolge.flat().join(" ");
+    if (!/(^|[^0-9.,])0\s?4\s?1([^0-9.,]|$)/.test(metin041)) return { yok: true };
+    const k041 = satirlar.filter((t) => t.some((x) => x === "041")).slice(0, 4).map((t) => t.join(" ")).join(" | ").slice(0, 220);
+    return { belirsiz: true, tani: tani() + " || 041 satırları: " + k041 };
   }
   const sb = MH_YUV(kodlar.reduce((t, k) => t + k.brut, 0)), ss = MH_YUV(kodlar.reduce((t, k) => t + k.stopaj, 0));
   if (Math.abs(sb - top.brut) > 0.015 || Math.abs(ss - top.stopaj) > 0.015) return { belirsiz: true, tani: tani() };
