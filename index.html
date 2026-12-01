@@ -2695,83 +2695,138 @@
 
   </section>
 
-  <section class="section section-alt" id="sektor-rehberleri">
+  <section class="section section-white" id="sektor-rehberleri">
 
     <style>
-      .sektor-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1100px;margin:0 auto;}
-      .sektor-chip{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid #e1e6ee;color:var(--navy-900,#0f1e35);font-size:.9rem;font-weight:600;text-decoration:none;transition:.25s;}
-      .sektor-chip:hover{border-color:var(--gold,#d4af5a);color:var(--navy-950,#081222);transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,33,55,.10);}
+      .sdizin{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;align-items:start;}
+      @media(max-width:900px){.sdizin{grid-template-columns:repeat(2,1fr);}}
+      @media(max-width:600px){.sdizin{grid-template-columns:1fr;gap:12px;}}
+      .sdizin-grp{background:#fff;border:1px solid #eef1f6;border-top:3px solid var(--gold,#d4af5a);border-radius:16px;padding:6px 24px 10px;box-shadow:0 4px 20px rgba(15,33,55,.06);}
+      .sdizin-grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;}
+      .sdizin-grp summary::-webkit-details-marker{display:none;}
+      .sdizin-t{display:flex;align-items:center;gap:12px;font-family:'Poppins','DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-900,#0f1e35);}
+      .sdizin-ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--navy-mid,#1a3052),var(--navy-950,#081222));color:var(--gold-light,#f0dfa8);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+      .sdizin-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+      .sdizin-n{font-size:.75rem;font-weight:700;color:var(--gold-dark,#b8943f);background:rgba(212,175,90,.14);border-radius:999px;padding:3px 10px;}
+      .sdizin-grp[open] summary{border-bottom:1px solid #eef1f6;margin-bottom:6px;}
+      .sdizin-grp ul{list-style:none;margin:0;padding:0;}
+      .sdizin-grp li a{display:block;padding:7px 0;color:var(--muted,#5c7086);font-size:.9rem;text-decoration:none;transition:.2s;}
+      .sdizin-grp li a strong{color:var(--navy-900,#0f1e35);}
+      .sdizin-grp li a:hover{color:var(--navy-900,#0f1e35);padding-left:6px;}
+      .sdizin-more{text-align:center;margin:28px 0 0;}
     </style>
 
     <div class="container">
 
       <div class="section-head center reveal">
 
-        <h2>Sektörünüze Özel Muhasebe Rehberleri</h2>
+        <h2>Sektörünüze Özel Rehberler</h2>
 
-        <p class="subtitle">Bakkaldan eczaneye, kuaförden inşaata kadar işletme türünüze özel vergi ve muhasebe bilgileri.</p>
+        <p class="subtitle">Bakkaldan eczaneye, kuaförden inşaata kadar işletme türünüze özel vergi, muhasebe ve ruhsat bilgileri.</p>
 
         <div class="gold-rule"></div>
 
       </div>
 
-      <div class="sektor-chips reveal">
-        <a class="sektor-chip" href="bakkal-muhasebesi.html">Bakkal / Market</a>
-        <a class="sektor-chip" href="catering-toplu-yemek-muhasebesi.html">Catering ve Toplu Yemek</a>
-        <a class="sektor-chip" href="cicekci-muhasebesi.html">Çiçekçi</a>
-        <a class="sektor-chip" href="eczane-muhasebesi.html">Eczane</a>
-        <a class="sektor-chip" href="elektronik-beyaz-esya-muhasebesi.html">Elektronik / Beyaz Eşya</a>
-        <a class="sektor-chip" href="emlak-danismanligi-muhasebesi.html">Emlak Danışmanlığı</a>
-        <a class="sektor-chip" href="firin-pastane-kasap-muhasebesi.html">Fırın, Pastane, Kasap ve Manav</a>
-        <a class="sektor-chip" href="fotografcilik-muhasebesi.html">Fotoğrafçılık / Prodüksiyon</a>
-        <a class="sektor-chip" href="giyim-magazasi-muhasebesi.html">Giyim Mağazası / Gelinlik-Nişanlık</a>
-        <a class="sektor-chip" href="guzellik-salonu-muhasebesi.html">Güzellik Salonu / SPA</a>
-        <a class="sektor-chip" href="insaat-muteahhitlik-muhasebesi.html">İnşaat / Müteahhitlik</a>
-        <a class="sektor-chip" href="kirtasiye-muhasebesi.html">Kırtasiye</a>
-        <a class="sektor-chip" href="kuafor-muhasebesi.html">Kuaför / Berber</a>
-        <a class="sektor-chip" href="kucuk-imalat-atolye-muhasebesi.html">Küçük İmalat / Atölye</a>
-        <a class="sektor-chip" href="mobilya-muhasebesi.html">Mobilya Mağazası</a>
-        <a class="sektor-chip" href="motor-kurye-muhasebesi.html">Motor Kurye</a>
-        <a class="sektor-chip" href="nakliye-lojistik-muhasebesi.html">Nakliye / Lojistik</a>
-        <a class="sektor-chip" href="otel-pansiyon-muhasebesi.html">Otel / Pansiyon</a>
-        <a class="sektor-chip" href="oto-tamir-servisi-muhasebesi.html">Oto Tamir Servisi</a>
-        <a class="sektor-chip" href="oto-yedek-parca-muhasebesi.html">Oto Yedek Parça</a>
-        <a class="sektor-chip" href="pazaryeri-muhasebesi.html">Pazaryeri (Trendyol, Hepsiburada)</a>
-        <a class="sektor-chip" href="petshop-veteriner-muhasebesi.html">Pet Shop / Veteriner</a>
-        <a class="sektor-chip" href="reklam-ajansi-muhasebesi.html">Reklam / Dijital Pazarlama</a>
-        <a class="sektor-chip" href="restoran-kafe-muhasebesi.html">Restoran / Kafe</a>
-        <a class="sektor-chip" href="sanatci-manken-oyuncu-muhasebesi.html">Manken, Şarkıcı ve Oyuncular</a>
-        <a class="sektor-chip" href="serbest-meslek-muhasebesi.html">Serbest Meslek (Avukat, Doktor, Mimar)</a>
-        <a class="sektor-chip" href="sinema-muhasebesi.html">Sinema İşletmesi</a>
-        <a class="sektor-chip" href="spor-salonu-muhasebesi.html">Spor Salonu</a>
-        <a class="sektor-chip" href="tekstil-konfeksiyon-muhasebesi.html">Tekstil / Konfeksiyon</a>
-        <a class="sektor-chip" href="temizlik-sirketi-muhasebesi.html">Temizlik Şirketi</a>
-        <a class="sektor-chip" href="toptanci-muhasebesi.html">Toptancı</a>
-        <a class="sektor-chip" href="zuccaciye-ev-esyasi-muhasebesi.html">Züccaciye / Ev Eşyası</a>
+      <div class="sdizin reveal">
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"></path><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"></path><path d="M9 21V13h6v8"></path></svg></span>Perakende ve Ticaret</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="giyim-magazasi-muhasebesi.html">Giyim Mağazası / Gelinlik-Nişanlık</a></li>
+          <li><a href="bakkal-muhasebesi.html">Bakkal / Market</a></li>
+          <li><a href="kirtasiye-muhasebesi.html">Kırtasiye</a></li>
+          <li><a href="mobilya-muhasebesi.html">Mobilya Mağazası</a></li>
+          <li><a href="elektronik-beyaz-esya-muhasebesi.html">Elektronik / Beyaz Eşya</a></li>
+          <li><a href="zuccaciye-ev-esyasi-muhasebesi.html">Züccaciye / Ev Eşyası</a></li>
+          <li><a href="cicekci-muhasebesi.html">Çiçekçi</a></li>
+          <li><a href="toptanci-muhasebesi.html">Toptancı</a></li>
+          <li><a href="pazaryeri-muhasebesi.html">Pazaryeri (Trendyol, Hepsiburada)</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 002 2v9"></path><path d="M10 3v7"></path><path d="M14 21V3c3 1 5 4 5 8h-5"></path></svg></span>Yeme-İçme ve Konaklama</span><span class="sdizin-n">7</span></summary>
+        <ul>
+          <li><a href="restoran-kafe-muhasebesi.html">Restoran / Kafe</a></li>
+          <li><a href="firin-pastane-kasap-muhasebesi.html">Fırın, Pastane, Kasap ve Manav</a></li>
+          <li><a href="catering-toplu-yemek-muhasebesi.html">Catering ve Toplu Yemek</a></li>
+          <li><a href="otel-pansiyon-muhasebesi.html">Otel / Pansiyon</a></li>
+          <li><a href="airbnb.html">Airbnb / Kısa Dönem Kiralama</a></li>
+          <li><a href="kafe-restoran-karekod-rehberi.html">Kafe ve Restoranlarda Karekod</a></li>
+          <li><a href="hijyen.html">Karekod ve Hijyen Belgesi Duyurusu</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"></path></svg></span>Güzellik, Sağlık ve Spor</span><span class="sdizin-n">7</span></summary>
+        <ul>
+          <li><a href="kuafor-muhasebesi.html">Kuaför / Berber</a></li>
+          <li><a href="guzellik-salonu-muhasebesi.html">Güzellik Salonu / SPA</a></li>
+          <li><a href="spor-salonu-muhasebesi.html">Spor Salonu</a></li>
+          <li><a href="eczane-muhasebesi.html">Eczane</a></li>
+          <li><a href="petshop-veteriner-muhasebesi.html">Pet Shop / Veteriner</a></li>
+          <li><a href="diyetisyen.html">Diyetisyen (Sağlık Birimi Ruhsatı)</a></li>
+          <li><a href="fitness.html">Sporcu, Antrenör ve Hakemler</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg></span>Hizmet ve Meslekler</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="serbest-meslek-muhasebesi.html">Serbest Meslek (Avukat, Doktor, Mimar)</a></li>
+          <li><a href="emlak-danismanligi-muhasebesi.html">Emlak Danışmanlığı</a></li>
+          <li><a href="reklam-ajansi-muhasebesi.html">Reklam / Dijital Pazarlama</a></li>
+          <li><a href="fotografcilik-muhasebesi.html">Fotoğrafçılık / Prodüksiyon</a></li>
+          <li><a href="sanatci-manken-oyuncu-muhasebesi.html">Manken, Şarkıcı ve Oyuncular</a></li>
+          <li><a href="sinema-muhasebesi.html">Sinema İşletmesi</a></li>
+          <li><a href="temizlik-sirketi-muhasebesi.html">Temizlik Şirketi</a></li>
+          <li><a href="dijital-profesyoneller.html">Dijital Profesyoneller</a></li>
+          <li><a href="yazilim-ihracatinda-vergi-istisnalari.html">Yazılım ve Bilişim İhracatı</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h6v15z"></path></svg></span>Üretim, İnşaat ve Ulaşım</span><span class="sdizin-n">8</span></summary>
+        <ul>
+          <li><a href="kucuk-imalat-atolye-muhasebesi.html">Küçük İmalat / Atölye</a></li>
+          <li><a href="tekstil-konfeksiyon-muhasebesi.html">Tekstil / Konfeksiyon</a></li>
+          <li><a href="insaat-muteahhitlik-muhasebesi.html">İnşaat / Müteahhitlik</a></li>
+          <li><a href="nakliye-lojistik-muhasebesi.html">Nakliye / Lojistik</a></li>
+          <li><a href="motor-kurye-muhasebesi.html">Motor Kurye</a></li>
+          <li><a href="taksi.html">Taksiciler</a></li>
+          <li><a href="oto-tamir-servisi-muhasebesi.html">Oto Tamir Servisi</a></li>
+          <li><a href="oto-yedek-parca-muhasebesi.html">Oto Yedek Parça</a></li>
+        </ul>
+      </details>
+
+      <details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg></span>Ruhsat, Belge ve Programlar</span><span class="sdizin-n">10</span></summary>
+        <ul>
+          <li><a href="programlar.html"><strong>Programlar</strong> (Muhasebe Ofisleri İçin)</a></li>
+          <li><a href="galeri.html">Galeri Yetki Belgesi Başvurusu</a></li>
+          <li><a href="galericilik-belgesi.html">Galericilik Belgesi</a></li>
+          <li><a href="yapi-muteahhitligi-yetki-belgesi.html">Yapı Müteahhitliği Yetki Belgesi</a></li>
+          <li><a href="arac-kiralama-yonetmeligi-2027.html">Araç Kiralama Yönetmeliği</a></li>
+          <li><a href="kuyum.html">Kuyumculukta Nakit İşlemler</a></li>
+          <li><a href="itfaiye-raporu.html">Konaklama Tesisleri İtfaiye Raporu</a></li>
+          <li><a href="e-defter-goruntuleyici.html">E-Defter Görüntüleyici</a></li>
+          <li><a href="dijital-stajyer.html">Dijital Stajyer</a></li>
+          <li><a href="musavir-otomasyon.html">Müşavir Otomasyon</a></li>
+        </ul>
+      </details>
+
       </div>
 
-      <div class="section-head center reveal" style="margin-top:44px;">
-
-        <h2 style="font-size:1.6rem;">Meslek ve Ruhsat Rehberleri</h2>
-
-        <p class="subtitle">Diyetisyenden taksiciye, ruhsat ve yetki belgesi süreçleri ile mesleğe özel vergi bilgileri.</p>
-
-      </div>
-
-      <div class="sektor-chips reveal">
-        <a class="sektor-chip" href="diyetisyen.html">Diyetisyen (Özel Sağlık Hizmet Birimi Ruhsatı)</a>
-        <a class="sektor-chip" href="taksi.html">Taksiciler için Vergi Rehberi</a>
-        <a class="sektor-chip" href="fitness.html">Sporcu, Antrenör ve Hakemler</a>
-        <a class="sektor-chip" href="airbnb.html">Airbnb / Kısa Dönem Kiralama</a>
-        <a class="sektor-chip" href="galeri.html">Galeri Yetki Belgesi Başvurusu</a>
-        <a class="sektor-chip" href="galericilik-belgesi.html">Galericilik Belgesi</a>
-        <a class="sektor-chip" href="yapi-muteahhitligi-yetki-belgesi.html">Yapı Müteahhitliği Yetki Belgesi</a>
-        <a class="sektor-chip" href="arac-kiralama-yonetmeligi-2027.html">Araç Kiralama Yönetmeliği</a>
-        <a class="sektor-chip" href="dijital-profesyoneller.html">Dijital Profesyoneller</a>
-        <a class="sektor-chip" href="yazilim-ihracatinda-vergi-istisnalari.html">Yazılım ve Bilişim İhracatı</a>
-      </div>
+      <p class="sdizin-more reveal"><a class="btn btn-index" href="sektorlere-ozel-muhasebe.html">Tüm Sektör Rehberlerini Görüntüle</a></p>
 
     </div>
+
+    <script>
+      (function(){ if (window.matchMedia && window.matchMedia('(max-width:600px)').matches) {
+        document.querySelectorAll('#sektor-rehberleri .sdizin-grp').forEach(function(d){ d.removeAttribute('open'); });
+      } })();
+    </script>
 
   </section>
 
