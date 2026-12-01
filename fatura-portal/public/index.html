@@ -4493,6 +4493,9 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     }
     var sgkIs = !VD.sgkB["isveren|0"] || gizliMi("ana", "sgkborc") ? Promise.resolve() : api("/api/sgk/sayfa", "POST", { mukellefId: m.id, sistem: "isveren", ix: 0, ad: "DonemBorcGoruntuleme" }).then(function(){ sonuc.push("SGK borcu"); }, function(er){ hata.push("SGK borcu: " + er.message); });
     return Promise.all([vdIs, sgkIs]).then(function(){
+      /* Vergi Dairesi bağlantısı sunucuda düşmüşse (yeniden başlatma / süre aşımı) beş ayrı aynı hata yerine tek açık mesaj */
+      var vdDustu = hata.filter(function(h){ return /Önce Dijital Vergi Dairesi/.test(h); });
+      if (vdDustu.length) { hata = hata.filter(function(h){ return vdDustu.indexOf(h) < 0; }); hata.push("Vergi Dairesi bağlantısı kapanmış (sunucu yeniden başlamış ya da süre dolmuş); yeni doğrulama kodlarıyla tekrar deneyin."); VD.bagli = false; vdBagDurum(); }
       GUNC.calisiyor = false; $("gGuncelle").disabled = false; $("gButonlar").style.display = "flex";
       if (hata.length) { d.className = "durum hata"; d.textContent = (sonuc.length ? "Yenilenen: " + sonuc.join(", ") + ". " : "") + hata.join(" · "); $("gKodlar").style.display = "none"; $("gGuncelle").hidden = true; $("gKodAl").hidden = false; $("gKodAl").disabled = false; $("gKodAl").textContent = "Yeniden dene (yeni kodlar)"; } else { d.className = "durum ok"; d.textContent = "✓ Güncellendi: " + sonuc.join(", ") + ". Oturumlar 5 dakika açık kalır."; setTimeout(function(){ if (GUNC.mid === m.id && !GUNC.calisiyor) $("anaGunc").hidden = true; }, 2500); }
       anaAc(); if (hata.length) sonucaGit("anaGunc"); else setTimeout(function(){ sonucaGit("anaIc"); }, 800);
