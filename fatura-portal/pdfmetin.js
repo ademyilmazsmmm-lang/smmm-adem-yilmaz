@@ -5,6 +5,9 @@ const zlib = require("zlib");
 
 function ac(buf) { try { return zlib.inflateSync(buf); } catch (e) { try { return zlib.inflateRawSync(buf); } catch (e2) { return null; } } }
 const l1 = (b) => b.toString("latin1");
+/* Yazı tipinde ToUnicode tablosu yoksa baytlar Windows-1254 (Türkçe) kabul edilir: 0xD0 Ğ, 0xDD İ, 0xDE Ş, 0xF0 ğ, 0xFD ı, 0xFE ş ve 0x91-0x94 tırnaklar. latin1 okununca "ÇALIŞAN" → "CALÝÞAN" olup etiketler eşleşmiyordu. */
+const T1254 = { 0xD0: "Ğ", 0xDD: "İ", 0xDE: "Ş", 0xF0: "ğ", 0xFD: "ı", 0xFE: "ş", 0x91: "‘", 0x92: "’", 0x93: "“", 0x94: "”", 0x96: "–", 0x97: "—", 0x85: "…" };
+const t1254 = (bytlar) => { let r = ""; for (const b of bytlar) r += T1254[b] || String.fromCharCode(b); return r; };
 
 /* nesne tablosu: no -> { dict: "<<...>>" metni (akıştan önce), akis: Buffer|null } */
 function nesneler(buf) {
@@ -71,7 +74,7 @@ function icerikMetni(veri, yaziTipi, ogeler) {
   let ctm = [1, 0, 0, 1, 0, 0], tm = [1, 0, 0, 1, 0, 0], tlm = [1, 0, 0, 1, 0, 0]; const yigit = [];
   const coz = (bytlar) => {
     if (gecerli && gecerli.cm) { const cm = gecerli.cm; let r = ""; for (let k = 0; k + cm.bayt <= bytlar.length; k += cm.bayt) { let c = 0; for (let j = 0; j < cm.bayt; j++) c = c * 256 + bytlar[k + j]; r += cm.esle.has(c) ? cm.esle.get(c) : ""; } return r; }
-    return Buffer.from(bytlar).toString("latin1");
+    return t1254(bytlar);
   };
   const goster = (metin) => {
     if (!metin) return; cikti += metin;
@@ -183,7 +186,7 @@ function fisDevir(buf) {
 /* ---- Geçici vergi beyannamesi: "Dönem Kârı / Dönem Zararı" (yıl başından o döneme kadar birikmiş tutar) ----
  * Kurumlar: "Ticari Bilanço Karı / Zararı". Gelir: ZARAR ve KAR sütunlarındaki "Zarar" ve "Kar" satırları. Olmazsa "Kar/Zarar Toplamı", son çare sıfırdan farklı "Dönem Kârı/Zararı".
  * Satırlar öğelerin dikey konumuyla kurulur (etiket solda, tutar sağ sütunda olsa da aynı satıra düşer). Bulunamazsa null döner: yanlış tutar göstermektense hiç göstermemek. */
-const buyukAscii = (s) => String(s || "").toLocaleUpperCase("tr-TR").replace(/İ/g, "I").replace(/Ö/g, "O").replace(/Ü/g, "U").replace(/Ş/g, "S").replace(/Ç/g, "C").replace(/Ğ/g, "G").replace(/[ÂÄ]/g, "A").replace(/Î/g, "I");
+const buyukAscii = (s) => String(s || "").toLocaleUpperCase("tr-TR").replace(/İ/g, "I").replace(/Ö/g, "O").replace(/Ü/g, "U").replace(/Ş/g, "S").replace(/Ç/g, "C").replace(/Ğ/g, "G").replace(/[ÂÄ]/g, "A").replace(/Î/g, "I").replace(/Ý/g, "I").replace(/Þ/g, "S").replace(/Ð/g, "G");
 const harfAralik = (w) => w.split("").map((c) => c + "\\s*").join("");
 function satirMetinleri(ogeler) {
   const sirali = (ogeler || []).filter((o) => String(o.s).trim()).sort((a, b) => b.y - a.y || a.x - b.x), satirlar = [];
@@ -250,7 +253,11 @@ function muhtasarKiraTablodan(ogeler, metin) {
     }
   }
   const tani = () => { const b = satirlar.findIndex((t) => t.includes("BILDIRIMI") && t.includes("MATRAH")), a = b >= 0 ? b : 0; return satirlar.slice(a, a + 8).map((t) => t.join(" ")).join(" | ").slice(0, 300); };
-  if (!kodlar.length || !top) return { belirsiz: true, tani: tani() };
+  if (!kodlar.length || !top) {
+    /* tablo okunamadı ama sayfanın hiçbir yerinde ayrı bir "041" kodu yoksa kira satırı da yoktur (kirası olmayan mükellef) */
+    const tumu = satirlar.flat().join(" "); if (!/(^|[^0-9])0\s?4\s?1([^0-9]|$)/.test(tumu)) return { yok: true };
+    return { belirsiz: true, tani: tani() };
+  }
   const sb = MH_YUV(kodlar.reduce((t, k) => t + k.brut, 0)), ss = MH_YUV(kodlar.reduce((t, k) => t + k.stopaj, 0));
   if (Math.abs(sb - top.brut) > 0.015 || Math.abs(ss - top.stopaj) > 0.015) return { belirsiz: true, tani: tani() };
   const k = kodlar.filter((x) => x.kod === "041").reduce((t, x) => ({ kod: "041", brut: MH_YUV(t.brut + x.brut), stopaj: MH_YUV(t.stopaj + x.stopaj) }), { kod: "041", brut: 0, stopaj: 0 });
