@@ -1811,13 +1811,9 @@
   </style>
   <style>
     /* Kurumsal profil ve hizmet çözümleri görsel katman */
-    .k-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:0 auto 28px;}
-    .k-stat{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#081222,#1a3052);border:1px solid rgba(212,175,90,.25);border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px rgba(8,18,34,.12);}
     .k-ic,.svc-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .k-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
     .k-ic svg,.svc-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-    .k-stat strong{display:block;color:#fff;font-family:'Poppins','DM Sans',sans-serif;font-size:1.15rem;line-height:1.2;}
-    .k-stat span:not(.k-ic){display:block;color:rgba(255,255,255,.7);font-size:.8rem;}
     .k-timeline{list-style:none;margin:22px 0 0;padding:0 0 0 22px;position:relative;}
     .k-timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#d4af5a,rgba(212,175,90,.15));}
     .k-timeline li{position:relative;display:flex;flex-direction:column;gap:2px;padding:0 0 14px;}
@@ -1837,11 +1833,7 @@
     .svc-list li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid #b8943f;border-bottom:2px solid #b8943f;transform:rotate(-45deg);}
     .service-box .sb-ic{margin-bottom:14px;}
     .service-box .sb-ic + h4::before{display:none;}
-    @media(max-width:900px){.k-stats{grid-template-columns:repeat(2,1fr);}}
-    .k-stat{min-width:0;}
-    .k-stat strong{overflow-wrap:anywhere;}
-    @media(max-width:600px){.svc-list{grid-template-columns:1fr;}.k-stat{padding:14px;}}
-    @media(max-width:380px){.k-stats{grid-template-columns:1fr;}}
+    @media(max-width:600px){.svc-list{grid-template-columns:1fr;}}
     @media(max-width:960px){.grid-main-side{grid-template-columns:minmax(0,1fr);}.grid-main-side > *{min-width:0;}}
     .duyuru-grid-wrapper > *{min-width:0;}
     .contact-text{min-width:0;}
@@ -1919,15 +1911,6 @@
     .map-box iframe{position:relative;z-index:1;background:transparent;}
     .map-go-btn{z-index:2;}
 
-    /* Telefon: Kurumsal Profil kutularında kelime ortadan bölünmesin (simge üstte, metin tam genişlikte) */
-    @media(max-width:600px){
-      .k-stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;}
-      .k-stat strong{font-size:1.05rem;overflow-wrap:normal;}
-    }
-    @media(max-width:380px){
-      .k-stat{flex-direction:row;align-items:center;gap:14px;}
-      .k-stat strong{font-size:1.15rem;}
-    }
     /* Telefon: marka alt yazısı iki satıra düşerse dengeli bölünsün (tek başına "MÜŞAVİR" kalmasın) */
     @media(max-width:520px){.logo-text span:last-child{text-wrap:balance;}}
 
@@ -2197,13 +2180,6 @@
 
         <div class="gold-rule"></div>
 
-      </div>
-
-      <div class="k-stats reveal">
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14.5L7 21l5-3 5 3-1.5-6.5"></path></svg></span><div><strong>2021</strong><span>SMMM Unvanı</span></div></div>
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span><div><strong>2 Üniversite</strong><span>İşletme ve Muhasebe</span></div></div>
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><div><strong>29</strong><span>Sektöre Özel Rehber</span></div></div>
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path></svg></span><div><strong>%100</strong><span>Online Süreç İmkânı</span></div></div>
       </div>
 
       <div class="kurumsal-card reveal reveal-delay-1">
