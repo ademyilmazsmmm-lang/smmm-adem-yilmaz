@@ -1840,6 +1840,20 @@
     @media(max-width:900px){.k-stats{grid-template-columns:repeat(2,1fr);}}
     @media(max-width:600px){.svc-list{grid-template-columns:1fr;}.k-stat{padding:14px;}}
   </style>
+  <style>
+    /* Danışmanlık (açık) ve Mali Hukuk (koyu) kartları: yatay düzen */
+    .service-inner-grid.svc-light .service-box,.service-inner-grid.svc-dark .service-box{display:grid;grid-template-columns:54px 1fr;column-gap:18px;row-gap:6px;align-items:start;align-content:start;padding:24px;}
+    .service-inner-grid.svc-light .sb-ic,.service-inner-grid.svc-dark .sb-ic{grid-row:1 / span 2;margin:0;width:54px;height:54px;border-radius:15px;}
+    .service-inner-grid.svc-light .sb-ic svg,.service-inner-grid.svc-dark .sb-ic svg{width:24px;height:24px;}
+    .service-inner-grid.svc-light .service-box h4,.service-inner-grid.svc-dark .service-box h4{margin:0;align-self:center;}
+    .service-inner-grid.svc-light .service-box p,.service-inner-grid.svc-dark .service-box p{grid-column:2;}
+    .service-inner-grid.svc-light .service-box{background:linear-gradient(180deg,#fff 0%,#fafbfd 100%);}
+    .service-inner-grid.svc-dark .service-box{background:linear-gradient(145deg,#081222 0%,#1a3052 100%);border-color:rgba(212,175,90,.3);box-shadow:0 10px 28px rgba(8,18,34,.18);}
+    .service-inner-grid.svc-dark .service-box h4{color:#fff;}
+    .service-inner-grid.svc-dark .service-box p{color:rgba(255,255,255,.74);}
+    .service-inner-grid.svc-dark .sb-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
+    .service-inner-grid.svc-dark .service-box:hover{border-color:rgba(212,175,90,.7);box-shadow:0 14px 34px rgba(8,18,34,.3);}
+  </style>
 </head>
 
 <body>
@@ -2218,7 +2232,7 @@
 
           <h3 class="service-section-title">Danışmanlık Hizmetleri</h3>
 
-          <div class="service-inner-grid">
+          <div class="service-inner-grid svc-light">
 
             <div class="service-box">
 
@@ -2262,7 +2276,7 @@
 
           <h3 class="service-section-title">Mali Hukuk Hizmetleri</h3>
 
-          <div class="service-inner-grid">
+          <div class="service-inner-grid svc-dark">
 
             <div class="service-box">
 
