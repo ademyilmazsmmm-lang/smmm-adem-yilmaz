@@ -1886,7 +1886,45 @@
       #sss .faq-column:first-child{border-right:none;border-bottom:1px solid #eef1f6;}
     }
   </style>
+  <style>
+    /* ── Ana sayfa bütünlük düzeltmeleri ── */
+
+    /* Üst menü: marka alt yazısı tek satır */
+    .logo{flex-shrink:0;}
+    .logo-text span:last-child{white-space:nowrap;}
+    @media(max-width:520px){.logo{flex-shrink:1;min-width:0;}.logo-text span:last-child{white-space:normal;}}
+
+    /* Hizmetler: tek tip kart dili (Rehberler kartlarıyla aynı: beyaz, altın üst çizgi) */
+    #hizmetler .svc-group{border:1px solid #eef1f6;border-top:3px solid #d4af5a;border-left:1px solid #eef1f6;}
+    #hizmetler .service-inner-grid.svc-light .service-box,
+    #hizmetler .service-inner-grid.svc-dark .service-box{background:#fff;border:1px solid #eef1f6;border-top:3px solid #d4af5a;box-shadow:0 4px 18px rgba(15,33,55,.06);}
+    #hizmetler .service-inner-grid .service-box::before{display:none;}
+    #hizmetler .service-inner-grid.svc-dark .service-box h4{color:#0f1e35;}
+    #hizmetler .service-inner-grid.svc-dark .service-box p{color:#5c7086;}
+    #hizmetler .service-inner-grid.svc-dark .service-box:hover{border-color:#eef1f6;border-top-color:#d4af5a;box-shadow:0 12px 30px rgba(15,33,55,.12);}
+    #hizmetler .service-inner-grid.svc-dark .sb-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
+
+    /* Rehberler / Sektör: dengeli üç sütun (kart tabanları aynı hizada biter) */
+    .sdizin{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;}
+    .sdizin-col{display:flex;flex-direction:column;gap:20px;min-width:0;}
+    .sdizin-col > .sdizin-grp:last-child{flex:1;}
+    @media(max-width:900px){.sdizin{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}.sdizin-col{display:contents;}}
+    @media(max-width:600px){.sdizin{grid-template-columns:minmax(0,1fr);}}
+
+    /* İletişim: çizgi ikonlar ve harita yedek zemini */
+    .contact-row .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+    .map-box{background:linear-gradient(135deg,#eef2f8,#dde5f0);min-height:400px;}
+    .map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#5c7086;font-weight:600;font-size:.95rem;}
+    .map-fallback svg{width:46px;height:46px;fill:none;stroke:#b8943f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    .map-box iframe{position:relative;z-index:1;background:transparent;}
+    .map-go-btn{z-index:2;}
+
+    /* Bölüm boşlukları: SSS ve İletişim biraz daha sıkı */
+    #sss{padding-bottom:80px;}
+    #iletisim{padding-top:80px;}
+  </style>
 </head>
+
 
 <body>
 
@@ -1925,8 +1963,6 @@
         <a href="hesaplama.html">Hesaplamalar</a>
 
         <a href="programlar.html">Programlar<span class="nav-rozet-ai">AI</span></a>
-
-        <a href="#sss">S.S.S.</a>
 
         <a href="https://portal.smmmyilmaz.com/" class="nav-portal" rel="noopener">Mükellef Girişi</a>
 
@@ -2506,8 +2542,6 @@
 
   </section>
 
-
-
   <section class="section section-white" id="pratik-bilgiler">
 
     <div class="container">
@@ -2524,7 +2558,8 @@
 
       <div class="sdizin reveal">
 
-      <details class="sdizin-grp" open>
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
         <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"></path><path d="M9 21v-6h6v6"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></span>Şirket Kuruluşu ve Mükellefiyet</span><span class="sdizin-n">10</span></summary>
         <ul>
           <li><a href="hangi-sirket-turu-uygun.html">Hangi Şirket Türü Size Daha Uygun?</a></li>
@@ -2539,8 +2574,24 @@
           <li><a href="kooperatif.html">Kooperatif Kuruluşu Rehberi</a></li>
         </ul>
       </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>Hadler, Enflasyon ve Duyurular</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="2026-had.html">2026 Defter Tutma Hadleri</a></li>
+          <li><a href="2026-hadler.html">VUK 177-179-180 Hadleri</a></li>
+          <li><a href="enflasyon-muhasebesi.html">Enflasyon Muhasebesi</a></li>
+          <li><a href="2025-enflasyon-duzeltmesi.html">Enflasyon Düzeltmesi Rehberi</a></li>
+          <li><a href="amortisman-enflasyon.html">Amortisman Nedir, Nasıl Hesaplanır?</a></li>
+          <li><a href="utts-uets-vergi-sgk-gss.html">UTTS, UETS ve Yükümlülükler</a></li>
+          <li><a href="2025-vergi-takvimi.html">Vergi Takvimi ve Önemli Tarihler</a></li>
+          <li><a href="2025-pratik-bilgiler.html">Pratik Bilgiler Konu Başlıkları</a></li>
+          <li><a href="2025-pratik-bilgiler-tablolar.html">Pratik Bilgiler Tabloları</a></li>
+        </ul>
+      </details>
+      </div>
 
-      <details class="sdizin-grp" open>
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
         <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>Vergi, Beyan ve Kira Geliri</span><span class="sdizin-n">12</span></summary>
         <ul>
           <li><a href="gmsi.html">GMSİ: Kira Geliri ve Değer Artış Kazancı</a></li>
@@ -2557,8 +2608,21 @@
           <li><a href="yapilandirma.html">Vergi Borçları Yapılandırma</a></li>
         </ul>
       </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Hizmet Verdiğimiz Bölgeler</span><span class="sdizin-n">6</span></summary>
+        <ul>
+          <li><a href="il.html">Türkiye Geneli Online Mali Müşavir</a></li>
+          <li><a href="atasehir-mali-musavir.html">Ataşehir Mali Müşavir</a></li>
+          <li><a href="kadikoy-mali-musavir.html">Kadıköy Mali Müşavir</a></li>
+          <li><a href="uskudar-mali-musavir.html">Üsküdar Mali Müşavir</a></li>
+          <li><a href="cekmekoy-mali-musavir.html">Çekmeköy Mali Müşavir</a></li>
+          <li><a href="sancaktepe-mali-musavir.html">Sancaktepe Mali Müşavir</a></li>
+        </ul>
+      </details>
+      </div>
 
-      <details class="sdizin-grp" open>
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
         <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg></span>E-Dönüşüm, E-Ticaret ve İhracat</span><span class="sdizin-n">10</span></summary>
         <ul>
           <li><a href="e-fatura-rehberi.html">E-Fatura ve E-Arşiv Rehberi</a></li>
@@ -2573,8 +2637,7 @@
           <li><a href="dijital-profesyoneller.html">Dijital Profesyoneller için Teşvik</a></li>
         </ul>
       </details>
-
-      <details class="sdizin-grp" open>
+<details class="sdizin-grp" open>
         <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>SGK, Bağ-Kur ve Emeklilik</span><span class="sdizin-n">10</span></summary>
         <ul>
           <li><a href="emeklilik.html">Ne Zaman Emekli Olurum?</a></li>
@@ -2589,33 +2652,8 @@
           <li><a href="apartman-kapici-istihdam.html">Apartman Kapıcısı İstihdam</a></li>
         </ul>
       </details>
-
-      <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>Hadler, Enflasyon ve Duyurular</span><span class="sdizin-n">9</span></summary>
-        <ul>
-          <li><a href="2026-had.html">2026 Defter Tutma Hadleri</a></li>
-          <li><a href="2026-hadler.html">VUK 177-179-180 Hadleri</a></li>
-          <li><a href="enflasyon-muhasebesi.html">Enflasyon Muhasebesi</a></li>
-          <li><a href="2025-enflasyon-duzeltmesi.html">Enflasyon Düzeltmesi Rehberi</a></li>
-          <li><a href="amortisman-enflasyon.html">Amortisman Nedir, Nasıl Hesaplanır?</a></li>
-          <li><a href="utts-uets-vergi-sgk-gss.html">UTTS, UETS ve Yükümlülükler</a></li>
-          <li><a href="2025-vergi-takvimi.html">Vergi Takvimi ve Önemli Tarihler</a></li>
-          <li><a href="2025-pratik-bilgiler.html">Pratik Bilgiler Konu Başlıkları</a></li>
-          <li><a href="2025-pratik-bilgiler-tablolar.html">Pratik Bilgiler Tabloları</a></li>
-        </ul>
-      </details>
-
-      <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Hizmet Verdiğimiz Bölgeler</span><span class="sdizin-n">6</span></summary>
-        <ul>
-          <li><a href="il.html">Türkiye Geneli Online Mali Müşavir</a></li>
-          <li><a href="atasehir-mali-musavir.html">Ataşehir Mali Müşavir</a></li>
-          <li><a href="kadikoy-mali-musavir.html">Kadıköy Mali Müşavir</a></li>
-          <li><a href="uskudar-mali-musavir.html">Üsküdar Mali Müşavir</a></li>
-          <li><a href="cekmekoy-mali-musavir.html">Çekmeköy Mali Müşavir</a></li>
-          <li><a href="sancaktepe-mali-musavir.html">Sancaktepe Mali Müşavir</a></li>
-        </ul>
-      </details>
+      </div>
+      
 
       </div>
 
@@ -2648,7 +2686,8 @@
 
       <div class="sdizin reveal">
 
-      <details class="sdizin-grp" open>
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
         <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"></path><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"></path><path d="M9 21V13h6v8"></path></svg></span>Perakende ve Ticaret</span><span class="sdizin-n">9</span></summary>
         <ul>
           <li><a href="giyim-magazasi-muhasebesi.html">Giyim Mağazası / Gelinlik-Nişanlık</a></li>
@@ -2662,34 +2701,7 @@
           <li><a href="pazaryeri-muhasebesi.html">Pazaryeri (Trendyol, Hepsiburada)</a></li>
         </ul>
       </details>
-
-      <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 002 2v9"></path><path d="M10 3v7"></path><path d="M14 21V3c3 1 5 4 5 8h-5"></path></svg></span>Yeme-İçme ve Konaklama</span><span class="sdizin-n">7</span></summary>
-        <ul>
-          <li><a href="restoran-kafe-muhasebesi.html">Restoran / Kafe</a></li>
-          <li><a href="firin-pastane-kasap-muhasebesi.html">Fırın, Pastane, Kasap ve Manav</a></li>
-          <li><a href="catering-toplu-yemek-muhasebesi.html">Catering ve Toplu Yemek</a></li>
-          <li><a href="otel-pansiyon-muhasebesi.html">Otel / Pansiyon</a></li>
-          <li><a href="airbnb.html">Airbnb / Kısa Dönem Kiralama</a></li>
-          <li><a href="kafe-restoran-karekod-rehberi.html">Kafe ve Restoranlarda Karekod</a></li>
-          <li><a href="hijyen.html">Karekod ve Hijyen Belgesi Duyurusu</a></li>
-        </ul>
-      </details>
-
-      <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"></path></svg></span>Güzellik, Sağlık ve Spor</span><span class="sdizin-n">7</span></summary>
-        <ul>
-          <li><a href="kuafor-muhasebesi.html">Kuaför / Berber</a></li>
-          <li><a href="guzellik-salonu-muhasebesi.html">Güzellik Salonu / SPA</a></li>
-          <li><a href="spor-salonu-muhasebesi.html">Spor Salonu</a></li>
-          <li><a href="eczane-muhasebesi.html">Eczane</a></li>
-          <li><a href="petshop-veteriner-muhasebesi.html">Pet Shop / Veteriner</a></li>
-          <li><a href="diyetisyen.html">Diyetisyen (Sağlık Birimi Ruhsatı)</a></li>
-          <li><a href="fitness.html">Sporcu, Antrenör ve Hakemler</a></li>
-        </ul>
-      </details>
-
-      <details class="sdizin-grp" open>
+<details class="sdizin-grp" open>
         <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg></span>Hizmet ve Meslekler</span><span class="sdizin-n">7</span></summary>
         <ul>
           <li><a href="serbest-meslek-muhasebesi.html">Serbest Meslek (Avukat, Doktor, Mimar)</a></li>
@@ -2701,9 +2713,24 @@
           <li><a href="temizlik-sirketi-muhasebesi.html">Temizlik Şirketi</a></li>
         </ul>
       </details>
+      </div>
 
-      <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h6v15z"></path></svg></span>Üretim, İnşaat ve Ulaşım</span><span class="sdizin-n">8</span></summary>
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 002 2v9"></path><path d="M10 3v7"></path><path d="M14 21V3c3 1 5 4 5 8h-5"></path></svg></span>Yeme-İçme ve Konaklama</span><span class="sdizin-n">8</span></summary>
+        <ul>
+          <li><a href="restoran-kafe-muhasebesi.html">Restoran / Kafe</a></li>
+          <li><a href="firin-pastane-kasap-muhasebesi.html">Fırın, Pastane, Kasap ve Manav</a></li>
+          <li><a href="catering-toplu-yemek-muhasebesi.html">Catering ve Toplu Yemek</a></li>
+          <li><a href="otel-pansiyon-muhasebesi.html">Otel / Pansiyon</a></li>
+          <li><a href="airbnb.html">Airbnb / Kısa Dönem Kiralama</a></li>
+          <li><a href="kafe-restoran-karekod-rehberi.html">Kafe ve Restoranlarda Karekod</a></li>
+          <li><a href="hijyen.html">Karekod ve Hijyen Belgesi Duyurusu</a></li>
+          <li><a href="itfaiye-raporu.html">Konaklama Tesisleri İtfaiye Raporu</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h6v15z"></path></svg></span>Üretim, İnşaat ve Ulaşım</span><span class="sdizin-n">9</span></summary>
         <ul>
           <li><a href="kucuk-imalat-atolye-muhasebesi.html">Küçük İmalat / Atölye</a></li>
           <li><a href="tekstil-konfeksiyon-muhasebesi.html">Tekstil / Konfeksiyon</a></li>
@@ -2713,25 +2740,40 @@
           <li><a href="taksi.html">Taksiciler</a></li>
           <li><a href="oto-tamir-servisi-muhasebesi.html">Oto Tamir Servisi</a></li>
           <li><a href="oto-yedek-parca-muhasebesi.html">Oto Yedek Parça</a></li>
+          <li><a href="arac-kiralama-yonetmeligi-2027.html">Araç Kiralama Yönetmeliği</a></li>
         </ul>
       </details>
+      </div>
 
-      <details class="sdizin-grp" open>
-        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg></span>Ruhsat, Belge ve Programlar</span><span class="sdizin-n">11</span></summary>
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"></path></svg></span>Güzellik, Sağlık ve Spor</span><span class="sdizin-n">7</span></summary>
+        <ul>
+          <li><a href="kuafor-muhasebesi.html">Kuaför / Berber</a></li>
+          <li><a href="guzellik-salonu-muhasebesi.html">Güzellik Salonu / SPA</a></li>
+          <li><a href="spor-salonu-muhasebesi.html">Spor Salonu</a></li>
+          <li><a href="eczane-muhasebesi.html">Eczane</a></li>
+          <li><a href="petshop-veteriner-muhasebesi.html">Pet Shop / Veteriner</a></li>
+          <li><a href="diyetisyen.html">Diyetisyen (Sağlık Birimi Ruhsatı)</a></li>
+          <li><a href="fitness.html">Sporcu, Antrenör ve Hakemler</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg></span>Ruhsat, Belge ve Programlar</span><span class="sdizin-n">9</span></summary>
         <ul>
           <li><a href="programlar.html"><strong>Programlar</strong> (Muhasebe Ofisleri İçin)</a></li>
           <li><a href="galeri.html">Galeri Yetki Belgesi Başvurusu</a></li>
           <li><a href="galeri-yetki-belgesi-ozel-matrahli-arac-satisi.html">Oto Galeri Yetki Belgesi ve Özel Matrah</a></li>
           <li><a href="galericilik-belgesi.html">Galericilik Belgesi</a></li>
           <li><a href="yapi-muteahhitligi-yetki-belgesi.html">Yapı Müteahhitliği Yetki Belgesi</a></li>
-          <li><a href="arac-kiralama-yonetmeligi-2027.html">Araç Kiralama Yönetmeliği</a></li>
           <li><a href="kuyum.html">Kuyumculukta Nakit İşlemler</a></li>
-          <li><a href="itfaiye-raporu.html">Konaklama Tesisleri İtfaiye Raporu</a></li>
           <li><a href="e-defter-goruntuleyici.html">E-Defter Görüntüleyici</a></li>
           <li><a href="dijital-stajyer.html">Dijital Stajyer</a></li>
           <li><a href="musavir-otomasyon.html">Müşavir Otomasyon</a></li>
         </ul>
       </details>
+      </div>
+      
 
       </div>
 
@@ -2926,7 +2968,7 @@
 
           <div class="contact-row">
 
-            <div class="ico">📞</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"></path></svg></div>
 
             <div class="contact-text">
 
@@ -2942,7 +2984,7 @@
 
           <div class="contact-row">
 
-            <div class="ico">✉️</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></div>
 
             <div class="contact-text">
 
@@ -2958,7 +3000,7 @@
 
           <div class="contact-row">
 
-            <div class="ico">📍</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div>
 
             <div class="contact-text">
 
@@ -2981,6 +3023,8 @@
         </div>
 
         <div class="map-box">
+
+          <div class="map-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span>Ümraniye / İstanbul</span></div>
 
           <iframe src="https://maps.google.com/maps?q=41.023735,29.093180&z=16&output=embed" loading="lazy" title="SMMM Adem Yılmaz Ofis Konumu - Ümraniye, İstanbul"></iframe>
 
