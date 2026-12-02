@@ -1919,6 +1919,18 @@
     .map-box iframe{position:relative;z-index:1;background:transparent;}
     .map-go-btn{z-index:2;}
 
+    /* Telefon: Kurumsal Profil kutularında kelime ortadan bölünmesin (simge üstte, metin tam genişlikte) */
+    @media(max-width:600px){
+      .k-stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;}
+      .k-stat strong{font-size:1.05rem;overflow-wrap:normal;}
+    }
+    @media(max-width:380px){
+      .k-stat{flex-direction:row;align-items:center;gap:14px;}
+      .k-stat strong{font-size:1.15rem;}
+    }
+    /* Telefon: marka alt yazısı iki satıra düşerse dengeli bölünsün (tek başına "MÜŞAVİR" kalmasın) */
+    @media(max-width:520px){.logo-text span:last-child{text-wrap:balance;}}
+
     /* Bölüm boşlukları: SSS ve İletişim biraz daha sıkı */
     #sss{padding-bottom:80px;}
     #iletisim{padding-top:80px;}
