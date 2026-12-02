@@ -508,7 +508,7 @@
 
       display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px;
 
-      align-items: center; padding: 72px 0; width: 100%;
+      align-items: center; padding: 72px 24px; width: 100%;
 
     }
 
@@ -1476,7 +1476,7 @@
 
     .footer-grid {
 
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
 
       margin-bottom: 36px; padding-bottom: 36px;
 
@@ -1838,7 +1838,15 @@
     .service-box .sb-ic{margin-bottom:14px;}
     .service-box .sb-ic + h4::before{display:none;}
     @media(max-width:900px){.k-stats{grid-template-columns:repeat(2,1fr);}}
+    .k-stat{min-width:0;}
+    .k-stat strong{overflow-wrap:anywhere;}
     @media(max-width:600px){.svc-list{grid-template-columns:1fr;}.k-stat{padding:14px;}}
+    @media(max-width:380px){.k-stats{grid-template-columns:1fr;}}
+    @media(max-width:960px){.grid-main-side{grid-template-columns:minmax(0,1fr);}.grid-main-side > *{min-width:0;}}
+    .duyuru-grid-wrapper > *{min-width:0;}
+    .contact-text{min-width:0;}
+    .contact-text span,.contact-text a{overflow-wrap:anywhere;}
+    @media(max-width:360px){.duyuru-grid-wrapper{grid-template-columns:minmax(0,1fr);}.duyuru-sub-tag{display:none;}.contact-text span,.contact-text a{font-size:.95rem;}}
   </style>
   <style>
     /* Danışmanlık (açık) ve Mali Hukuk (koyu) kartları: yatay düzen */
@@ -1853,6 +1861,12 @@
     .service-inner-grid.svc-dark .service-box p{color:rgba(255,255,255,.74);}
     .service-inner-grid.svc-dark .sb-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
     .service-inner-grid.svc-dark .service-box:hover{border-color:rgba(212,175,90,.7);box-shadow:0 14px 34px rgba(8,18,34,.3);}
+  </style>
+  <style>
+    .hesap-quick{max-width:1100px;margin:26px auto 0;text-align:center;font-size:.92rem;color:#5c7086;line-height:2;}
+    .hesap-quick strong{color:#0f1e35;margin-right:6px;}
+    .hesap-quick a{color:#1a3052;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(212,175,90,.5);white-space:nowrap;}
+    .hesap-quick a:hover{color:#b8943f;}
   </style>
 </head>
 
@@ -2120,10 +2134,10 @@
       </div>
 
       <div class="k-stats reveal">
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div><strong>18+</strong><span>Yıl Deneyim</span></div></div>
         <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14.5L7 21l5-3 5 3-1.5-6.5"></path></svg></span><div><strong>2021</strong><span>SMMM Unvanı</span></div></div>
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><div><strong>TÜRMOB</strong><span>Üyesi</span></div></div>
-        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><div><strong>Ümraniye</strong><span>İstanbul</span></div></div>
+        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span><div><strong>2 Üniversite</strong><span>İşletme ve Muhasebe</span></div></div>
+        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><div><strong>29</strong><span>Sektöre Özel Rehber</span></div></div>
+        <div class="k-stat"><span class="k-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path></svg></span><div><strong>%100</strong><span>Online Süreç İmkânı</span></div></div>
       </div>
 
       <div class="kurumsal-card reveal reveal-delay-1">
@@ -2772,6 +2786,16 @@
 
       </div>
 
+      <p class="hesap-quick reveal"><strong>Sık kullanılanlar:</strong>
+        <a href="maas-hesaplama.html">Brüt ↔ Net Maaş</a> ·
+        <a href="kidem-ihbar-tazminati-hesaplama.html">Kıdem ve İhbar Tazminatı</a> ·
+        <a href="vergi-hesaplama.html">Gelir Vergisi, KDV ve Stopaj</a> ·
+        <a href="kurumlar-vergisi-hesaplama.html">Kurumlar Vergisi</a> ·
+        <a href="hizli-hesaplamalar.html">Damga Vergisi ve Geçici Vergi</a> ·
+        <a href="ticari-temerrut-faizi-hesaplama.html">Ticari Temerrüt Faizi</a> ·
+        <a href="muhasebe-hesaplama.html">Amortisman ve Reeskont</a>
+      </p>
+
     </div>
 
   </section>
@@ -3002,10 +3026,32 @@
 
           <a href="#hizmetler">Hizmetlerimiz</a>
 
-          <a href="#pratik-bilgiler">Pratik Bilgiler</a>
+          <a href="#pratik-bilgiler">Rehberler</a>
 
           <a href="hesaplama.html">Hesaplamalar</a>
           <a href="programlar.html">Programlar</a>
+
+          <a href="#sss">S.S.S.</a>
+
+        </div>
+
+        <div class="footer-col">
+
+          <h3>Popüler Rehberler</h3>
+
+          <a href="rehberler.html">Tüm Rehberler</a>
+
+          <a href="sektorlere-ozel-muhasebe.html">Sektöre Özel Muhasebe</a>
+
+          <a href="e-fatura-rehberi.html">E-Fatura ve E-Arşiv</a>
+
+          <a href="kurulus.html">Şahıs Şirketi Kuruluşu</a>
+
+          <a href="yapilandirma.html">Vergi Borcu Yapılandırma</a>
+
+          <a href="hizmet-ihracati-istisnasi.html">Hizmet İhracatı İstisnası</a>
+
+          <a href="emeklilik.html">Ne Zaman Emekli Olurum?</a>
 
         </div>
 
