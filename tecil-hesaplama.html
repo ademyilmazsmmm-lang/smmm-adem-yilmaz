@@ -45,7 +45,7 @@
   }
   *{box-sizing:border-box;}
   body{margin:0;background:#f4f6fb;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);padding:32px 16px 80px;}
-  .sheet{max-width:960px;margin:0 auto;background:var(--paper);border:1px solid var(--paper-line);box-shadow:0 1px 3px rgba(27,42,65,.08),0 12px 32px rgba(27,42,65,.1);}
+  .sheet{max-width:960px;margin:0 auto;overflow-x:hidden;background:var(--paper);border:1px solid var(--paper-line);box-shadow:0 1px 3px rgba(27,42,65,.08),0 12px 32px rgba(27,42,65,.1);}
   .letterhead{padding:36px 44px 24px;border-bottom:3px double var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;}
   .letterhead h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:24px;margin:0 0 4px;}
   .letterhead .role{font-size:12.5px;color:var(--slate);letter-spacing:.4px;text-transform:uppercase;}
@@ -64,12 +64,13 @@
   .tag.kdv{background:var(--gold-soft);color:#5a4718;}
   .tag.vergi{background:#dfe6ee;color:var(--ink-soft);}
   .tag.sgk{background:#e4e0f0;color:#4a3f6b;}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;}
-  .field{display:flex;flex-direction:column;gap:6px;}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0;}
   .field.full{grid-column:1/-1;}
   label{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
   .hint{font-size:11.5px;color:var(--slate);font-weight:400;}
-  input, select{font-family:'Inter',sans-serif;font-size:14.5px;padding:10px 12px;border:1px solid #C9C2AE;background:var(--white);color:var(--ink);border-radius:2px;width:100%;}
+  input, select{font-family:'Inter',sans-serif;font-size:14.5px;padding:10px 12px;border:1px solid #C9C2AE;background:var(--white);color:var(--ink);border-radius:2px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;}
+  select{text-overflow:ellipsis;}
   input:focus, select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);}
   .radio-row{display:flex;gap:18px;padding-top:2px;}
   .radio-row label{display:flex;align-items:center;gap:6px;font-weight:500;font-size:14px;color:var(--ink);}
@@ -114,16 +115,34 @@
   .likidite-result{margin-top:12px;font-size:13.5px;}
   .likidite-result strong{font-family:'IBM Plex Mono',monospace;}
   @media (max-width:640px){
-    .grid, .summary-cards{grid-template-columns:1fr;}
+    .grid, .summary-cards{grid-template-columns:minmax(0,1fr);}
     .letterhead{flex-direction:column;align-items:flex-start;}
     .section, .actions, footer{padding-left:22px;padding-right:22px;}
   }
+  /* Sonuç özeti ekranda da görünür; yazdırmada ayrıca not eklenir */
+  .print-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 28px;font-size:13px;color:var(--ink-soft);}
+  .print-meta span{color:var(--slate);margin-right:6px;}
+  .print-meta b{color:var(--ink);}
+  .print-note{display:none;}
+  @page{size:A4;margin:12mm;}
   @media print{
-    body{background:#fff;padding:0;}
-    .sheet{border:none;box-shadow:none;max-width:100%;}
+    body{background:#fff !important;padding:0 !important;}
+    /* Sayfanın geri kalanını gizle: yalnızca antet + belge başlığı + hesaplama sonucu yazdırılır */
+    .scroll-progress, .header, .page-hero, .trust-strip, .site-contact-section, .site-whatsapp-fab, .sss-section, footer{display:none !important;}
+    .sheet > *:not(.letterhead):not(.doc-title):not(#result){display:none !important;}
+    .sheet{border:none;box-shadow:none;max-width:100%;margin:0;}
+    .letterhead{padding:0 0 10px;}
+    .doc-title{padding:12px 0 0;}
+    .section{padding:14px 0;}
     .actions, .no-print{display:none !important;}
     input, select{border:1px solid #999;}
-    .card, thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .card, thead th, .flag, tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    #planlarIcerik table{page-break-inside:auto;}
+    thead{display:table-header-group;}
+    tfoot{display:table-row-group;}
+    tr{page-break-inside:avoid;break-inside:avoid;}
+    .plan-title{page-break-after:avoid;break-after:avoid;}
+    .print-note{display:block;margin-top:14px;padding-top:10px;border-top:1px solid #999;font-size:11px;color:#444;}
   }
 </style>
 <style>
@@ -481,10 +500,10 @@
       <div class="field full">
         <label>Mükellef Grubu (taksit sayısını belirler)</label>
         <select id="defterTuru" onchange="onDefterChange()">
-          <option value="bilanco">Faal mükellef — bilanço veya işletme hesabı esasına göre defter tutuyor (likidite oranıyla 48 / 60 / 72)</option>
-          <option value="diger">Diğer borçlular — likidite grubu dışında (60 taksit)</option>
+          <option value="bilanco">Bilanço / işletme hesabı esaslı faal mükellef</option>
+          <option value="diger">Diğer borçlular (60 taksit)</option>
         </select>
-        <span class="hint">Kapsam: vergi dairelerince takip edilen, vadesi 30 Kasım 2026 (dahil) ve öncesinde gelmiş borçlar; son başvuru 5 Şubat 2027. ÖTV, BSMV, 2026 geçici vergisi ve SGK borçları kapsam dışıdır. Belediye, il özel idaresi ve bunlara bağlı kuruluşlarda tüm borçlar için 72 taksit uygulanır; bu araç onları ayrıca modellemez.</span>
+        <span class="hint">Bilanço veya işletme hesabı esasına göre defter tutan faal mükellefler likidite oranına göre 48 / 60 / 72 taksit alır; diğer borçlular 60 taksit alır. Kapsam: vergi dairelerince takip edilen, vadesi 30 Kasım 2026 (dahil) ve öncesinde gelmiş borçlar; son başvuru 5 Şubat 2027. ÖTV, BSMV, 2026 geçici vergisi ve SGK borçları kapsam dışıdır. Belediye, il özel idaresi ve bunlara bağlı kuruluşlarda tüm borçlar için 72 taksit uygulanır; bu araç onları ayrıca modellemez.</span>
       </div>
     </div>
   </div>
@@ -552,10 +571,21 @@
 
   <div class="actions">
     <button class="primary" onclick="hesapla()">Hesapla</button>
-    <button class="secondary" onclick="window.print()">PDF Olarak Kaydet / Yazdır</button>
+    <button class="secondary" onclick="yazdir()">PDF Olarak Kaydet / Yazdır</button>
   </div>
 
   <div id="result">
+    <div class="section">
+      <h3>Hesaplama Bilgileri</h3>
+      <div class="print-meta">
+        <div><span>Mükellef:</span><b id="pmMusteri">—</b></div>
+        <div><span>Tecil talep tarihi:</span><b id="pmTarih">—</b></div>
+        <div><span>Yıllık tecil faizi:</span><b id="pmOran">—</b></div>
+        <div><span>İlk taksit ayı:</span><b id="pmIlk">—</b></div>
+        <div style="grid-column:1/-1;"><span>Mükellef grubu:</span><b id="pmGrup">—</b></div>
+      </div>
+    </div>
+
     <div class="section">
       <h3>Özet</h3>
       <div class="summary-cards">
@@ -571,6 +601,7 @@
       <h3>Ödeme Planları</h3>
       <div id="planlarIcerik"></div>
     </div>
+    <div class="print-note">Bu belge bilgilendirme amaçlı tahmini bir ödeme planıdır; resmî ödeme planını vergi dairesi düzenler. Dayanak: 03 Aralık 2026 tarihli ve 33449 sayılı Resmî Gazete'de yayımlanan Tahsilat Genel Tebliği (Seri: B Sıra No: 21). — SMMM Adem Yılmaz · smmmyilmaz.com</div>
   </div>
 
   <div class="section">
@@ -683,6 +714,14 @@ var tierMax = 48;   // diğer vergi borçları için azami taksit
 var kdvMax = 36;    // KDV için azami taksit
 
 document.getElementById('tecilTarihi').valueAsDate = new Date();
+
+function yazdir(){
+  if(document.getElementById('result').style.display !== 'block'){
+    alert('Önce "Hesapla" düğmesine basın; yazdırılacak ödeme planı oluşturulmadı.');
+    return;
+  }
+  window.print();
+}
 
 function fmt(n){ return n.toLocaleString('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
 
@@ -880,6 +919,13 @@ function hesapla(){
   flags += '<div class="flag">Hesap, taksit anaparasına başvuru tarihinden taksit ayının son gününe kadar %' + oran + ' yıllık faiz işletilerek yapılan tahmini bir plandır; resmî ödeme planını vergi dairesi düzenler.</div>';
 
   document.getElementById('flagsBox').innerHTML = flags;
+  document.getElementById('pmMusteri').textContent = document.getElementById('musteri').value.trim() || '—';
+  document.getElementById('pmTarih').textContent = tecilTarihi.toLocaleDateString('tr-TR');
+  document.getElementById('pmOran').textContent = '%' + oran;
+  document.getElementById('pmIlk').textContent = new Date(ilkYil, ilkAy, 1).toLocaleDateString('tr-TR', {month:'long', year:'numeric'});
+  document.getElementById('pmGrup').textContent = (document.getElementById('defterTuru').value === 'diger')
+    ? 'Likidite grubu dışındaki borçlu (azami 60 taksit)'
+    : 'Faal mükellef, bilanço/işletme hesabı esasında' + (likiditeOrani !== null ? ' — likidite oranı ' + likiditeOrani.toFixed(2) : ' — likidite oranı girilmedi');
   document.getElementById('result').style.display = 'block';
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
