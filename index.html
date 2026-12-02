@@ -1868,6 +1868,24 @@
     .hesap-quick a{color:#1a3052;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(212,175,90,.5);white-space:nowrap;}
     .hesap-quick a:hover{color:#b8943f;}
   </style>
+  <style>
+    /* S.S.S.: kompakt tek çerçeve, çizgili satırlar */
+    #sss .faq-two-column-grid{gap:0;background:#fff;border:1px solid var(--gray-200);border-radius:20px;box-shadow:var(--shadow-sm);padding:8px 8px;}
+    #sss .faq-column{gap:0;padding:0 28px;}
+    #sss .faq-column:first-child{border-right:1px solid #eef1f6;}
+    #sss .faq-wrap details{background:transparent;border:none;border-bottom:1px solid #eef1f6;border-radius:0;box-shadow:none;}
+    #sss .faq-column details:last-child{border-bottom:none;}
+    #sss .faq-wrap details[open]{background:transparent;box-shadow:none;}
+    #sss .faq-wrap summary{padding:12px 2px;font-size:.9rem;line-height:1.4;gap:12px;}
+    #sss .faq-wrap summary::after{font-size:1.15rem;}
+    #sss .faq-wrap details[open] summary{color:#b8943f;}
+    #sss .faq-wrap details p{padding:0 2px 14px;font-size:.88rem;line-height:1.55;}
+    #sss .faq-wrap details ul{padding:0 2px 14px 22px;font-size:.88rem;}
+    @media(max-width:960px){
+      #sss .faq-column{padding:0 14px;}
+      #sss .faq-column:first-child{border-right:none;border-bottom:1px solid #eef1f6;}
+    }
+  </style>
 </head>
 
 <body>
