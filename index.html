@@ -508,7 +508,7 @@
 
       display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px;
 
-      align-items: center; padding: 72px 0; width: 100%;
+      align-items: center; padding: 72px 24px; width: 100%;
 
     }
 
@@ -1476,7 +1476,7 @@
 
     .footer-grid {
 
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
 
       margin-bottom: 36px; padding-bottom: 36px;
 
@@ -1571,6 +1571,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Vergi borçlarına 72 aya kadar taksit imkânı var mı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet. 3 Aralık 2026 tarihli Tahsilat Genel Tebliği (Seri B Sıra No 21) ile vadesi 30 Kasım 2026 ve öncesinde gelen vergi borçları için yıllık %18 tecil faiziyle taksit imkânı getirildi: azami 48, 60 veya 72 taksit (KDV için 36), son başvuru 5 Şubat 2027. SGK prim borçları için de SGK Genelgesi 2026/24 ile %18 uygulanıyor, son başvuru ve ilk taksit 31 Ocak 2027."
+      }
+    },
     {
       "@type": "Question",
       "name": "Şirket kuruluşu ne kadar sürer?",
@@ -1774,7 +1782,152 @@
   ]
 }
   </script>
+  <style>
+      .sdizin{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;align-items:start;}
+      @media(max-width:900px){.sdizin{grid-template-columns:repeat(2,1fr);}}
+      @media(max-width:600px){.sdizin{grid-template-columns:1fr;gap:12px;}}
+      .sdizin-grp{background:#fff;border:1px solid #eef1f6;border-top:3px solid var(--gold,#d4af5a);border-radius:16px;padding:6px 24px 10px;box-shadow:0 4px 20px rgba(15,33,55,.06);}
+      .sdizin-grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;}
+      .sdizin-grp summary::-webkit-details-marker{display:none;}
+      .sdizin-t{display:flex;align-items:center;gap:12px;font-family:'Poppins','DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--navy-900,#0f1e35);}
+      .sdizin-ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--navy-mid,#1a3052),var(--navy-950,#081222));color:var(--gold-light,#f0dfa8);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+      .sdizin-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+      .sdizin-n{font-size:.75rem;font-weight:700;color:var(--gold-dark,#b8943f);background:rgba(212,175,90,.14);border-radius:999px;padding:3px 10px;}
+      .sdizin-grp[open] summary{border-bottom:1px solid #eef1f6;margin-bottom:6px;}
+      .sdizin-grp ul{list-style:none;margin:0;padding:0;}
+      .sdizin-grp li a{display:block;padding:7px 0;color:var(--muted,#5c7086);font-size:.9rem;text-decoration:none;transition:.2s;}
+      .sdizin-grp li a strong{color:var(--navy-900,#0f1e35);}
+      .sdizin-grp li a:hover{color:var(--navy-900,#0f1e35);padding-left:6px;}
+      .sdizin-more{text-align:center;margin:28px 0 0;}
+      /* Sektör dizini: koyu tema (Rehberler bölümünden görsel olarak ayrışsın) */
+      #sektor-rehberleri{background:linear-gradient(160deg,#081222 0%,#0f1e35 55%,#1a3052 100%);position:relative;overflow:hidden;}
+      #sektor-rehberleri::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 85% 10%,rgba(212,175,90,.14) 0%,transparent 60%);pointer-events:none;}
+      #sektor-rehberleri .container{position:relative;}
+      #sektor-rehberleri .section-head h2{color:#fff;}
+      #sektor-rehberleri .section-head .subtitle{color:rgba(255,255,255,.72);}
+      #sektor-rehberleri .sdizin-grp{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,90,.22);border-top:3px solid var(--gold,#d4af5a);box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(6px);}
+      #sektor-rehberleri .sdizin-t{color:#fff;}
+      #sektor-rehberleri .sdizin-ic{background:linear-gradient(135deg,var(--gold-light,#f0dfa8),var(--gold,#d4af5a));color:#081222;}
+      #sektor-rehberleri .sdizin-n{background:rgba(212,175,90,.18);color:var(--gold-light,#f0dfa8);}
+      #sektor-rehberleri .sdizin-grp[open] summary{border-bottom-color:rgba(255,255,255,.12);}
+      #sektor-rehberleri .sdizin-grp li a{color:rgba(255,255,255,.78);}
+      #sektor-rehberleri .sdizin-grp li a strong{color:var(--gold-light,#f0dfa8);}
+      #sektor-rehberleri .sdizin-grp li a:hover{color:var(--gold-light,#f0dfa8);}
+      #sektor-rehberleri .btn-index{background:linear-gradient(135deg,var(--gold-light,#f0dfa8),var(--gold,#d4af5a));color:#081222;border-color:transparent;}
+      #sektor-rehberleri .btn-index:hover{filter:brightness(1.06);}
+
+  </style>
+  <style>
+    /* Kurumsal profil ve hizmet çözümleri görsel katman */
+    .k-ic,.svc-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .k-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
+    .k-ic svg,.svc-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .k-timeline{list-style:none;margin:22px 0 0;padding:0 0 0 22px;position:relative;}
+    .k-timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#d4af5a,rgba(212,175,90,.15));}
+    .k-timeline li{position:relative;display:flex;flex-direction:column;gap:2px;padding:0 0 14px;}
+    .k-timeline li:last-child{padding-bottom:0;}
+    .k-timeline li::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #d4af5a;box-sizing:border-box;}
+    .k-tl-y{font-weight:700;color:#b8943f;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;}
+    .k-tl-t{color:#1b2a3b;font-size:.92rem;line-height:1.5;}
+    .k-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;}
+    .k-chips li{background:rgba(212,175,90,.12);border:1px solid rgba(212,175,90,.35);color:#0f1e35;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;}
+    .svc-groups{display:grid;gap:14px;margin-bottom:44px;}
+    .svc-group{background:#fff;border:1px solid #eef1f6;border-left:4px solid #d4af5a;border-radius:16px;padding:18px 22px 14px;box-shadow:0 4px 18px rgba(15,33,55,.06);}
+    .svc-group-h{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+    .svc-group-h h4{margin:0;font-family:'DM Sans',sans-serif;font-size:1.05rem;color:#0f1e35;font-weight:700;}
+    .svc-ic{background:linear-gradient(135deg,#1a3052,#081222);color:#f0dfa8;}
+    .svc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+    .svc-list li{position:relative;padding:8px 0 8px 22px;font-size:.92rem;color:#243447;border-bottom:1px solid #f1f3f8;line-height:1.5;}
+    .svc-list li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid #b8943f;border-bottom:2px solid #b8943f;transform:rotate(-45deg);}
+    .service-box .sb-ic{margin-bottom:14px;}
+    .service-box .sb-ic + h4::before{display:none;}
+    @media(max-width:600px){.svc-list{grid-template-columns:1fr;}}
+    @media(max-width:960px){.grid-main-side{grid-template-columns:minmax(0,1fr);}.grid-main-side > *{min-width:0;}}
+    .duyuru-grid-wrapper > *{min-width:0;}
+    .contact-text{min-width:0;}
+    .contact-text span,.contact-text a{overflow-wrap:anywhere;}
+    @media(max-width:360px){.duyuru-grid-wrapper{grid-template-columns:minmax(0,1fr);}.duyuru-sub-tag{display:none;}.contact-text span,.contact-text a{font-size:.95rem;}}
+  </style>
+  <style>
+    /* Danışmanlık (açık) ve Mali Hukuk (koyu) kartları: yatay düzen */
+    .service-inner-grid.svc-light .service-box,.service-inner-grid.svc-dark .service-box{display:grid;grid-template-columns:54px 1fr;column-gap:18px;row-gap:6px;align-items:start;align-content:start;padding:24px;}
+    .service-inner-grid.svc-light .sb-ic,.service-inner-grid.svc-dark .sb-ic{grid-row:1 / span 2;margin:0;width:54px;height:54px;border-radius:15px;}
+    .service-inner-grid.svc-light .sb-ic svg,.service-inner-grid.svc-dark .sb-ic svg{width:24px;height:24px;}
+    .service-inner-grid.svc-light .service-box h4,.service-inner-grid.svc-dark .service-box h4{margin:0;align-self:center;}
+    .service-inner-grid.svc-light .service-box p,.service-inner-grid.svc-dark .service-box p{grid-column:2;}
+    .service-inner-grid.svc-light .service-box{background:linear-gradient(180deg,#fff 0%,#fafbfd 100%);}
+    .service-inner-grid.svc-dark .service-box{background:linear-gradient(145deg,#081222 0%,#1a3052 100%);border-color:rgba(212,175,90,.3);box-shadow:0 10px 28px rgba(8,18,34,.18);}
+    .service-inner-grid.svc-dark .service-box h4{color:#fff;}
+    .service-inner-grid.svc-dark .service-box p{color:rgba(255,255,255,.74);}
+    .service-inner-grid.svc-dark .sb-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
+    .service-inner-grid.svc-dark .service-box:hover{border-color:rgba(212,175,90,.7);box-shadow:0 14px 34px rgba(8,18,34,.3);}
+  </style>
+  <style>
+    .hesap-quick{max-width:1100px;margin:26px auto 0;text-align:center;font-size:.92rem;color:#5c7086;line-height:2;}
+    .hesap-quick strong{color:#0f1e35;margin-right:6px;}
+    .hesap-quick a{color:#1a3052;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(212,175,90,.5);white-space:nowrap;}
+    .hesap-quick a:hover{color:#b8943f;}
+  </style>
+  <style>
+    /* S.S.S.: kompakt tek çerçeve, çizgili satırlar */
+    #sss .faq-two-column-grid{gap:0;background:#fff;border:1px solid var(--gray-200);border-radius:20px;box-shadow:var(--shadow-sm);padding:8px 8px;}
+    #sss .faq-column{gap:0;padding:0 28px;}
+    #sss .faq-column:first-child{border-right:1px solid #eef1f6;}
+    #sss .faq-wrap details{background:transparent;border:none;border-bottom:1px solid #eef1f6;border-radius:0;box-shadow:none;}
+    #sss .faq-column details:last-child{border-bottom:none;}
+    #sss .faq-wrap details[open]{background:transparent;box-shadow:none;}
+    #sss .faq-wrap summary{padding:12px 2px;font-size:.9rem;line-height:1.4;gap:12px;}
+    #sss .faq-wrap summary::after{font-size:1.15rem;}
+    #sss .faq-wrap details[open] summary{color:#b8943f;}
+    #sss .faq-wrap details p{padding:0 2px 14px;font-size:.88rem;line-height:1.55;}
+    #sss .faq-wrap details ul{padding:0 2px 14px 22px;font-size:.88rem;}
+    @media(max-width:960px){
+      #sss .faq-column{padding:0 14px;}
+      #sss .faq-column:first-child{border-right:none;border-bottom:1px solid #eef1f6;}
+    }
+  </style>
+  <style>
+    /* ── Ana sayfa bütünlük düzeltmeleri ── */
+
+    /* Üst menü: marka alt yazısı tek satır */
+    .logo{flex-shrink:0;}
+    .logo-text span:last-child{white-space:nowrap;}
+    @media(max-width:520px){.logo{flex-shrink:1;min-width:0;}.logo-text span:last-child{white-space:normal;}}
+
+    /* Hizmetler: tek tip kart dili (Rehberler kartlarıyla aynı: beyaz, altın üst çizgi) */
+    #hizmetler .svc-group{border:1px solid #eef1f6;border-top:3px solid #d4af5a;border-left:1px solid #eef1f6;}
+    #hizmetler .service-inner-grid.svc-light .service-box,
+    #hizmetler .service-inner-grid.svc-dark .service-box{background:#fff;border:1px solid #eef1f6;border-top:3px solid #d4af5a;box-shadow:0 4px 18px rgba(15,33,55,.06);}
+    #hizmetler .service-inner-grid .service-box::before{display:none;}
+    #hizmetler .service-inner-grid.svc-dark .service-box h4{color:#0f1e35;}
+    #hizmetler .service-inner-grid.svc-dark .service-box p{color:#5c7086;}
+    #hizmetler .service-inner-grid.svc-dark .service-box:hover{border-color:#eef1f6;border-top-color:#d4af5a;box-shadow:0 12px 30px rgba(15,33,55,.12);}
+    #hizmetler .service-inner-grid.svc-dark .sb-ic{background:linear-gradient(135deg,#f0dfa8,#d4af5a);color:#081222;}
+
+    /* Rehberler / Sektör: dengeli üç sütun (kart tabanları aynı hizada biter) */
+    .sdizin{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;}
+    .sdizin-col{display:flex;flex-direction:column;gap:20px;min-width:0;}
+    .sdizin-col > .sdizin-grp:last-child{flex:1;}
+    @media(max-width:900px){.sdizin{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}.sdizin-col{display:contents;}}
+    @media(max-width:600px){.sdizin{grid-template-columns:minmax(0,1fr);}}
+
+    /* İletişim: çizgi ikonlar ve harita yedek zemini */
+    .contact-row .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+    .map-box{background:linear-gradient(135deg,#eef2f8,#dde5f0);min-height:400px;}
+    .map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#5c7086;font-weight:600;font-size:.95rem;}
+    .map-fallback svg{width:46px;height:46px;fill:none;stroke:#b8943f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    .map-box iframe{position:relative;z-index:1;background:transparent;}
+    .map-go-btn{z-index:2;}
+
+    /* Telefon: marka alt yazısı iki satıra düşerse dengeli bölünsün (tek başına "MÜŞAVİR" kalmasın) */
+    @media(max-width:520px){.logo-text span:last-child{text-wrap:balance;}}
+
+    /* Bölüm boşlukları: SSS ve İletişim biraz daha sıkı */
+    #sss{padding-bottom:80px;}
+    #iletisim{padding-top:80px;}
+  </style>
 </head>
+
 
 <body>
 
@@ -1813,8 +1966,6 @@
         <a href="hesaplama.html">Hesaplamalar</a>
 
         <a href="programlar.html">Programlar<span class="nav-rozet-ai">AI</span></a>
-
-        <a href="#sss">S.S.S.</a>
 
         <a href="https://portal.smmmyilmaz.com/" class="nav-portal" rel="noopener">Mükellef Girişi</a>
 
@@ -2051,6 +2202,12 @@
 
             <p>2021 yılında Serbest Muhasebeci Mali Müşavir (SMMM) unvanını alarak bağımsız olarak hizmet vermeye başladım. Bununla birlikte, uzun yıllar görev yaptığım muhasebe ofisine yönetici ve danışmanlık desteği sunmaya devam etmekteyim.</p>
 
+            <ol class="k-timeline">
+              <li><span class="k-tl-y">2008</span><span class="k-tl-t">Eskişehir Üniversitesi İşletme ve Süleyman Demirel Üniversitesi Muhasebe mezuniyeti</span></li>
+              <li><span class="k-tl-y">Sonrasında</span><span class="k-tl-t">Profesyonel bir muhasebe ofisinde yönetici</span></li>
+              <li><span class="k-tl-y">2021</span><span class="k-tl-t">SMMM unvanı ve bağımsız hizmet</span></li>
+            </ol>
+
           </div>
 
           <div class="k-right k-text">
@@ -2060,6 +2217,11 @@
             <p>Ulusal ve uluslararası firmalara; muhasebe sistemlerinin kurulumu, mali denetim, iç kontrol süreçleri, şirket kuruluşları ve vergi yönetimi alanlarında kapsamlı danışmanlık ve profesyonel hizmetler sunmaktayım.</p>
 
             <p>Ağırlıklı olarak finansal raporlama, vergi mevzuatı, SGK ve iş hukuku uygulamaları, mali analiz, denetim ve işletme süreçlerinin iyileştirilmesi konularında uçtan uca destek sağlamaktayım.</p>
+
+            <ul class="k-chips">
+              <li>Muhasebe Sistemleri Kurulumu</li><li>Mali Denetim</li><li>İç Kontrol</li><li>Şirket Kuruluşları</li>
+              <li>Vergi Yönetimi</li><li>Finansal Raporlama</li><li>Vergi Mevzuatı</li><li>SGK ve İş Hukuku</li><li>Mali Analiz</li>
+            </ul>
 
           </div>
 
@@ -2097,52 +2259,48 @@
 
           <h3 class="service-section-title">Mali Müşavirlik Hizmetleri</h3>
 
-          <div class="list-box">
-
-            <ul class="grid-two-col-list">
-
-              <li>3568 sayılı Kanununa göre mali müşavirlik</li>
-
-              <li>Bütçe ve nakit akış tablolarının hazırlanması</li>
-
-              <li>Muhasebe defterlerinin tutulması</li>
-
-              <li>Bilanço ve beyannamelerin hazırlanması</li>
-
-              <li>Muhasebe sistem kurulumları</li>
-
-              <li>Çalışan bordrolarının düzenlenmesi</li>
-
-              <li>İşe giriş — çıkış işlemleri</li>
-
-              <li>Personel özlük dosyalarının hazırlanması</li>
-
-              <li>Vergi, sigorta ve ücret hesaplamaları</li>
-
-              <li>İzin defterlerinin tutulması</li>
-
-              <li>SSK bildirgeleri ve stopaj beyannameleri</li>
-
-              <li>Resmi kurumlara bildirimler</li>
-
-              <li>Ticaret Odası, SGK, Bağkur işlemleri</li>
-
-              <li>İş sözleşmeleri ve iş hukuku belgeleri</li>
-
-              <li>Devlet ve SGK teşvik işlemleri</li>
-
-            </ul>
-
+          <div class="svc-groups">
+            <div class="svc-group">
+              <div class="svc-group-h"><span class="svc-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"></path></svg></span><h4>Muhasebe ve Beyan</h4></div>
+              <ul class="svc-list">
+                <li>3568 sayılı Kanununa göre mali müşavirlik</li>
+                <li>Bütçe ve nakit akış tablolarının hazırlanması</li>
+                <li>Muhasebe defterlerinin tutulması</li>
+                <li>Bilanço ve beyannamelerin hazırlanması</li>
+                <li>Muhasebe sistem kurulumları</li>
+              </ul>
+            </div>
+            <div class="svc-group">
+              <div class="svc-group-h"><span class="svc-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.6-3.7-5.5"></path></svg></span><h4>Bordro ve Personel</h4></div>
+              <ul class="svc-list">
+                <li>Çalışan bordrolarının düzenlenmesi</li>
+                <li>İşe giriş — çıkış işlemleri</li>
+                <li>Personel özlük dosyalarının hazırlanması</li>
+                <li>Vergi, sigorta ve ücret hesaplamaları</li>
+                <li>İzin defterlerinin tutulması</li>
+              </ul>
+            </div>
+            <div class="svc-group">
+              <div class="svc-group-h"><span class="svc-ic"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"></path><path d="M9 21v-6h6v6"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></span><h4>Resmi İşlemler ve Teşvik</h4></div>
+              <ul class="svc-list">
+                <li>SSK bildirgeleri ve stopaj beyannameleri</li>
+                <li>Resmi kurumlara bildirimler</li>
+                <li>Ticaret Odası, SGK, Bağkur işlemleri</li>
+                <li>İş sözleşmeleri ve iş hukuku belgeleri</li>
+                <li>Devlet ve SGK teşvik işlemleri</li>
+              </ul>
+            </div>
           </div>
 
 
 
           <h3 class="service-section-title">Danışmanlık Hizmetleri</h3>
 
-          <div class="service-inner-grid">
+          <div class="service-inner-grid svc-light">
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle></svg></span>
               <h4>Vergi Danışmanlığı</h4>
 
               <p>Şirket yapınıza en uygun vergi planlamasının yapılması ve yasal hakların optimizasyonu.</p>
@@ -2151,6 +2309,7 @@
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
               <h4>İş ve SGK Mevzuatı</h4>
 
               <p>İş hukuku süreçleri, personel risk yönetimi ve en güncel SGK teşviklerinden faydalanma rehberliği.</p>
@@ -2159,6 +2318,7 @@
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3z"></path><path d="M4 17a3 3 0 013-3h12"></path></svg></span>
               <h4>Muhasebe Süreçleri</h4>
 
               <p>Finansal verimliliği artırmak için şirket içi iç kontrol ve muhasebe sistemlerinin kurulması.</p>
@@ -2167,6 +2327,7 @@
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg></span>
               <h4>Uluslararası Vergilendirme</h4>
 
               <p>Çifte vergilendirme anlaşmaları ve yurt dışı yatırım fırsatları konusunda stratejik danışmanlık.</p>
@@ -2179,10 +2340,11 @@
 
           <h3 class="service-section-title">Mali Hukuk Hizmetleri</h3>
 
-          <div class="service-inner-grid">
+          <div class="service-inner-grid svc-dark">
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></span>
               <h4>Görüş & Raporlama</h4>
 
               <p>Mali tablolar ve kritik mali uyuşmazlıklar için yasal mevzuata dayalı resmi yazılı görüş hazırlanması.</p>
@@ -2191,6 +2353,7 @@
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3"></path><path d="M17 17H4l3 3"></path></svg></span>
               <h4>Uzlaşma Süreçleri</h4>
 
               <p>Vergi daireleri ile çıkabilecek uyuşmazlıklarda resmi uzlaşma heyeti süreçlerinin yönetilmesi.</p>
@@ -2199,6 +2362,7 @@
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path></svg></span>
               <h4>Mali İnceleme</h4>
 
               <p>Banka, finans kurumları veya adli makamlar için derinlemesine mali inceleme ve bilirkişi analizleri.</p>
@@ -2207,6 +2371,7 @@
 
             <div class="service-box">
 
+              <span class="svc-ic sb-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14"></path><path d="M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"></path></svg></span>
               <h4>Tahkim & Hakemlik</h4>
 
               <p>Kamu kurumları ve özel ticari anlaşmazlıklarda tarafsız mali hakemlik hizmetleri.</p>
@@ -2220,6 +2385,16 @@
 
 
         <aside class="sidebar-stack">
+
+          <div class="sidebar-alert reveal">
+
+            <span class="alert-tag">Yeni · 3 Aralık 2026</span>
+
+            <h3>Vergi ve SGK Borçlarına %18 Faizle Taksit</h3>
+
+            <p>Vergi borçları için son başvuru <strong>5 Şubat 2027</strong>, SGK prim borçları için <strong>31 Ocak 2027</strong>; yıllık %18 tecil faiziyle taksit imkânı. <a href="yapilandirma.html" style="color:var(--gold-light);font-weight:700;">Ayrıntılar ve ödeme planı hesaplama →</a></p>
+
+          </div>
 
          
 
@@ -2300,7 +2475,7 @@
                  Elle güncelleme yapılacaksa aşağıdaki tarih ve alış/satış değerlerini değiştirin. -->
             <div class="kira-oran-box">
               <div class="kira-oran-head">
-                <span class="doviz-tarih">01.12.2026</span>
+                <span class="doviz-tarih">03.12.2026</span>
                 <span class="kira-oran-note">TCMB Gösterge Niteliğindeki Döviz Kuru</span>
               </div>
               <div class="doviz-table">
@@ -2309,18 +2484,18 @@
                 </div>
                 <div class="doviz-row">
                   <span class="doviz-name">USD</span>
-                  <span class="doviz-val doviz-usd-alis">50,72</span>
-                  <span class="doviz-val doviz-usd-satis">50,81</span>
+                  <span class="doviz-val doviz-usd-alis">50,77</span>
+                  <span class="doviz-val doviz-usd-satis">50,86</span>
                 </div>
                 <div class="doviz-row">
                   <span class="doviz-name">EUR</span>
-                  <span class="doviz-val doviz-eur-alis">55,33</span>
-                  <span class="doviz-val doviz-eur-satis">55,43</span>
+                  <span class="doviz-val doviz-eur-alis">55,14</span>
+                  <span class="doviz-val doviz-eur-satis">55,24</span>
                 </div>
                 <div class="doviz-row">
                   <span class="doviz-name">GBP</span>
-                  <span class="doviz-val doviz-gbp-alis">66,18</span>
-                  <span class="doviz-val doviz-gbp-satis">66,52</span>
+                  <span class="doviz-val doviz-gbp-alis">65,98</span>
+                  <span class="doviz-val doviz-gbp-satis">66,33</span>
                 </div>
               </div>
             </div>
@@ -2329,20 +2504,20 @@
                  aşağıdaki ay etiketini ve iki yüzde değerini güncelleyin. Kaynak: data.tuik.gov.tr -->
             <div class="kira-oran-box">
               <div class="kira-oran-head">
-                <span class="kira-oran-ay">Ekim 2026</span>
+                <span class="kira-oran-ay">Kasım 2026</span>
                 <span class="kira-oran-note">TÜFE 12 Aylık Ortalama · Yasal Kira Artış Tavanı</span>
               </div>
               <div class="kira-oran-grid">
                 <div class="kira-oran-item">
                   <span class="kira-oran-label">Konut (Ev) Kirası</span>
-                  <span class="kira-oran-value">%31,23</span>
+                  <span class="kira-oran-value">%31,13</span>
                 </div>
                 <div class="kira-oran-item">
                   <span class="kira-oran-label">İşyeri Kirası</span>
-                  <span class="kira-oran-value">%31,23</span>
+                  <span class="kira-oran-value">%31,13</span>
                 </div>
               </div>
-              <span class="kira-oran-next">Sonraki güncelleme: Aralık 2026 ayının ilk haftasında (TÜİK TÜFE açıklamasıyla birlikte)</span>
+              <span class="kira-oran-next">Sonraki güncelleme: Ocak 2027 ayının ilk haftasında (TÜİK TÜFE açıklamasıyla birlikte)</span>
             </div>
 
             <div class="duyuru-grid-wrapper">
@@ -2373,8 +2548,6 @@
 
   </section>
 
-
-
   <section class="section section-white" id="pratik-bilgiler">
 
     <div class="container">
@@ -2383,319 +2556,246 @@
 
         <h2>Rehberler</h2>
 
-        <p class="subtitle">Sektörünüze özel mevzuat rehberleri ve pratik bilgiler.</p>
+        <p class="subtitle">Şirket kuruluşundan vergi, SGK ve ihracata kadar mevzuat rehberleri ve pratik bilgiler.</p>
 
         <div class="gold-rule"></div>
 
       </div>
 
-      <div class="pratik-grid">
-
-        <a class="pratik-link reveal reveal-delay-1" href="konut-kdv-oranlari.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-
-          </div>
-
-          Konut Teslimlerinde KDV Oranları
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="emeklilik.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-
-          </div>
-
-          Ne Zaman Emekli Olurum?
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="il.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-
-          </div>
-
-          Hizmet Verdiğimiz Bölgeler
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="diyetisyen.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-
-          </div>
-
-          Diyetisyen ve SMHB Ruhsat Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="fitness.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-
-          </div>
-
-          Antrenör ve Sporcular için Vergi Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="airbnb.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"></path><path d="M9 21V12h6v9"></path></svg>
-
-          </div>
-
-          Airbnb ve Kısa Dönem Kiralama Vergisi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="genc-girisimci-istisnasi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-
-          </div>
-
-          Genç Girişimci Kazanç İstisnası Nedir?
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="hizmet-ihracati-istisnasi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-
-          </div>
-
-          Yurt Dışı Hizmet İhracatı İstisnası
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="sahis-mi-limited-mi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-
-          </div>
-
-          Şahıs Şirketi mi Limited Şirket mi?
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="yapilandirma.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
-
-          </div>
-
-          Vergi Borçları Yapılandırma Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="2026-had.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-
-          </div>
-
-          2026 Defter Tutma Hadleri
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="galeri-yetki-belgesi-ozel-matrahli-arac-satisi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm14 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM5 17V9l2-5h10l2 5v8"></path></svg>
-
-          </div>
-
-          Oto Galeri Yetki Belgesi Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="vergiacilis.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-
-          </div>
-
-          Yeni Mükellef Rehberi: Şirket Açarken Bilmeniz Gerekenler
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="kooperatif.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>
-
-          </div>
-
-          Kooperatif Kuruluşu Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="sskbagkur.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"></path></svg>
-
-          </div>
-
-          Şirket Ortaklarında Sigortalılık Statüsü
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="gv20b.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3H8l-2 4h12z"></path><circle cx="12" cy="14" r="3"></circle></svg>
-
-          </div>
-
-          Sosyal İçerik Üreticiliğinde GVK 20/B İstisnası ve Bağ-Kur
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="gmsi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
-
-          </div>
-
-          GMSİ Rehberi: Kira Geliri ve Değer Artış Kazancı
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="taksi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="1" y="9" width="22" height="9" rx="2"></rect><circle cx="7" cy="20" r="2"></circle><circle cx="17" cy="20" r="2"></circle><path d="M4 9l2-5h12l2 5"></path></svg>
-
-          </div>
-
-          Taksiciler için 2026 Vergi Rehberi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="motor-kurye-muhasebesi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 18h6M15 6h2l3 5v4h-3M4 18l3-9h5l3 6"></path></svg>
-
-          </div>
-
-          Motor Kurye Muhasebesi: Esnaf Kurye ve Bağ-Kur
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-3" href="dijital-profesyoneller.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"></path></svg>
-
-          </div>
-
-          Dijital Profesyoneller için %100 Hizmet İhracatı Teşviki
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="mikro-ihracat.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3H8L4 7h16l-4-4z"></path><path d="M2 12h20"></path></svg>
-
-          </div>
-
-          Etsy, Amazon, Shopify Satıcıları için Mikro İhracat ve %0 KDV
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-2" href="pazaryeri-muhasebesi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"></path><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"></path><path d="M9 21V13h6v8"></path></svg>
-
-          </div>
-
-          Trendyol, Hepsiburada, N11 Satıcıları için Pazaryeri Muhasebesi
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-3" href="eczane-muhasebesi.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"></path><path d="M9 21v-6h6v6"></path><path d="M12 3v6M9 6h6"></path></svg>
-
-          </div>
-
-          Eczane Muhasebesi ve Açılışı
-
-        </a>
-
-        <a class="pratik-link reveal reveal-delay-1" href="sektorlere-ozel-muhasebe.html">
-
-          <div class="pratik-icon-wrap">
-
-            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-
-          </div>
-
-          Sektöre Özel Muhasebe Rehberleri (23 Sektör)
-
-        </a>
+      <div class="sdizin reveal">
+
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"></path><path d="M9 21v-6h6v6"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></span>Şirket Kuruluşu ve Mükellefiyet</span><span class="sdizin-n">10</span></summary>
+        <ul>
+          <li><a href="hangi-sirket-turu-uygun.html">Hangi Şirket Türü Size Daha Uygun?</a></li>
+          <li><a href="kurulus.html">Şahıs Şirketi Kurulum Rehberi</a></li>
+          <li><a href="limited-sirket-kurulus.html">Limited Şirket Kuruluşu</a></li>
+          <li><a href="anonim-sirket-kurulus.html">Anonim Şirket Kuruluşu</a></li>
+          <li><a href="sahis-mi-limited-mi.html">Şahıs Şirketi mi Limited mi?</a></li>
+          <li><a href="vergiacilis.html">Yeni Mükellef Rehberi</a></li>
+          <li><a href="genc.html">Genç Girişimci Teşviki</a></li>
+          <li><a href="genc-girisimci-istisnasi.html">Genç Girişimci Kazanç İstisnası</a></li>
+          <li><a href="basit-usulden-gercek-usule-gecis.html">Basit Usulden Gerçek Usule Geçiş</a></li>
+          <li><a href="kooperatif.html">Kooperatif Kuruluşu Rehberi</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>Hadler, Enflasyon ve Duyurular</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="2026-had.html">2026 Defter Tutma Hadleri</a></li>
+          <li><a href="2026-hadler.html">VUK 177-179-180 Hadleri</a></li>
+          <li><a href="enflasyon-muhasebesi.html">Enflasyon Muhasebesi</a></li>
+          <li><a href="2025-enflasyon-duzeltmesi.html">Enflasyon Düzeltmesi Rehberi</a></li>
+          <li><a href="amortisman-enflasyon.html">Amortisman Nedir, Nasıl Hesaplanır?</a></li>
+          <li><a href="utts-uets-vergi-sgk-gss.html">UTTS, UETS ve Yükümlülükler</a></li>
+          <li><a href="2025-vergi-takvimi.html">Vergi Takvimi ve Önemli Tarihler</a></li>
+          <li><a href="2025-pratik-bilgiler.html">Pratik Bilgiler Konu Başlıkları</a></li>
+          <li><a href="2025-pratik-bilgiler-tablolar.html">Pratik Bilgiler Tabloları</a></li>
+        </ul>
+      </details>
+      </div>
+
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>Vergi, Beyan ve Kira Geliri</span><span class="sdizin-n">12</span></summary>
+        <ul>
+          <li><a href="yapilandirma.html"><strong>Yeni:</strong> Vergi ve SGK Borcuna %18 Faizle Taksit</a></li>
+          <li><a href="gmsi.html">GMSİ: Kira Geliri ve Değer Artış Kazancı</a></li>
+          <li><a href="gmsi2025.html">Mart 2027 Gelir Vergisi Beyan Rehberi</a></li>
+          <li><a href="2025-kira-geliri-beyan-rehberi.html">Kira Geliri Beyan Rehberi</a></li>
+          <li><a href="2025gmsi.html">Konut Kira Geliri İstisnası</a></li>
+          <li><a href="kdv-oranlari-uygulama.html">KDV Oranları ve Uygulamaları</a></li>
+          <li><a href="konut-kdv-oranlari.html">Konut Teslimlerinde KDV Oranları</a></li>
+          <li><a href="kat-karsiligi-daire-satisi-5-yil-kurali.html">Kat Karşılığı Daire Satışı ve 5 Yıl Kuralı</a></li>
+          <li><a href="kdv-iade-rehberi.html">KDV İade ve Mahsup Rehberi</a></li>
+          <li><a href="gider.html">Hangi Harcamalar Gider Yazılır?</a></li>
+          <li><a href="gider-pusulasi.html">Gider Pusulası Nedir?</a></li>
+          <li><a href="vergi-tur-kodlari.html">Vergi Türü Kodları</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Hizmet Verdiğimiz Bölgeler</span><span class="sdizin-n">6</span></summary>
+        <ul>
+          <li><a href="il.html">Türkiye Geneli Online Mali Müşavir</a></li>
+          <li><a href="atasehir-mali-musavir.html">Ataşehir Mali Müşavir</a></li>
+          <li><a href="kadikoy-mali-musavir.html">Kadıköy Mali Müşavir</a></li>
+          <li><a href="uskudar-mali-musavir.html">Üsküdar Mali Müşavir</a></li>
+          <li><a href="cekmekoy-mali-musavir.html">Çekmeköy Mali Müşavir</a></li>
+          <li><a href="sancaktepe-mali-musavir.html">Sancaktepe Mali Müşavir</a></li>
+        </ul>
+      </details>
+      </div>
+
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg></span>E-Dönüşüm, E-Ticaret ve İhracat</span><span class="sdizin-n">10</span></summary>
+        <ul>
+          <li><a href="e-fatura-rehberi.html">E-Fatura ve E-Arşiv Rehberi</a></li>
+          <li><a href="eticaret.html">E-Ticaret ve Pazaryeri Muhasebesi</a></li>
+          <li><a href="eticaret1.html">E-Ticaret Mali Müşavirlik Hizmeti</a></li>
+          <li><a href="mikro-ihracat.html">Mikro İhracat ve %0 KDV (Etsy, Amazon)</a></li>
+          <li><a href="ihrac-kayitli-satislar-rehberi.html">İhraç Kayıtlı Satışlar Rehberi</a></li>
+          <li><a href="hizmet-ihracati-istisnasi.html">Yurt Dışı Hizmet İhracatı İstisnası</a></li>
+          <li><a href="hizmet-ihraci.html">Yurt Dışına Hizmet Verenlere Vergi Avantajı</a></li>
+          <li><a href="rehber.html">%100 Hizmet İhracatı İndirimi</a></li>
+          <li><a href="yazilim-ihracatinda-vergi-istisnalari.html">Yazılım ve Bilişim İhracatı</a></li>
+          <li><a href="dijital-profesyoneller.html">Dijital Profesyoneller için Teşvik</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>SGK, Bağ-Kur ve Emeklilik</span><span class="sdizin-n">10</span></summary>
+        <ul>
+          <li><a href="emeklilik.html">Ne Zaman Emekli Olurum?</a></li>
+          <li><a href="eyt-erken-emeklilik.html">EYT ve Erken Emeklilik</a></li>
+          <li><a href="sgk-bagkur-emeklilik.html">SGK / Bağ-Kur Emeklilik Planlaması</a></li>
+          <li><a href="sskbagkur.html">Şirket Ortaklarında Sigortalılık</a></li>
+          <li><a href="gv20b.html">GVK 20/B ve Bağ-Kur (İçerik Üreticileri)</a></li>
+          <li><a href="asgari-ucret-agi-2025.html">Asgari Ücret ve AGİ</a></li>
+          <li><a href="resmi-tatil-ucretleri.html">Resmi Tatil Çalışma Ücretleri</a></li>
+          <li><a href="asgari-iscilik-hesabi.html">Asgari İşçilik Hesabı (Yapı İşleri)</a></li>
+          <li><a href="ssk-10-gun-siniri.html">SSK 10 Gün Sınırı</a></li>
+          <li><a href="apartman-kapici-istihdam.html">Apartman Kapıcısı İstihdam</a></li>
+        </ul>
+      </details>
+      </div>
+      
 
       </div>
 
-      <div class="pratik-more reveal">
-
-        <a class="btn btn-index" href="rehberler.html">
-
-          Tüm Rehberleri Görüntüle (106 Rehber ve Araç)
-
-        </a>
-
-      </div>
+      <p class="sdizin-more reveal"><a class="btn btn-index" href="rehberler.html">Tüm Rehberleri Görüntüle</a></p>
 
     </div>
 
+    <script>
+      (function(){ if (window.matchMedia && window.matchMedia('(max-width:600px)').matches) {
+        document.querySelectorAll('#pratik-bilgiler .sdizin-grp').forEach(function(d){ d.removeAttribute('open'); });
+      } })();
+    </script>
+
   </section>
 
-  <section class="section section-alt" id="hesaplama-araclari">
+  <section class="section section-alt" id="sektor-rehberleri">
+
+
+    <div class="container">
+
+      <div class="section-head center reveal">
+
+        <h2>Sektörünüze Özel Rehberler</h2>
+
+        <p class="subtitle">Bakkaldan eczaneye, kuaförden inşaata kadar işletme türünüze özel vergi, muhasebe ve ruhsat bilgileri.</p>
+
+        <div class="gold-rule"></div>
+
+      </div>
+
+      <div class="sdizin reveal">
+
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"></path><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"></path><path d="M9 21V13h6v8"></path></svg></span>Perakende ve Ticaret</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="giyim-magazasi-muhasebesi.html">Giyim Mağazası / Gelinlik-Nişanlık</a></li>
+          <li><a href="bakkal-muhasebesi.html">Bakkal / Market</a></li>
+          <li><a href="kirtasiye-muhasebesi.html">Kırtasiye</a></li>
+          <li><a href="mobilya-muhasebesi.html">Mobilya Mağazası</a></li>
+          <li><a href="elektronik-beyaz-esya-muhasebesi.html">Elektronik / Beyaz Eşya</a></li>
+          <li><a href="zuccaciye-ev-esyasi-muhasebesi.html">Züccaciye / Ev Eşyası</a></li>
+          <li><a href="cicekci-muhasebesi.html">Çiçekçi</a></li>
+          <li><a href="toptanci-muhasebesi.html">Toptancı</a></li>
+          <li><a href="pazaryeri-muhasebesi.html">Pazaryeri (Trendyol, Hepsiburada)</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg></span>Hizmet ve Meslekler</span><span class="sdizin-n">7</span></summary>
+        <ul>
+          <li><a href="serbest-meslek-muhasebesi.html">Serbest Meslek (Avukat, Doktor, Mimar)</a></li>
+          <li><a href="emlak-danismanligi-muhasebesi.html">Emlak Danışmanlığı</a></li>
+          <li><a href="reklam-ajansi-muhasebesi.html">Reklam / Dijital Pazarlama</a></li>
+          <li><a href="fotografcilik-muhasebesi.html">Fotoğrafçılık / Prodüksiyon</a></li>
+          <li><a href="sanatci-manken-oyuncu-muhasebesi.html">Manken, Şarkıcı ve Oyuncular</a></li>
+          <li><a href="sinema-muhasebesi.html">Sinema İşletmesi</a></li>
+          <li><a href="temizlik-sirketi-muhasebesi.html">Temizlik Şirketi</a></li>
+        </ul>
+      </details>
+      </div>
+
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 002 2v9"></path><path d="M10 3v7"></path><path d="M14 21V3c3 1 5 4 5 8h-5"></path></svg></span>Yeme-İçme ve Konaklama</span><span class="sdizin-n">8</span></summary>
+        <ul>
+          <li><a href="restoran-kafe-muhasebesi.html">Restoran / Kafe</a></li>
+          <li><a href="firin-pastane-kasap-muhasebesi.html">Fırın, Pastane, Kasap ve Manav</a></li>
+          <li><a href="catering-toplu-yemek-muhasebesi.html">Catering ve Toplu Yemek</a></li>
+          <li><a href="otel-pansiyon-muhasebesi.html">Otel / Pansiyon</a></li>
+          <li><a href="airbnb.html">Airbnb / Kısa Dönem Kiralama</a></li>
+          <li><a href="kafe-restoran-karekod-rehberi.html">Kafe ve Restoranlarda Karekod</a></li>
+          <li><a href="hijyen.html">Karekod ve Hijyen Belgesi Duyurusu</a></li>
+          <li><a href="itfaiye-raporu.html">Konaklama Tesisleri İtfaiye Raporu</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h6v15z"></path></svg></span>Üretim, İnşaat ve Ulaşım</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="kucuk-imalat-atolye-muhasebesi.html">Küçük İmalat / Atölye</a></li>
+          <li><a href="tekstil-konfeksiyon-muhasebesi.html">Tekstil / Konfeksiyon</a></li>
+          <li><a href="insaat-muteahhitlik-muhasebesi.html">İnşaat / Müteahhitlik</a></li>
+          <li><a href="nakliye-lojistik-muhasebesi.html">Nakliye / Lojistik</a></li>
+          <li><a href="motor-kurye-muhasebesi.html">Motor Kurye</a></li>
+          <li><a href="taksi.html">Taksiciler</a></li>
+          <li><a href="oto-tamir-servisi-muhasebesi.html">Oto Tamir Servisi</a></li>
+          <li><a href="oto-yedek-parca-muhasebesi.html">Oto Yedek Parça</a></li>
+          <li><a href="arac-kiralama-yonetmeligi-2027.html">Araç Kiralama Yönetmeliği</a></li>
+        </ul>
+      </details>
+      </div>
+
+      <div class="sdizin-col">
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"></path></svg></span>Güzellik, Sağlık ve Spor</span><span class="sdizin-n">7</span></summary>
+        <ul>
+          <li><a href="kuafor-muhasebesi.html">Kuaför / Berber</a></li>
+          <li><a href="guzellik-salonu-muhasebesi.html">Güzellik Salonu / SPA</a></li>
+          <li><a href="spor-salonu-muhasebesi.html">Spor Salonu</a></li>
+          <li><a href="eczane-muhasebesi.html">Eczane</a></li>
+          <li><a href="petshop-veteriner-muhasebesi.html">Pet Shop / Veteriner</a></li>
+          <li><a href="diyetisyen.html">Diyetisyen (Sağlık Birimi Ruhsatı)</a></li>
+          <li><a href="fitness.html">Sporcu, Antrenör ve Hakemler</a></li>
+        </ul>
+      </details>
+<details class="sdizin-grp" open>
+        <summary><span class="sdizin-t"><span class="sdizin-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg></span>Ruhsat, Belge ve Programlar</span><span class="sdizin-n">9</span></summary>
+        <ul>
+          <li><a href="programlar.html"><strong>Programlar</strong> (Muhasebe Ofisleri İçin)</a></li>
+          <li><a href="galeri.html">Galeri Yetki Belgesi Başvurusu</a></li>
+          <li><a href="galeri-yetki-belgesi-ozel-matrahli-arac-satisi.html">Oto Galeri Yetki Belgesi ve Özel Matrah</a></li>
+          <li><a href="galericilik-belgesi.html">Galericilik Belgesi</a></li>
+          <li><a href="yapi-muteahhitligi-yetki-belgesi.html">Yapı Müteahhitliği Yetki Belgesi</a></li>
+          <li><a href="kuyum.html">Kuyumculukta Nakit İşlemler</a></li>
+          <li><a href="e-defter-goruntuleyici.html">E-Defter Görüntüleyici</a></li>
+          <li><a href="dijital-stajyer.html">Dijital Stajyer</a></li>
+          <li><a href="musavir-otomasyon.html">Müşavir Otomasyon</a></li>
+        </ul>
+      </details>
+      </div>
+      
+
+      </div>
+
+      <p class="sdizin-more reveal"><a class="btn btn-index" href="sektorlere-ozel-muhasebe.html">Tüm Sektör Rehberlerini Görüntüle</a></p>
+
+    </div>
+
+    <script>
+      (function(){ if (window.matchMedia && window.matchMedia('(max-width:600px)').matches) {
+        document.querySelectorAll('#sektor-rehberleri .sdizin-grp').forEach(function(d){ d.removeAttribute('open'); });
+      } })();
+    </script>
+
+  </section>
+
+  <section class="section section-white" id="hesaplama-araclari">
 
     <style>
       .hesap-tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;}
@@ -2738,7 +2838,7 @@
           <div class="ht-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
           <div>
             <h3>Tecil ve Taksitlendirme Hesaplama Aracı</h3>
-            <p>Vergi borçlarınız için tecil faizi ve taksit planı</p>
+            <p>Vergi ve SGK borçlarınız için %18 faizli taksit planı</p>
           </div>
         </a>
 
@@ -2751,6 +2851,16 @@
         </a>
 
       </div>
+
+      <p class="hesap-quick reveal"><strong>Sık kullanılanlar:</strong>
+        <a href="maas-hesaplama.html">Brüt ↔ Net Maaş</a> ·
+        <a href="kidem-ihbar-tazminati-hesaplama.html">Kıdem ve İhbar Tazminatı</a> ·
+        <a href="vergi-hesaplama.html">Gelir Vergisi, KDV ve Stopaj</a> ·
+        <a href="kurumlar-vergisi-hesaplama.html">Kurumlar Vergisi</a> ·
+        <a href="hizli-hesaplamalar.html">Damga Vergisi ve Geçici Vergi</a> ·
+        <a href="ticari-temerrut-faizi-hesaplama.html">Ticari Temerrüt Faizi</a> ·
+        <a href="muhasebe-hesaplama.html">Amortisman ve Reeskont</a>
+      </p>
 
     </div>
 
@@ -2773,6 +2883,7 @@
       <div class="faq-wrap faq-two-column-grid reveal">
 
         <div class="faq-column">
+          <details><summary><a href="yapilandirma.html" style="color:inherit;text-decoration:none;">Vergi borçlarına 72 aya kadar taksit imkânı var mı?</a></summary><p>Evet. 3 Aralık 2026 tarihli Tahsilat Genel Tebliği (Seri B Sıra No 21) ile vadesi 30 Kasım 2026 ve öncesinde gelen vergi borçları için yıllık %18 tecil faiziyle taksit imkânı getirildi: azami 48, 60 veya 72 taksit (KDV için 36), son başvuru 5 Şubat 2027. SGK prim borçları için de SGK Genelgesi 2026/24 ile %18 uygulanıyor, son başvuru ve ilk taksit 31 Ocak 2027.</p></details>
 
           <details><summary>Şirket kuruluşu ne kadar sürer?</summary><p>Genellikle gerekli evraklar tamamlandıktan sonra 1–2 iş günü içinde ticaret odası tescili tamamlanır.</p></details>
 
@@ -2864,7 +2975,7 @@
 
           <div class="contact-row">
 
-            <div class="ico">📞</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"></path></svg></div>
 
             <div class="contact-text">
 
@@ -2880,7 +2991,7 @@
 
           <div class="contact-row">
 
-            <div class="ico">✉️</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></div>
 
             <div class="contact-text">
 
@@ -2896,7 +3007,7 @@
 
           <div class="contact-row">
 
-            <div class="ico">📍</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div>
 
             <div class="contact-text">
 
@@ -2919,6 +3030,8 @@
         </div>
 
         <div class="map-box">
+
+          <div class="map-fallback" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span>Ümraniye / İstanbul</span></div>
 
           <iframe src="https://maps.google.com/maps?q=41.023735,29.093180&z=16&output=embed" loading="lazy" title="SMMM Adem Yılmaz Ofis Konumu - Ümraniye, İstanbul"></iframe>
 
@@ -2982,10 +3095,32 @@
 
           <a href="#hizmetler">Hizmetlerimiz</a>
 
-          <a href="#pratik-bilgiler">Pratik Bilgiler</a>
+          <a href="#pratik-bilgiler">Rehberler</a>
 
           <a href="hesaplama.html">Hesaplamalar</a>
           <a href="programlar.html">Programlar</a>
+
+          <a href="#sss">S.S.S.</a>
+
+        </div>
+
+        <div class="footer-col">
+
+          <h3>Popüler Rehberler</h3>
+
+          <a href="rehberler.html">Tüm Rehberler</a>
+
+          <a href="sektorlere-ozel-muhasebe.html">Sektöre Özel Muhasebe</a>
+
+          <a href="e-fatura-rehberi.html">E-Fatura ve E-Arşiv</a>
+
+          <a href="kurulus.html">Şahıs Şirketi Kuruluşu</a>
+
+          <a href="yapilandirma.html">Vergi Borcu Yapılandırma</a>
+
+          <a href="hizmet-ihracati-istisnasi.html">Hizmet İhracatı İstisnası</a>
+
+          <a href="emeklilik.html">Ne Zaman Emekli Olurum?</a>
 
         </div>
 
