@@ -147,6 +147,19 @@
     .program-gorsel { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 630; object-fit: cover; background: var(--navy); }
     .etiket.ozel { background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark)); color: var(--navy); font-weight: 700; }
     .incele { margin-top: auto; align-self: flex-start; font-weight: 700; color: var(--navy); background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark)); padding: 9px 20px; border-radius: 999px; font-size: .92rem; }
+    .program-karti { position: relative; }
+    .aksiyon { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .aksiyon .incele { margin-top: 0; }
+    .incele-link { text-decoration: none; }
+    .incele-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .video-btn { position: relative; z-index: 2; font: inherit; font-size: .92rem; font-weight: 700; color: var(--navy); background: #fff; border: 2px solid var(--gold); padding: 7px 16px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .video-btn:hover { background: #fff8e6; }
+    .video-btn:focus-visible, .incele-link:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 2px; }
+    .video-dialog { width: min(94vw, 960px); padding: 0; border: 0; border-radius: 14px; background: #000; overflow: hidden; }
+    .video-dialog::backdrop { background: rgba(8,18,34,.82); }
+    .video-dialog .vd-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--navy); color: #fff; font-size: .95rem; }
+    .video-dialog .vd-close { font: inherit; background: transparent; color: #fff; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
+    .video-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .yakinda { margin-top: 26px; color: #6b7c8f; font-size: .9rem; }
     footer { background: var(--navy); color: #aeb9c9; text-align: center; padding: 22px 16px; font-size: .88rem; }
     footer a { color: var(--gold); text-decoration: none; }
@@ -216,7 +229,7 @@
     <div class="program-grid">
       <!-- YENİ PROGRAM EKLEMEK İÇİN: aşağıdaki kartı kopyalayıp adı, açıklamayı ve bağlantıyı değiştirin;
            programın kendi sayfasını (örn. yeni-program.html) dijital-stajyer.html'den kopyalayarak hazırlayın. -->
-      <a class="program-karti" href="dijital-stajyer.html">
+      <div class="program-karti">
         <div class="program-ust">
           <img src="programlar/dijital-stajyer-logo.png" alt="Dijital Stajyer robot logosu" width="56" height="56">
           <div>
@@ -230,10 +243,10 @@
           <div class="etiketler">
             <span class="etiket">Luca</span><span class="etiket">e-Fatura</span><span class="etiket">Kâr/Zarar</span><span class="etiket">KDV</span><span class="etiket">Rapor</span>
           </div>
-          <span class="incele">İncele ve indir →</span>
+          <div class="aksiyon"><a class="incele incele-link" href="dijital-stajyer.html">İncele ve indir →</a><button type="button" class="video-btn" aria-label="Tanıtım videosunu izle" data-video="programlar/dijital-stajyer-tanitim.mp4" data-poster="programlar/dijital-stajyer-poster.jpg" data-title="Dijital Stajyer tanıtım videosu"><span aria-hidden="true">▶</span> Video izle</button></div>
         </div>
-      </a>
-      <a class="program-karti" href="musavir-otomasyon.html">
+      </div>
+      <div class="program-karti">
         <div class="program-ust">
           <img src="programlar/musavir-otomasyon-logo.png" alt="Müşavir Otomasyon Sistemi logosu" width="56" height="56">
           <div>
@@ -247,9 +260,9 @@
           <div class="etiketler">
             <span class="etiket">Tahakkuk</span><span class="etiket">WhatsApp</span><span class="etiket">E-posta</span><span class="etiket">Vade</span><span class="etiket">SGK</span>
           </div>
-          <span class="incele">İncele ve indir →</span>
+          <div class="aksiyon"><a class="incele incele-link" href="musavir-otomasyon.html">İncele ve indir →</a><button type="button" class="video-btn" aria-label="Tanıtım videosunu izle" data-video="programlar/musavir-otomasyon-tanitim.mp4" data-poster="programlar/musavir-otomasyon-poster.jpg" data-title="Müşavir Otomasyon tanıtım videosu"><span aria-hidden="true">▶</span> Video izle</button></div>
         </div>
-      </a>
+      </div>
       <div class="program-karti" id="mukellef-portali">
         <div class="program-ust">
           <img src="programlar/e-arsiv-fatura-logo.png" alt="Mükellef Portalı logosu" width="56" height="56">
@@ -258,7 +271,7 @@
             <p>Web uygulaması · Telefon ve bilgisayar</p>
           </div>
         </div>
-        <video class="program-gorsel" controls preload="none" playsinline poster="programlar/mukellef-portali-tanitim-poster.jpg" width="1280" height="720" style="aspect-ratio:16/9;max-width:none;box-shadow:none;border-radius:0;margin:0" aria-label="Mükellef Portalı tanıtım videosu">
+        <video id="mukellef-video" class="program-gorsel" controls preload="none" playsinline poster="programlar/mukellef-portali-tanitim-poster.jpg" width="1280" height="720" style="aspect-ratio:16/9;max-width:none;box-shadow:none;border-radius:0;margin:0" aria-label="Mükellef Portalı tanıtım videosu">
           <source src="programlar/mukellef-portali-tanitim.mp4" type="video/mp4">
           Tarayıcınız video oynatmayı desteklemiyor.
         </video>
@@ -271,7 +284,7 @@
           <div class="etiketler">
             <span class="etiket">e-Arşiv fatura</span><span class="etiket">Vergi dairesi</span><span class="etiket">Borç / Tebligat</span><span class="etiket">Beyanname · Tahakkuk</span><span class="etiket">Banka evrakı</span><span class="etiket">KDV raporu</span><span class="etiket">SGK borç</span><span class="etiket">E-Borcu Yoktur</span><span class="etiket">Belgelerim</span><span class="etiket">Vergi takvimi</span><span class="etiket">Mobil</span>
           </div>
-          <a class="incele" href="https://portal.smmmyilmaz.com/" rel="noopener">Giriş yap →</a>
+          <div class="aksiyon"><a class="incele" href="https://portal.smmmyilmaz.com/" rel="noopener">Giriş yap →</a><button type="button" class="video-btn" aria-label="Tanıtım videosunu izle" data-inline="mukellef-video"><span aria-hidden="true">▶</span> Video izle</button></div>
         </div>
       </div>
       <a class="program-karti" href="e-defter-goruntuleyici.html">
@@ -393,5 +406,34 @@
 <a class="site-whatsapp-fab" href="https://wa.me/905536194134" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
+<dialog id="videoDialog" class="video-dialog" aria-label="Tanıtım videosu">
+  <div class="vd-bar"><strong id="vdTitle">Tanıtım videosu</strong><button type="button" class="vd-close" aria-label="Kapat">✕</button></div>
+  <video id="vdVideo" controls playsinline preload="none"></video>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('videoDialog');
+  var vid = document.getElementById('vdVideo');
+  var ttl = document.getElementById('vdTitle');
+  function kapat() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function () { vid.pause(); vid.removeAttribute('src'); vid.removeAttribute('poster'); vid.load(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) kapat(); });
+  dlg.querySelector('.vd-close').addEventListener('click', kapat);
+  document.querySelectorAll('.video-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.inline) {
+        var v = document.getElementById(b.dataset.inline);
+        if (v) { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        return;
+      }
+      ttl.textContent = b.dataset.title || 'Tanıtım videosu';
+      vid.setAttribute('poster', b.dataset.poster || '');
+      vid.src = b.dataset.video;
+      dlg.showModal();
+      var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+  });
+})();
+</script>
 </body>
 </html>
