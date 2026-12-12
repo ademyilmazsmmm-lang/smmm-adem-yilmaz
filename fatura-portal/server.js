@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2026-12-04-339";
+const SURUM = "2026-12-12-340";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -900,6 +900,10 @@ async function api(req, res, yol) {
     return cevap(res, 404, { hata: "Bulunamadı." });
   }
   if (!m.kullanici || (!m.gibSifre && !gib.MOCK)) return cevap(res, 400, { hata: "Bu mükellef için GİB / Dijital Vergi Dairesi kullanıcı kodu ve şifresi girilmemiş (Ayarlar)." });
+  if (yol === "/api/kimlik-kopya") { /* ofis, Dijital VD / e-Arşiv girişi için kullanıcı kodu ve şifreyi (tarayıcıda elle yapıştırmak üzere) alır; her istek kayda geçer */
+    ofisGerek(o); gunluk(o, mid, "GİB kullanıcı kodu / şifresi ofise gösterildi (Dijital VD girişi)", "");
+    return cevap(res, 200, { kullanici: String(m.kullanici || ""), sifre: String(m.gibSifre || "") });
+  }
   if (yol === "/api/taslak") {
     const x = modelTemiz(g, true, typeof g.banka === "string" ? g.banka : m.profil && m.profil.banka), uuid = crypto.randomUUID();
     const r = await istemci(m).taslak((v) => gib.faturaGovdesi(x, uuid, v));
