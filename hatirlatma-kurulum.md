@@ -122,19 +122,13 @@ Sana gelen her hatırlatma mailinde **"✓ Yapıldı, tamamlandı say"** düğme
 
 Sayfa, çalışan Fatura Portalı ile aynı yapıyla kurulur: `hatirlatma-manifest.json` (display: standalone), simgeler ve Apple meta satırları. iPhone'da Safari'de sayfayı açıp **Paylaş → Ana Ekrana Ekle** demek yeterlidir. Simge eklendiği andaki ayarı hatırladığı için ayar değişince eski simge silinip yeniden eklenmelidir. (Not: iPhone'da tam ekranda yazı yazılamıyorsa, manifest'siz eski usul ekleme ya da eski simge kullanılıyordur; simgeyi silip yeniden ekleyin.)
 
-### Tam ekranda klavye açılmazsa: uygulama içi klavye
+### Tam ekranda klavye (iPhone)
 
-iOS 18'de ana ekrandan açılan (tam ekran) web uygulamalarında, sistem klavyesi zaman zaman hiç açılmıyor (WebKit hatası; sayfa kodundan düzeltilemiyor). Bu yüzden sayfada yalnızca ana ekran modunda devreye giren, Türkçe harfli (ı, ğ, ü, ş, ö, ç; büyük İ/I doğru) bir **uygulama içi klavye** vardır:
-
-- Bir yazı kutusuna dokunduğunuzda sistem klavyesi açılırsa o kullanılır; kutu odak almazsa ya da aynı kutuya 5 saniye içinde ikinci kez dokunulduğunda hâlâ klavye görünmüyorsa uygulama içi klavye kendiliğinden açılır.
-- Kilit ekranında ve ilk kurulumda "Klavye açılmıyor mu? Uygulama içi klavyeyi aç" bağlantısı vardır.
-- **Ayarlar → Klavye**: *Otomatik* (varsayılan), *Her zaman uygulama içi* ya da *Yalnızca sistem klavyesi*. Seçim telefonda saklanır.
-- Klavyede **Yapıştır** (panodan), **Bitti** (kapatır) ve **Git** (formu kaydeder / giriş yapar) tuşları bulunur.
-- Normal Safari'de (ana ekran dışında) bu klavye hiç görünmez.
+Bir dönem iOS 18'de tam ekran uygulamada klavye açılmadığı için sayfaya "uygulama içi klavye" eklenmişti; sorun geçtiği için kullanıcı isteğiyle kaldırıldı (sürüm 34). Klavye yine açılmazsa: uygulamayı ana ekrandan tamamen kapatıp yeniden aç; olmazsa simgeyi silip Safari'den yeniden ekle. Eski çözüm git geçmişinde (sürüm 33, `hatirlatma.html`) duruyor.
 
 ### Bilgisayarda (Chrome / Edge) uygulama gibi açma
 
-Masaüstüne sadece adres kısayolu bırakılırsa sayfa normal sekmede açılır. Uygulama penceresi (adres çubuğu yok, e-Arşiv Fatura gibi) için sayfa Chrome'da açılıp adres çubuğunun sağındaki **Yükle** simgesine tıklanır (ya da ⋮ → Kaydet ve paylaş → **Sayfayı uygulama olarak yükle**). Eski kısayol silinir. Uygulama penceresinde uygulama içi klavye görünmez (yalnızca dokunmatik cihazlarda çıkar).
+Masaüstüne sadece adres kısayolu bırakılırsa sayfa normal sekmede açılır. Uygulama penceresi (adres çubuğu yok, e-Arşiv Fatura gibi) için sayfa Chrome'da açılıp adres çubuğunun sağındaki **Yükle** simgesine tıklanır (ya da ⋮ → Kaydet ve paylaş → **Sayfayı uygulama olarak yükle**). Eski kısayol silinir.
 
 ## Google Takvim'e eşitleme (telefon bildirimi)
 

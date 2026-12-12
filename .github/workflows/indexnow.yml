@@ -1,0 +1,61 @@
+name: IndexNow Bildirimi
+
+# main'e yeni/değişen HTML sayfa girince Bing, Yandex vb. arama motorlarına haber verir.
+# (Google IndexNow desteklemez; Google için Search Console kullanılır.)
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.html'
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Boşlukla ayrılmış tam URL listesi (boşsa son commit''te değişen sayfalar)'
+        required: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bildirilecek URL listesini hazırla
+        env:
+          INPUT_URLS: ${{ github.event.inputs.urls }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -e
+          HOST="smmmyilmaz.com"
+          if [ -n "$INPUT_URLS" ]; then
+            printf '%s\n' $INPUT_URLS > urls.txt
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="$(git rev-parse HEAD~1)"; fi
+            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' | grep -v '/' | while read -r f; do
+              if [ "$f" = "index.html" ]; then echo "https://$HOST/"; else echo "https://$HOST/$f"; fi
+            done | head -100 > urls.txt
+          fi
+          echo "Bildirilecek URL sayısı: $(wc -l < urls.txt)"
+          cat urls.txt
+
+      - name: Yayının tamamlanmasını bekle (GitHub Pages)
+        run: sleep 150
+
+      - name: IndexNow'a gönder
+        run: |
+          [ -s urls.txt ] || { echo "Gönderilecek URL yok."; exit 0; }
+          KEYFILE="$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1)"
+          KEY="$(cat "$KEYFILE")"
+          jq -n --arg host "smmmyilmaz.com" --arg key "$KEY" --arg loc "https://smmmyilmaz.com/$KEYFILE" \
+            --rawfile urls urls.txt \
+            '{host:$host, key:$key, keyLocation:$loc, urlList: ($urls | split("\n") | map(select(length>0)))}' > payload.json
+          cat payload.json
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow yanıt kodu: $code"; cat resp.txt
+          case "$code" in 200|202) exit 0;; *) exit 1;; esac
