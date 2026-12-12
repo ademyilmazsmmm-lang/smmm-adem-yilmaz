@@ -3743,13 +3743,24 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   /* Dijital VD'ye kendi Chrome'unuzdan girmek için kullanıcı kodu / şifre kopyalama (yalnız ofis; sunucu her seferinde kayda geçirir) */
   document.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-kimlik]"); if (!b) return; var me = b.closest("[data-mid]"), kid = me ? me.getAttribute("data-mid") : VD.mid; if (!kid) return;
-    var tur = b.getAttribute("data-kimlik"), kb = b.parentNode && b.parentNode.parentNode, d = (kb && kb.querySelector("[data-kimlik-d]")) || { textContent: "" }; b.disabled = true;
-    api("/api/kimlik-kopya", "POST", { mukellefId: kid }).then(function(r){
-      var t = tur === "sifre" ? r.sifre : r.kullanici; if (!t) { d.textContent = tur === "sifre" ? "Bu mükellef için şifre kayıtlı değil (Ayarlar)." : "Kullanıcı kodu kayıtlı değil (Ayarlar)."; return; }
-      var ok = function(){ d.textContent = (tur === "sifre" ? "Şifre" : "Kullanıcı kodu") + " kopyalandı; giriş sayfasındaki kutuya yapıştırın."; };
-      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(ok, function(){ d.textContent = "Kopyalanamadı: tarayıcı izin vermedi."; });
-      var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (x) { d.textContent = "Kopyalanamadı."; } ta.remove();
-    }, function(er){ if (!oturumDustu(er)) d.textContent = er.message; }).then(function(){ b.disabled = false; });
+    var tur = b.getAttribute("data-kimlik"), kb = b.parentNode && b.parentNode.parentNode, d = (kb && kb.querySelector("[data-kimlik-d]")) || { textContent: "" }, ad = tur === "sifre" ? "Şifre" : "Kullanıcı kodu"; b.disabled = true;
+    var yaz = function(m){ d.textContent = m; };
+    /* Sunucudan gelen değer, dokunuş izni bitmeden panoya yazılmalı (iPhone/Safari): ClipboardItem'a söz (promise) verilir, kopyalama dokunuşla başlar */
+    var deger = api("/api/kimlik-kopya", "POST", { mukellefId: kid }).then(function(r){ var t = tur === "sifre" ? r.sifre : r.kullanici; if (!t) throw new Error(tur === "sifre" ? "Bu mükellef için şifre kayıtlı değil (Ayarlar)." : "Kullanıcı kodu kayıtlı değil (Ayarlar)."); return t; });
+    var bitir = function(){ b.disabled = false; };
+    var yedek = function(){ return deger.then(function(t){ /* eski yol: yeni sürümler ve masaüstü Chrome'da çalışır */
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function(){ yaz(ad + " kopyalandı; giriş sayfasındaki kutuya yapıştırın."); });
+      var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (x) { ok = false; } ta.remove();
+      if (!ok) throw new Error("kopyalanamadi"); yaz(ad + " kopyalandı; giriş sayfasındaki kutuya yapıştırın.");
+    }); };
+    var hata = function(er){ if (oturumDustu(er)) return; var kopyaHata = !(er && er.message && er.message !== "kopyalanamadi" && !/denied|permission|NotAllowed/i.test(er.message + (er.name || "")));
+      if (!kopyaHata) return yaz(er.message);
+      /* pano izni verilmediyse değer ekranda seçilebilir gösterilir (yalnız ofis hesabı bu düğmeyi görür) */
+      deger.then(function(t){ if (d.nodeType) { d.textContent = "Otomatik kopyalanamadı. Elle seçip kopyalayın: "; var s = document.createElement("b"); s.textContent = t; s.style.userSelect = "all"; s.style.webkitUserSelect = "all"; s.style.overflowWrap = "anywhere"; d.appendChild(s); } else yaz("Kopyalanamadı: tarayıcı izin vermedi."); }, function(){ yaz("Kopyalanamadı: tarayıcı izin vermedi."); }); };
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      try { navigator.clipboard.write([new ClipboardItem({ "text/plain": deger.then(function(t){ return new Blob([t], { type: "text/plain" }); }) })]).then(function(){ yaz(ad + " kopyalandı; giriş sayfasındaki kutuya yapıştırın."); }, function(er){ if (er && er.name === "NotAllowedError") return yedek().catch(hata); hata(er); }).then(bitir); return; } catch (x) { /* ClipboardItem desteklenmiyor: eski yol */ }
+    }
+    yedek().catch(hata).then(bitir);
   });
   function vdSekmeCiz(){
     var dbm = mBul(VD.mid), dbVar = !!(dbm && dbm.defterBeyan); var dbc = $("vdSeg").querySelector('[data-vd="hesapozeti"]'); if (dbc) dbc.hidden = !dbVar; if (VD.sek === "hesapozeti" && !dbVar) VD.sek = "borc";
