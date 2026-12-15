@@ -508,13 +508,15 @@ class FirmaEkranPenceresi:
                 title=f"KDV1 beyannameleri: {onceki:%m/%Y} ya da {hedef:%m/%Y} (birden çok seçilebilir)")
         if not yollar:
             return
-        okunan, okunamayan = [], []
+        okunan, okunamayan, tahakkuklar = [], [], []
         self.w.configure(cursor="watch")
         self.w.update_idletasks()
         try:
             for yol in yollar:
                 try:
                     okunan.append(beyanname.oku(yol))
+                except beyanname.TahakkukFisi:   # beyannamenin yaninda inen tahakkuk fisi: hata degil
+                    tahakkuklar.append(Path(yol).name)
                 except beyanname.BeyannameDegil as e:
                     okunamayan.append((Path(yol).name, str(e)))
         except RuntimeError as e:  # pypdf kurulu degil
@@ -544,10 +546,13 @@ class FirmaEkranPenceresi:
             sonuc.append(("—", b.unvan or b.dosya, "Dönem tutmuyor", b.dosya, b.donem, ""))
         for ad, neden in okunamayan:
             sonuc.append(("—", ad, "Okunamadı", neden, "", ""))
+        for ad in tahakkuklar:
+            sonuc.append(("—", ad, "Atlandı", "Tahakkuk fişi (beyanname değil)", "", ""))
         self.arayuz._detay_penceresi(
             f"Beyannameden devir — {yazilan} firmaya yazıldı",
             ("Tablodaki firma", "Beyannamedeki ad", "Durum", "Kaynak", "Dönem", "Devreden KDV"),
-            sonuc, (f"{yazilan} / {len(yollar)} dosya yazıldı", "", "", "", "", ""),
+            sonuc, (f"{yazilan} / {len(yollar) - len(tahakkuklar)} beyanname yazıldı"
+                    + (f" ({len(tahakkuklar)} tahakkuk fişi atlandı)" if tahakkuklar else ""), "", "", "", "", ""),
             [f"Kontrol edilen dönem {hedef:%m/%Y}: {hedef:%m/%Y} beyannamesinden \"101 - Önceki Dönemden"
              f" Devreden\", {onceki:%m/%Y} beyannamesinden \"Sonraki Döneme Devreden\" alındı"
              " (ikisi aynı tutardır).",

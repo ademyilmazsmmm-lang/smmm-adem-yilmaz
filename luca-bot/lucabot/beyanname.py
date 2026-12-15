@@ -32,6 +32,10 @@ class BeyannameDegil(ValueError):
     """PDF bir KDV1 beyannamesi degil ya da okunamadi."""
 
 
+class TahakkukFisi(BeyannameDegil):
+    """PDF tahakkuk fisi: hata degil, beyannamenin yaninda inen ikinci dosya; atlanir."""
+
+
 @dataclass
 class Beyanname:
     dosya: str
@@ -56,11 +60,18 @@ def pdf_metni(yol):
         from pypdf import PdfReader
     except ImportError as e:
         raise RuntimeError("PDF okuyucu (pypdf) kurulu değil; kurulum.bat'ı yeniden çalıştırın") from e
-    try:
-        okuyucu = PdfReader(str(yol))
-        return "\n".join(s.extract_text(extraction_mode="layout") or "" for s in okuyucu.pages)
-    except Exception as e:
-        raise BeyannameDegil(f"PDF okunamadı ({type(e).__name__})") from e
+    son = None
+    for siki in (True, False):   # yarim inmis/bozuk akisli PDF'ler (PdfStreamError) gevsek kipte cogu zaman okunur
+        try:
+            okuyucu = PdfReader(str(yol), strict=siki)
+            metin = "\n".join(s.extract_text(extraction_mode="layout") or "" for s in okuyucu.pages)
+            if metin.strip():
+                return metin
+            son = ValueError("PDF'te metin yok")
+        except Exception as e:
+            son = e
+    ipucu = " — dosya eksik/bozuk inmiş olabilir; yeniden indirin" if "Stream" in type(son).__name__ else ""
+    raise BeyannameDegil(f"PDF okunamadı ({type(son).__name__}){ipucu}") from son
 
 
 def _deger(metin, etiket):
@@ -69,8 +80,8 @@ def _deger(metin, etiket):
     return m.group(1).strip() if m else ""
 
 
-def _tutar(metin, desen):
-    m = re.search(desen + r"[^\n]*?" + TUTAR + r"[ \t]*$", metin, re.M)
+def _tutar(metin, desen, bayrak=0):
+    m = re.search(desen + r"[^\n]*?" + TUTAR + r"[ \t]*$", metin, re.M | bayrak)
     return tutar_cozumle(m.group(1)) if m else None
 
 
@@ -94,31 +105,50 @@ def _donem(metin, dosya_adi):
 
 
 def cozumle(metin, dosya_adi=""):
-    """Beyanname metninden Beyanname; KDV1 degilse BeyannameDegil."""
+    """Beyanname metninden Beyanname; KDV1 degilse BeyannameDegil (tahakkuk fisiyse TahakkukFisi).
+
+    Iki Luca/GIB PDF duzenini de okur: eski ("Vergi Kimlik Numarasi (TC Kimlik No)", "Soyadi (Unvani)", "Sonraki Doneme
+    Devreden Katma Deger Vergisi", "101 - Onceki Donemden Devreden") ve 2026 sonrasi yeni duzen ("Vergi Kimlik No",
+    "Adi Soyadi/Unvani", "Sonraki Doneme Devreden" + alt satirda "KDV", "Onceki donemden devreden KDV" satiri)."""
     duz = sadelestir(metin)
+    if "TAHAKKUK FISI" in duz[:300]:
+        raise TahakkukFisi("tahakkuk fişi (beyanname değil), atlandı")
     # KDV2 (sorumlu sifatiyla) baslikta belirtilir; KDV1'in govdesinde de "Sorumlu Sifatiyla Beyan Edilerek Odenen KDV" satiri
     # (indirim turu) bulunabilir, bu yuzden yalniz baslik bolgesine bakilir.
     if "KATMA DEGER VERGISI BEYANNAMESI" not in duz or "SORUMLU SIFATIYLA" in duz[:duz.find("KATMA DEGER VERGISI BEYANNAMESI") + 400]:
         raise BeyannameDegil("KDV1 beyannamesi değil")
     bas, bit = _donem(metin, dosya_adi)
-    vkn = re.search(r"Vergi Kimlik Numarası \(TC Kimlik No\)\s+(\d{10,11})", metin)
+    vkn = re.search(r"Vergi Kimlik Numarası \(TC Kimlik No\)\s+(\d{10,11})", metin) or \
+        re.search(r"^[ \t]*Vergi Kimlik No[ \t]+(\d{10})\b", metin, re.M)
     unvan = " ".join(x for x in (_deger(metin, r"Soyadı \(Unvanı\)"),
                                  _deger(metin, r"Adı \(Unvanın Devamı\)")) if x)
+    if not unvan:   # yeni duzen: "Adi Soyadi/Unvani  AD SOYAD" (ilk gecis = mukellef bolumu)
+        m = re.search(r"^[ \t]*Adı Soyadı/Ünvanı[ \t]+(\S.*?)(?:[ \t]{3,}.*)?$", metin, re.M)
+        unvan = m.group(1) if m else ""
     sonraki = _tutar(metin, r"Sonraki Döneme Devreden Katma Değer Vergisi")
+    if sonraki is None:   # yeni duzen: "Sonraki Doneme Devreden     490.412,92" (alt satirda yalniz "KDV")
+        sonraki = _tutar(metin, r"^[ \t]*Sonraki Döneme Devreden\b")
     # satir "Önceki Dönemden Devreden  101 - Önceki Dönemden Devreden  27.972,22" ya da
     # kodsuz "Önceki Dönemden Devreden  859.116,51" olabiliyor (bolum basligi buyuk harfli)
     onceki = _tutar(metin, r"^[ \t]*Önceki Dönemden Devreden\b")
+    if onceki is None:   # yeni duzen: "Önceki dönemden devreden KDV   -   444.552,46"
+        onceki = _tutar(metin, r"^[ \t]*Önceki [Dd]önemden [Dd]evreden KDV\b")
     if onceki is None and "ONCEKI DONEMDEN DEVREDEN INDIRILECEK" not in duz:
         onceki = 0.0  # devreden yok: bolum hic basilmamis
     if sonraki is None and onceki is None:
         raise BeyannameDegil("devreden KDV satırları bulunamadı")
-    onay = re.search(r"Onay Zamanı\s*:\s*(\d{2}\.\d{2}\.\d{4})\s*-\s*(\d{2}:\d{2}:\d{2})", metin)
+    onay = re.search(r"Onay Zamanı\s*:\s*(\d{2}[./]\d{2}[./]\d{4})\s*-?\s*(\d{2}:\d{2}:\d{2})", metin)
     kisa = re.match(r"(.+?)_\d", Path(dosya_adi).stem)
+    onay_zamani = None
+    if onay:
+        try:
+            onay_zamani = datetime.strptime(onay.group(1).replace("/", ".") + " " + onay.group(2), "%d.%m.%Y %H:%M:%S")
+        except ValueError:
+            onay_zamani = None
     return Beyanname(
         dosya=Path(dosya_adi).name, vkn=vkn.group(1) if vkn else "", unvan=" ".join(unvan.split()),
         dosya_adi_firma=kisa.group(1).replace("_", " ").strip() if kisa else "",
-        bas=bas, bit=bit, onceki_devreden=onceki, sonraki_devreden=sonraki,
-        onay=datetime.strptime(" ".join(onay.groups()), "%d.%m.%Y %H:%M:%S") if onay else None)
+        bas=bas, bit=bit, onceki_devreden=onceki, sonraki_devreden=sonraki, onay=onay_zamani)
 
 
 def oku(yol):

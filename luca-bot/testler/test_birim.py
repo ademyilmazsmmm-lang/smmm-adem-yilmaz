@@ -1407,6 +1407,31 @@ Sonraki Döneme Devreden Katma Değer Vergisi                                34.
 """
 
 
+YENI_DUZEN_BEYANNAME = """
+                                      Katma Değer Vergisi Beyannamesi
+                       (Gerçek Usulde Vergilendirilen Mükellefler İçin)
+
+                                                                     Onay Zamanı: 28/11/2026 03:56:17
+
+                                MÜKELLEF BİLGİLERİ
+ T.C. Kimlik No                                                                 11111111111
+ Vergi Kimlik No                                                                2222222222
+ Adı Soyadı/Ünvanı                                                              DENEME FIRMASI
+ 034252 - Ümraniye Vergi Dairesi            Yıl: 2026          Ay: Ekim          Dönem Tipi: AYLIK
+ Adı Soyadı/Ünvanı                       DENEME FIRMASI            MALI MUSAVIR              MALI MUSAVIR
+
+                                 SONUÇ HESAPLARI
+ Ödenmesi Gereken KDV                                                                    0,00
+ Sonraki Döneme Devreden                                                           490.412,92
+ KDV
+
+                                İNDİRİMLER DETAYI
+                       Önceki Dönemden Devreden İndirilecek KDV
+ Önceki dönemden devreden KDV                       -                                 444.552,46
+ Toplam                                                                               444.552,46
+"""
+
+
 class BeyannameTestleri(unittest.TestCase):
     def setUp(self):
         from lucabot import beyanname
@@ -1476,6 +1501,26 @@ class BeyannameTestleri(unittest.TestCase):
         sonuc, _, _ = self.bm.devirleri_bul([self.b, duzeltme], ["CAGRI DENEMEOGLU"], date(2026, 9, 1))
         self.assertEqual(sonuc[0]["tutar"], 30000.0)           # en son onaylanan
         self.assertEqual(duzeltme.onay, datetime(2026, 9, 30, 19, 47, 44))
+
+
+    def test_yeni_luca_pdf_duzeni_okunur(self):
+        b = self.bm.cozumle(YENI_DUZEN_BEYANNAME, "DENEME_034252_2222222222_KDV1_45_01102026-31102026_BYN_20.pdf")
+        self.assertEqual((b.vkn, b.unvan, b.donem), ("2222222222", "DENEME FIRMASI", "10/2026"))
+        self.assertEqual((b.onceki_devreden, b.sonraki_devreden), (444552.46, 490412.92))
+        self.assertEqual(b.onay.strftime("%d.%m.%Y %H:%M:%S"), "28.11.2026 03:56:17")
+        # devreden bolumu 0,00 ya da hic yok -> 0
+        sifir = YENI_DUZEN_BEYANNAME.replace("444.552,46", "0,00")
+        self.assertEqual(self.bm.cozumle(sifir, "x_1_KDV1_01102026-31102026.pdf").onceki_devreden, 0.0)
+        yok = "\n".join(x for x in YENI_DUZEN_BEYANNAME.splitlines() if "devreden" not in x.lower() and "Toplam" not in x)
+        self.assertEqual(self.bm.cozumle(yok + "\n Sonraki Döneme Devreden     5,00\n",
+                                         "x_1_KDV1_01102026-31102026.pdf").onceki_devreden, 0.0)
+
+    def test_tahakkuk_fisi_hata_degil_atlanir(self):
+        with self.assertRaises(self.bm.TahakkukFisi):
+            self.bm.cozumle("                 TAHAKKUK FİŞİ\n   T.C\n HAZİNE VE MALİYE BAKANLIĞI\n", "x.pdf")
+        with self.assertRaises(self.bm.BeyannameDegil) as h:     # baska bir belge: yine BeyannameDegil, TahakkukFisi degil
+            self.bm.cozumle("herhangi bir metin", "x.pdf")
+        self.assertNotIsInstance(h.exception, self.bm.TahakkukFisi)
 
 
 class SorguBitisiTestleri(unittest.TestCase):
