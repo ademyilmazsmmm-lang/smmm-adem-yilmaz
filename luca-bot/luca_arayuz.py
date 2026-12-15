@@ -353,7 +353,8 @@ class FirmaEkranPenceresi:
         self.v_ara.trace_add("write", lambda *_: self._suz())
         giris_kutusu(ust, self.v_ara, genislik=24).pack(side="right", ipady=3)
         tk.Label(ust, text="Firma ara:", font=KUCUK, fg=ETIKET, bg=ZEMIN).pack(side="right", padx=6)
-        tk.Label(w, text="Her firmanın Devreden KDV'sini yazın ve sorgulanacak ekranları işaretleyin."
+        tk.Label(w, text="Her firmanın Devreden KDV'sini yazın (kontrol edilen döneme bir önceki aydan gelen devreden KDV;"
+                         " beyannamede \"Önceki dönemden devreden\" satırı) ve sorgulanacak ekranları işaretleyin."
                          " Sütun başlığına tıklayınca o ekran tüm firmalarda açılır/kapanır, firma adına"
                          " tıklayınca o firmanın tüm ekranları. ✕ firmayı listeden çıkarır.",
                  font=KUCUK, fg=SOLUK, bg=ZEMIN, anchor="w", justify="left",
