@@ -1515,6 +1515,14 @@ class BeyannameTestleri(unittest.TestCase):
         self.assertEqual(self.bm.cozumle(yok + "\n Sonraki Döneme Devreden     5,00\n",
                                          "x_1_KDV1_01102026-31102026.pdf").onceki_devreden, 0.0)
 
+    def test_devirleri_bul_tur_secimi_kontrol_donemine_bakmaz(self):
+        b = self.bm.cozumle(YENI_DUZEN_BEYANNAME, "DENEME_034252_2222222222_KDV1_45_01102026-31102026_BYN_20.pdf")
+        for hedef in (date(2026, 10, 1), date(2026, 11, 1), date(2027, 3, 1)):   # hangi donem secili olursa olsun
+            e, es, dd = self.bm.devirleri_bul([b], ["DENEME FIRMASI"], hedef, tur="sonraki")
+            self.assertEqual((e[0]["tutar"], e[0]["kaynak"], es, dd), (490412.92, "Sonraki Döneme Devreden", [], []))
+            e, _, _ = self.bm.devirleri_bul([b], ["DENEME FIRMASI"], hedef, tur="onceki")
+            self.assertEqual(e[0]["tutar"], 444552.46)
+
     def test_tahakkuk_fisi_hata_degil_atlanir(self):
         with self.assertRaises(self.bm.TahakkukFisi):
             self.bm.cozumle("                 TAHAKKUK FİŞİ\n   T.C\n HAZİNE VE MALİYE BAKANLIĞI\n", "x.pdf")

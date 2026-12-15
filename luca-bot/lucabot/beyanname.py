@@ -207,8 +207,30 @@ def firma_bul(b, adlar):
     return puanlar[0][1]
 
 
-def devirleri_bul(beyannameler, adlar, hedef_bas):
+def _secime_gore_bul(beyannameler, adlar, tur):
+    """Kullanicinin sectigi tutar turu: tur 'onceki' (beyannamenin kendi donemine gelen: "Onceki Donemden Devreden") ya da
+    'sonraki' (bir sonraki doneme giden: "Sonraki Doneme Devreden"). Kontrol donemine BAKILMAZ.
+
+    Bir firmanin birden cok beyannamesi secildiyse tutari okunabilen, sonra donemi en gec olan, sonra en son onaylanan alinir.
+    Dondurur: (eslesen, eslesmeyen, [])."""
+    kaynak = "Önceki Dönemden Devreden (101)" if tur == "onceki" else "Sonraki Döneme Devreden"
+    secilen, eslesmeyen = {}, []
+    for b in beyannameler:
+        tutar = b.onceki_devreden if tur == "onceki" else b.sonraki_devreden
+        ad = firma_bul(b, adlar)
+        if ad is None:
+            eslesmeyen.append(b)
+            continue
+        anahtar = (0 if tutar is None else 1, b.bit, b.onay or datetime.min)
+        if ad not in secilen or anahtar > secilen[ad][0]:
+            secilen[ad] = (anahtar, {"ad": ad, "tutar": tutar, "b": b, "kaynak": kaynak})
+    return [v for _, v in secilen.values()], eslesmeyen, []
+
+
+def devirleri_bul(beyannameler, adlar, hedef_bas=None, tur=None):
     """Her firmanin hedef donemine devreden KDV'si.
+
+    tur verilirse ('onceki' / 'sonraki') kontrol donemine bakilmadan o satir alinir (_secime_gore_bul).
 
     hedef_bas: kontrol edilen donemin ilk gunu. Donemin kendi beyannamesi
     (101 satiri) onceki donemin beyannamesine (Sonraki Doneme Devreden) gore
@@ -217,6 +239,8 @@ def devirleri_bul(beyannameler, adlar, hedef_bas):
     Dondurur: (eslesen [{ad, tutar, b, kaynak}], eslesmeyen [b], donemi_tutmayan [b]);
     tutar None ise beyannamedeki satir okunamamistir (elle yazilmali).
     """
+    if tur in ("onceki", "sonraki"):
+        return _secime_gore_bul(beyannameler, adlar, tur)
     secilen, eslesmeyen, donem_disi = {}, [], []
     for b in beyannameler:
         if b.bas == hedef_bas:

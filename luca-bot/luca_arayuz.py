@@ -353,8 +353,8 @@ class FirmaEkranPenceresi:
         self.v_ara.trace_add("write", lambda *_: self._suz())
         giris_kutusu(ust, self.v_ara, genislik=24).pack(side="right", ipady=3)
         tk.Label(ust, text="Firma ara:", font=KUCUK, fg=ETIKET, bg=ZEMIN).pack(side="right", padx=6)
-        tk.Label(w, text="Her firmanın Devreden KDV'sini yazın (kontrol edilen döneme bir önceki aydan gelen devreden KDV;"
-                         " beyannamede \"Önceki dönemden devreden\" satırı) ve sorgulanacak ekranları işaretleyin."
+        tk.Label(w, text="Her firmanın Devreden KDV'sini yazın ve sorgulanacak ekranları işaretleyin. \"Beyannameden Devir Al\""
+                         " yüklenen beyannamenin sonraki aya devrettiği tutarı yazar (Ekim beyannamesi → Ekim'den Kasım'a devreden)."
                          " Sütun başlığına tıklayınca o ekran tüm firmalarda açılır/kapanır, firma adına"
                          " tıklayınca o firmanın tüm ekranları. ✕ firmayı listeden çıkarır.",
                  font=KUCUK, fg=SOLUK, bg=ZEMIN, anchor="w", justify="left",
@@ -490,23 +490,28 @@ class FirmaEkranPenceresi:
         return [{"ad": s["ad"], "devreden": s["dev"].get().strip(),
                  "ekranlar": {t for t, v in s["secim"].items() if v.get()}} for s in self.satirlar]
 
-    def beyannameden_al(self, yollar=None):
+    DEVIR_TURLERI = {
+        "sonraki": ("Sonraki döneme devreden",
+                    "beyannamenin döneminin sonunda bir sonraki aya giden tutar (ör. Ekim beyannamesi → Ekim'den Kasım'a devreden)"),
+        "onceki": ("Önceki dönemden devreden",
+                   "beyannamenin dönemine bir önceki aydan gelen tutar (ör. Ekim beyannamesi → Eylül'den Ekim'e gelen)"),
+    }
+
+    def beyannameden_al(self, yollar=None, tur=None):
         """KDV1 beyannamesi PDF'lerinden Devreden KDV'yi okuyup tabloya yazar (Kaydet'e kadar dosyaya yazilmaz).
 
-        Kontrol edilen ayin kendi beyannamesinden "101 - Önceki Dönemden Devreden",
-        bir onceki ayinkinden "Sonraki Döneme Devreden" alinir.
+        Her beyannamenin "Sonraki Doneme Devreden" tutari alinir: yuklenen beyanname hangi donemse (ornegin Ekim) o donemden
+        bir sonraki doneme (Kasim'a) devreden yazilir. Ana penceredeki tarih araligina bagli degildir, soru sorulmaz.
+        tur='onceki' verilirse "Onceki Donemden Devreden (101)" alinir (yalniz programatik kullanim).
         """
-        donem = self.arayuz.secili_donem()
-        if not donem:
-            messagebox.showwarning("Tarih aralığı", "Ana penceredeki tarih aralığını kontrol edin;"
-                                   " devir hangi dönem için alınacak buradan anlaşılıyor.", parent=self.w)
+        tur = tur or "sonraki"
+        if tur not in self.DEVIR_TURLERI:
             return
-        hedef = tarih_cozumle(donem.split("-")[0])
-        onceki = (hedef - timedelta(days=1)).replace(day=1)
+        tur_adi = self.DEVIR_TURLERI[tur][0]
         if yollar is None:
             yollar = filedialog.askopenfilenames(
                 parent=self.w, filetypes=[("Beyanname (PDF)", "*.pdf"), ("Tüm dosyalar", "*.*")],
-                title=f"KDV1 beyannameleri: {onceki:%m/%Y} ya da {hedef:%m/%Y} (birden çok seçilebilir)")
+                title=f"KDV1 beyannameleri — \"{tur_adi}\" alınacak (birden çok seçilebilir)")
         if not yollar:
             return
         okunan, okunamayan, tahakkuklar = [], [], []
@@ -526,7 +531,7 @@ class FirmaEkranPenceresi:
         finally:
             self.w.configure(cursor="")
         eslesen, eslesmeyen, donem_disi = beyanname.devirleri_bul(
-            okunan, [s["ad"] for s in self.satirlar], hedef)
+            okunan, [s["ad"] for s in self.satirlar], tur=tur)
         satirlar = {s["ad"]: s for s in self.satirlar}
         tl = gostergeler.tl
         sonuc = []
@@ -540,7 +545,7 @@ class FirmaEkranPenceresi:
             sonuc.append((e["ad"], e["b"].unvan, "Yazıldı", e["kaynak"], e["b"].donem, tl(e["tutar"])))
             yazilan += 1
         for b in eslesmeyen:
-            tutar = b.sonraki_devreden if b.bas == onceki else b.onceki_devreden
+            tutar = b.sonraki_devreden if tur == "sonraki" else b.onceki_devreden
             sonuc.append(("— (elle yazın)", b.unvan or b.dosya, "Firma bulunamadı", b.dosya, b.donem,
                           tl(tutar) if tutar is not None else ""))
         for b in donem_disi:
@@ -554,9 +559,9 @@ class FirmaEkranPenceresi:
             ("Tablodaki firma", "Beyannamedeki ad", "Durum", "Kaynak", "Dönem", "Devreden KDV"),
             sonuc, (f"{yazilan} / {len(yollar) - len(tahakkuklar)} beyanname yazıldı"
                     + (f" ({len(tahakkuklar)} tahakkuk fişi atlandı)" if tahakkuklar else ""), "", "", "", "", ""),
-            [f"Kontrol edilen dönem {hedef:%m/%Y}: {hedef:%m/%Y} beyannamesinden \"101 - Önceki Dönemden"
-             f" Devreden\", {onceki:%m/%Y} beyannamesinden \"Sonraki Döneme Devreden\" alındı"
-             " (ikisi aynı tutardır).",
+            [f"Seçiminiz: \"{tur_adi}\" — {self.DEVIR_TURLERI[tur][1]}.",
+             "Ana penceredeki tarih aralığına bakılmadı. Bir firmanın birden çok beyannamesi seçildiyse dönemi en geç"
+             " olan alındı.",
              "Tutarlar tabloya yazıldı; kontrol edip Kaydet'e basın. Eşleşmeyen firmaların devrini"
              " elle yazın."], yazi_sutunu=4)
         return sonuc

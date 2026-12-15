@@ -633,6 +633,26 @@ class ArayuzTestleri(ArayuzZemini):
         self.assertIsNone(self.app.luca_penceresi)
         self.assertIn("alınamadı", self.app.ilerleme_etiketi.cget("text"))
 
+    def test_beyannameden_devir_varsayilan_beyannamenin_sonraki_doneme_devredeni_doneme_bagli_degil(self):
+        from lucabot import beyanname, firma_tablosu
+        from testler.test_birim import ORNEK_BEYANNAME
+        firma_tablosu.sablon_olustur(self.d / "firmalar.xlsx", ["CAGRI DENE"])
+        fp = self.app.firma_ekran_penceresi()
+        eski, beyanname.oku = beyanname.oku, lambda yol: beyanname.cozumle(ORNEK_BEYANNAME, yol)
+        try:
+            once = len(self.kok.winfo_children())
+            # soru sorulmaz (pencere acilmaz); tur verilmezse yuklenen beyannamenin "Sonraki Doneme Devreden"i yazilir
+            sonuc = fp.beyannameden_al(["CAGRI_DENE_1_KDV1_01082026-31082026.pdf"])
+            self.assertEqual(fp.satirlar[0]["dev"].get(), "34.027,69")
+            self.assertEqual(sonuc[0][2:4], ("Yazıldı", "Sonraki Döneme Devreden"))
+            sonuc = fp.beyannameden_al(["CAGRI_DENE_1_KDV1_01082026-31082026.pdf"], tur="onceki")
+            self.assertEqual(fp.satirlar[0]["dev"].get(), "27.972,22")
+            self.assertEqual(sonuc[0][2:4], ("Yazıldı", "Önceki Dönemden Devreden (101)"))
+        finally:
+            beyanname.oku = eski
+        for w in self.kok.winfo_children()[once:]:
+            w.destroy()
+
     def test_beyannameden_devir_alinir(self):
         from lucabot import beyanname, firma_tablosu
         from lucabot.firma_listesi import devreden_kdvleri
@@ -650,7 +670,7 @@ class ArayuzTestleri(ArayuzZemini):
         eski, beyanname.oku = beyanname.oku, sahte_oku
         try:
             once = len(self.kok.winfo_children())
-            sonuc = fp.beyannameden_al(["CAGRI_DENE_1_KDV1_01082026-31082026.pdf", "bozuk.pdf", "tahakkuk.pdf"])
+            sonuc = fp.beyannameden_al(["CAGRI_DENE_1_KDV1_01082026-31082026.pdf", "bozuk.pdf", "tahakkuk.pdf"], tur="sonraki")
         finally:
             beyanname.oku = eski
         self.kok.update()

@@ -697,3 +697,7 @@ python testler/uctan_uca.py                    # programın tamamı, sahte Luca 
   (2) GİB e-Fatura için "tarih aralığı kullanılmaz, listede seçili faturalar sorgulanır" + "buraya" bağlantısı + ayrı düğme bulunur. Program her parça için önce (1)'i (ilk düğme), sonra
   (2)'yi yapar: listeyi dönem için yeniler, "buraya" ile e-Fatura faturalarını seçer, e-Fatura bölümünün düğmesine basar. Pencerede hangi bölümlerin olduğu her çalışmada okunur
   (günlükte `TANI: iptal penceresi: ...`); yalnız bir bölüm varsa yalnız o yapılır. Önceden aynı adlı iki düğmeden **sonuncuya** basıldığı için tarih aralıklı e-Arşiv sorgusu atlanıyordu.
+
+- **Beyannameden Devir Al:** Yüklenen KDV1 beyannamesinin **"Sonraki Döneme Devreden"** tutarı yazılır; ana penceredeki tarih aralığına bakılmaz ve soru sorulmaz.
+  Ekim beyannamesi yüklenirse Ekim'den Kasım'a devreden yazılır (Kasım'ı kontrol ederken bu tutar kullanılır). Tahakkuk fişi (`..._THK_...`) dosyaları atlanır,
+  yalnız beyanname (`..._BYN_...`) okunur. Luca'nın yeni PDF düzeni (2026 sonrası) ve eski düzen desteklenir.
