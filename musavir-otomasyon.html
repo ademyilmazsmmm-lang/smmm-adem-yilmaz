@@ -32,6 +32,7 @@
     "description": "Tahakkuk fişlerini PDF'ten okuyup firma bazında birleştiren, vadeleri otomatik hesaplayan ve WhatsApp ile e-posta ile toplu gönderen mali müşavir programı.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Windows 10, Windows 11 (64 bit)",
+    "softwareVersion": "2026.12.21",
     "url": "https://smmmyilmaz.com/musavir-otomasyon.html",
     "downloadUrl": "https://smmmyilmaz.com/programlar/MusavirOtomasyon_Kurulum.exe",
     "author": {
@@ -105,7 +106,7 @@
       "name": "Yanlış kişiye gönderimi nasıl önler?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Programın güvenli modu yanlış kişiye gitmeyi önler. Ayrıca kayıtlı numaradan farklı bir VKN'ye sahip tahakkuk işaretlenir, böylece gönderimden önce kontrol edebilirsiniz."
+        "text": "Program mesajı göndermeden önce doğru WhatsApp sohbetinin açıldığını kontrol eder; numara ya da grup linki geçersizse göndermez ve nedenini yazar. Ayrıca kayıtlı numaradan farklı bir VKN'ye sahip tahakkuk işaretlenir, böylece gönderimden önce kontrol edebilirsiniz."
       }
     },
     {
@@ -256,6 +257,13 @@
     .tbl td{padding:13px 16px;border-top:1px solid var(--gray-100);color:var(--gray-600);vertical-align:top}
     .tbl tr:nth-child(even) td{background:var(--off-white)}
     .tbl td:first-child{color:var(--navy-800);font-weight:600}
+    .yeni-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+    @media(max-width:920px){.yeni-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
+    .yeni-grid figure{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden}
+    .yeni-grid a{display:block;background:var(--off-white);border-bottom:1px solid var(--gray-200)}
+    .yeni-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+    .yeni-grid figcaption{padding:22px 24px 26px;color:var(--gray-600);font-size:.94rem}
+    .yeni-grid h3{font-size:1.4rem;margin-bottom:6px}
     .link-satir{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;margin-top:8px}
     .link-satir a{color:var(--navy-800);font-weight:600;text-decoration:underline}
 </style>
@@ -346,10 +354,35 @@
       <div class="kart"><div class="ikon">📄</div><h3>PDF'ten otomatik okuma</h3><p>Firma, vergi türü, dönem ve ödenecek tutar tahakkuk dosyasından okunur. KDV, muhtasar, geçici vergi, kurumlar, gelir ve SGK tahakkukları tanınır.</p></div>
       <div class="kart"><div class="ikon">🗓️</div><h3>Otomatik vade hesabı</h3><p>Vergi türüne göre vade hesaplanır; hafta sonu, resmî tatil ve mali tatil kaydırması dahildir. İsterseniz tek tek ya da toplu değiştirirsiniz.</p></div>
       <div class="kart"><div class="ikon">🧩</div><h3>Tek mesajda birleştirme</h3><p>Aynı firmanın KDV, muhtasar ve SGK tahakkukları tek mesaj ve tek gönderimde gider; müşteri bir kez bildirim alır.</p></div>
-      <div class="kart"><div class="ikon">💬</div><h3>WhatsApp: kişi ya da grup</h3><p>Telefon numarasına veya firma grubuna, PDF'ler ekli olarak gönderim. Yanlış kişiye gitmeyi önleyen güvenli mod vardır.</p></div>
+      <div class="kart"><div class="ikon">💬</div><h3>WhatsApp: kişi ya da grup</h3><p>Telefon numarasına veya firma grubuna, PDF'ler ekli olarak gönderim. Göndermeden önce doğru sohbetin açıldığı kontrol edilir; açılmadıysa gönderim durur.</p></div>
       <div class="kart"><div class="ikon">✉️</div><h3>E-posta (Outlook)</h3><p>Bilgisayarınızdaki Outlook üzerinden, firma başına birden fazla alıcıya, PDF'ler ekli e-posta gönderin.</p></div>
       <div class="kart"><div class="ikon">🛡️</div><h3>Hata önleyici kontroller</h3><p>Vadesi ya da dönemi boş tahakkuk gönderilmez, daha önce gönderilene ikinci kez gönderirken uyarır, kayıtlı numaradan farklı VKN'yi işaretler.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="yenilikler" style="background:#fff">
+  <div class="container">
+    <div class="baslik">
+      <div class="etiket">Sürüm 2026.12.21</div>
+      <h2>Son sürümde neler var?</h2>
+      <p>Neyin gideceğini önceden, neyin gittiğini sonradan görürsünüz.</p>
+    </div>
+    <div class="yeni-grid">
+      <figure>
+        <a href="programlar/musavir-otomasyon-kontrol.webp" target="_blank" rel="noopener"><img src="programlar/musavir-otomasyon-kontrol.webp" alt="Göndermeden önce kontrol penceresi: firmalar, gidecek tahakkuklar ve hedefler" width="1400" height="1018" loading="lazy"></a>
+        <figcaption><h3>Göndermeden önce kontrol</h3>Kime hangi tahakkukun gideceği ve kimin neden gitmeyeceği tek listede. İstemediğiniz firmanın işaretini kaldırın.</figcaption>
+      </figure>
+      <figure>
+        <a href="programlar/musavir-otomasyon-rapor.webp" target="_blank" rel="noopener"><img src="programlar/musavir-otomasyon-rapor.webp" alt="Gönderim raporu: gitmeyen firma ve nedeni, gönderilen firmalar" width="1400" height="812" loading="lazy"></a>
+        <figcaption><h3>Gönderim raporu</h3>Numara ya da grup linki geçersizse o firmaya gönderilmez ve nedeni yazılır. Düzeltip tek tuşla tekrar deneyin.</figcaption>
+      </figure>
+      <figure>
+        <a href="programlar/musavir-otomasyon-gecmis.webp" target="_blank" rel="noopener"><img src="programlar/musavir-otomasyon-gecmis.webp" alt="Geçmiş sekmesi: tarih, firma, tahakkuk, hedef ve sonuç" width="1399" height="694" loading="lazy"></a>
+        <figcaption><h3>Geçmiş sekmesi</h3>Hangi firmaya, ne zaman, hangi bilgisayardan gönderildiği kayıtlı. Listeyi Excel'e aktarabilirsiniz.</figcaption>
+      </figure>
+    </div>
+    <p style="text-align:center;margin-top:18px;font-size:.82rem;color:var(--gray-600)">Görsellerdeki firmalar ve tutarlar örnek (kurgusal) verilerdir.</p>
   </div>
 </section>
 
@@ -363,7 +396,7 @@
       <div class="adim"><h3>Klasörü seçin</h3><p>Tahakkuk PDF'lerinin bulunduğu klasörü seçin. Dosyaları yeniden adlandırmanız gerekmez.</p></div>
       <div class="adim"><h3>Kontrol edin</h3><p>Firma, dönem, tutar ve vade tabloda hazır gelir. Gerekirse düzeltin, mesajı önizleyin.</p></div>
       <div class="adim"><h3>Gönderin</h3><p>Tek firmaya ya da listedeki tüm firmalara WhatsApp veya e-posta ile gönderin.</p></div>
-      <div class="adim"><h3>Takip edin</h3><p>Gönderilenler tarih ve saatiyle kaydedilir; gönderilenleri gizleyerek kalanlara odaklanın.</p></div>
+      <div class="adim"><h3>Takip edin</h3><p>Giden, gitmeyen ve nedeni raporda görünür. Geçmiş sekmesi tarih, saat ve hedefi saklar.</p></div>
     </div>
   </div>
 </section>
@@ -410,9 +443,9 @@
         <tr><td>Vade tarihi</td><td>Her vergi türü için vade ayrı ayrı hesaplanır; hafta sonu ve tatil kayması gözden kaçabilir.</td><td>Vergi türüne göre otomatik hesaplanır; hafta sonu, resmî tatil ve mali tatil kayması dahildir.</td></tr>
         <tr><td>Mesajı hazırlamak</td><td>Her müşteri için mesaj tek tek yazılır.</td><td>Mesaj şablonunu bir kez belirlersiniz; tutar ve toplam PDF&#x27;ten eklenir, göndermeden önce önizlenir.</td></tr>
         <tr><td>Birden çok tahakkuk</td><td>KDV, muhtasar ve SGK ayrı mesajlarla gidebilir; müşteri birden çok bildirim alır.</td><td>Aynı firmanın tahakkukları tek mesajda ve tek gönderimde gider.</td></tr>
-        <tr><td>Yanlış kişiye gönderim</td><td>Numara veya grup seçiminde dikkat gerekir.</td><td>Güvenli mod yanlış kişiye gitmeyi önler; kayıtlı numaradan farklı VKN işaretlenir.</td></tr>
+        <tr><td>Yanlış kişiye gönderim</td><td>Numara veya grup seçiminde dikkat gerekir.</td><td>Göndermeden önce doğru sohbetin açıldığı kontrol edilir; kayıtlı numaradan farklı VKN işaretlenir.</td></tr>
         <tr><td>Aynı tahakkuku iki kez gönderme</td><td>Hatırlamaya kalır.</td><td>Daha önce gönderilene ikinci kez gönderirken uyarı verir.</td></tr>
-        <tr><td>Takip</td><td>Ayrı bir listeyle tutulur.</td><td>Gönderilenler tarih ve saatiyle kaydedilir; gönderilenler gizlenerek kalanlara odaklanılır.</td></tr>
+        <tr><td>Takip</td><td>Ayrı bir listeyle tutulur.</td><td>Gönderilecek, gönderilen ve dikkat gereken firmalar tek tıkla süzülür; gönderimler tarih ve saatiyle kaydedilir.</td></tr>
       </tbody>
     </table>
     </div>
@@ -482,7 +515,7 @@
       <details><summary>Lisans nasıl çalışır?</summary><p>Program bilgisayara özel lisansla çalışır. Süre dolduğunda size iletilen lisans dosyasını programa yüklemeniz yeterlidir; verileriniz silinmez.</p></details>
       <details><summary>Tahakkuk dosya adlarını değiştirmem gerekir mi?</summary><p>Hayır. GİB ve SGK'dan indirdiğiniz dosya adları olduğu gibi tanınır. Firmanın kısa adı, dosya adının ilk bölümüdür ve Firma Rehberi'nde bir kez tanımlanır; sonraki aylarda VKN'den de eşleştirilir.</p></details>
       <details><summary>Hangi tahakkuk türlerini tanır?</summary><p>KDV, muhtasar, geçici vergi, kurumlar, gelir ve SGK tahakkukları PDF'ten tanınır. Firma, vergi türü, dönem ve ödenecek tutar dosyadan okunur.</p></details>
-      <details><summary>Yanlış kişiye gönderimi nasıl önler?</summary><p>Programın güvenli modu yanlış kişiye gitmeyi önler. Ayrıca kayıtlı numaradan farklı bir VKN'ye sahip tahakkuk işaretlenir, böylece gönderimden önce kontrol edebilirsiniz.</p></details>
+      <details><summary>Yanlış kişiye gönderimi nasıl önler?</summary><p>Program mesajı göndermeden önce doğru WhatsApp sohbetinin açıldığını kontrol eder; numara ya da grup linki geçersizse göndermez ve nedenini yazar. Ayrıca kayıtlı numaradan farklı bir VKN'ye sahip tahakkuk işaretlenir, böylece gönderimden önce kontrol edebilirsiniz.</p></details>
       <details><summary>Aynı tahakkuku yanlışlıkla iki kez gönderir miyim?</summary><p>Daha önce gönderilmiş bir tahakkuku tekrar göndermeye çalıştığınızda program sizi uyarır. Gönderilenler tarih ve saatiyle kaydedilir.</p></details>
       <details><summary>Müşteri her tahakkuk için ayrı mesaj mı alır?</summary><p>Hayır. Aynı firmanın KDV, muhtasar ve SGK tahakkukları tek mesajda ve tek gönderimde gider; müşteri bir kez bildirim alır.</p></details>
       <details><summary>Müşteriye giden mesaj metnini değiştirebilir miyim?</summary><p>Evet. Giriş, başlık, satır biçimi ve kapanış cümlesi ayarlardan değiştirilir. Tutar ve toplam PDF'ten mesaja eklenir; göndermeden önce mesajı önizleyebilir ve gerekirse elle düzenleyebilirsiniz.</p></details>
@@ -495,10 +528,11 @@
     <h2>Ay sonu gönderimini dakikalara indirin</h2>
     <p>Kurulum dosyasını indirip çift tıklamanız yeterli; Python ya da başka bir program gerekmez. Windows 10/11 (64 bit).</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
-      <a href="programlar/MusavirOtomasyon_Kurulum.exe" download class="btn btn-gold">⬇ Kurulum dosyasını indir (9 MB)</a>
+      <a href="programlar/MusavirOtomasyon_Kurulum.exe" download class="btn btn-gold">⬇ Kurulum dosyasını indir (9 MB · sürüm 2026.12.21)</a>
       <a href="index.html#iletisim" class="btn btn-outline">Lisans için iletişime geç →</a>
     </div>
     <p style="margin-top:16px;font-size:.82rem;color:rgba(255,255,255,.55)">Windows "Bilinmeyen yayıncı" uyarısı verirse <b>Ek bilgi → Yine de çalıştır</b> deyin.</p>
+    <p style="margin-top:8px;font-size:.82rem;color:rgba(255,255,255,.55)">Programı daha önce kurduysanız yeni kurulumu üzerine çalıştırın; firma rehberiniz, ayarlarınız ve gönderim geçmişiniz korunur.</p>
   </div>
 </section>
 
