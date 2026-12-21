@@ -40,7 +40,8 @@ class Yansi {
     const j = await r.json();
     if (j.truncated) throw new Error("GitHub deposu çok büyük (liste kesildi)");
     const dosyalar = (j.tree || []).filter((x) => x.type === "blob" && x.path.startsWith(KLASOR) && /\.json$/.test(x.path));
-    for (const d of dosyalar) {
+    /* aynı anda 8 dosya: tek tek indirme yaklaşık 180 dosyada açılışı 25-30 sn bekletiyordu */
+    const indir = async (d) => {
       const c = await this.istek("GET", `/repos/${this.repo}/contents/${d.path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(this.dal)}`, null, "application/vnd.github.raw+json");
       if (!c.ok) throw new Error("GitHub dosyası okunamadı: " + d.path + " (HTTP " + c.status + ")");
       const metin = await c.text();
@@ -49,7 +50,11 @@ class Yansi {
       fs.mkdirSync(path.dirname(hedef), { recursive: true });
       const g = hedef + ".tmp"; fs.writeFileSync(g, metin); fs.renameSync(g, hedef);
       this.sha.set(d.path, d.sha);
-    }
+    };
+    /* sistem.json en son yazılır: yarım kalan indirme "veri var" sanılmasın, yeniden denensin */
+    const sonra = dosyalar.filter((d) => /(^|\/)sistem\.json$/.test(d.path)), once = dosyalar.filter((d) => !sonra.includes(d)); let sira = 0;
+    await Promise.all(Array.from({ length: Math.min(8, once.length) }, async () => { while (sira < once.length) await indir(once[sira++]); }));
+    for (const d of sonra) await indir(d);
     return { dosya: dosyalar.length };
   }
   /* açılış: yerelde sistem.json yoksa geri yükle; hata olursa hazır olana dek yeniden dene */
