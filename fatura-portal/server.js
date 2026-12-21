@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2026-12-12-343";
+const SURUM = "2026-12-21-344";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -357,6 +357,15 @@ const yaziSayac = new Map(); // mükellef -> son 24 saatteki borç durum yazıs�
 const dilekceSayac = new Map(), dilekceSmsSayac = new Map(); // mükellef -> genel amaçlı dilekçe gönderimleri (24 sa) / SMS istekleri (10 dk)
 const postaSayac = new Map(); // kullanıcı -> son gönderim zamanları (saatlik sınır)
 const bekleyen = new Map(); // taslak kimliği -> geçmiş kaydı taslağı (onaylanınca kalıcı olur)
+/* Taslak bilgisi mükellefin şifreli kasasına da yazılır: sunucu taslak ile onay arasında yeniden başlarsa onaylanan fatura Geçmiş'e, tahsilata ve otomatik e-postaya düşmeye devam eder */
+const TASLAK_SAKLA = 40 * 864e5;
+function taslakYaz(m, mid, uuid, kayit) {
+  bekleyen.set(uuid, kayit); const t = {}, sinir = Date.now() - TASLAK_SAKLA;
+  for (const [k, x] of Object.entries(m.taslaklar || {}).slice(-199)) if (x && new Date(x.zaman).getTime() > sinir) t[k] = x;
+  t[uuid] = kayit; m.taslaklar = t; try { depo.kaydet(mid); } catch (e) { console.error("taslak bilgisi saklanamadı: " + e.message); }
+}
+const taslakOku = (m, uuid) => { const k = bekleyen.get(uuid) || (m.taslaklar && Object.prototype.hasOwnProperty.call(m.taslaklar, uuid) ? m.taslaklar[uuid] : null); return k && k.mukellefId === m.id ? k : null; };
+function taslakBirak(m, uuid) { bekleyen.delete(uuid); if (m.taslaklar && Object.prototype.hasOwnProperty.call(m.taslaklar, uuid)) { delete m.taslaklar[uuid]; return true; } return false; }
 const TIPLER = ["SATIS", "TEVKIFAT", "IADE", "ISTISNA", "OZELMATRAH"];
 /* Özel matrah nedenleri (GİB e-Arşiv portalı): KDV, mal bedeli üzerinden değil girilen özel matrah tutarı üzerinden hesaplanır */
 const OZEL_AD = { 801: "Milli Piyango, Spor Toto vb. oyunlar", 802: "At yarışları ve müşterek bahis/talih oyunları", 803: "Profesyonel sanatçı gösterileri, konser, spor müsabakaları", 804: "Gümrük depoları ve müzayede mahallerinde satış", 805: "Altın mamul / ziynet eşyası ve sikke altın teslimi", 806: "Tütün mamulleri", 807: "Muzır neşriyat (gazete, dergi, periyodik yayın)", 808: "Gümüş mamul / ziynet eşyası ve sikke gümüş teslimi", 809: "Belediye şehiriçi yolcu taşıma bileti/kart bayi satışı", 810: "Ön ödemeli elektronik haberleşme hizmetleri", 811: "TŞOF plakası ve sürücü kursu evrakı teslimi", 812: "KDV uygulanmadan alınan ikinci el motorlu kara taşıtı / taşınmaz teslimi" };
@@ -759,6 +768,16 @@ async function api(req, res, yol) {
 
   if (yol === "/api/kur" && req.method === "GET") { const q = new URL(req.url, "http://x").searchParams; try { return cevap(res, 200, await tcmbKur(String(q.get("para") || ""), String(q.get("tarih") || ""))); } catch (e) { return cevap(res, 502, { hata: e.message }); } }
   if (yol === "/api/kira-orani" && req.method === "GET") return cevap(res, 200, { oran: await kiraOrani() });
+  /* Tüm firmalar görünümü (ofis: hepsi, çalışan: atandıkları): son sorgulardan kalan özetler; GİB/SGK'ya istek gitmez */
+  if (yol === "/api/firmalar-durum" && req.method === "GET") {
+    personelOlur(o); const l = [];
+    for (const id of depo.mukellefIdleri(o)) {
+      const v = depo.mukellef(o, id).veri, s = v.son || {}, sinir = Date.now() - TASLAK_SAKLA, para = (x) => (x && Number.isFinite(Number(x.toplam)) ? { toplam: Number(x.toplam), zaman: x.zaman || "" } : null);
+      l.push({ id, vergi: para(s.vdBorc), sgk: para(s.sgkBorc), sgkVar: !!(v.sgk && v.sgk.kullanici), teb: s.tebligat ? { okunmadi: s.tebligat.okunmadi || 0, onemli: s.tebligat.onemli || 0, zaman: s.tebligat.zaman || "" } : null,
+        talep: (v.talepler || []).filter((t) => t.durum === "Bekliyor").length, taslak: Object.values(v.taslaklar || {}).filter((t) => new Date(t.zaman).getTime() > sinir).length });
+    }
+    return cevap(res, 200, { firmalar: l });
+  }
   if (yol === "/api/ozet" && req.method === "GET") {
     const mid = o.rol === "mukellef" ? o.mid : new URL(req.url, "http://x").searchParams.get("mid") || "";
     let bekleyenToplam = null, hesapTalep = 0; if (o.rol === "ofis") { htTemizle(); hesapTalep = hesapTalepleri.length; } if (!mGibi(o)) { bekleyenToplam = hesapTalep; for (const id of depo.mukellefIdleri(o)) bekleyenToplam += (depo.mukellef(o, id).veri.talepler || []).filter((t) => t.durum === "Bekliyor").length; }
@@ -914,7 +933,7 @@ async function api(req, res, yol) {
       kalemler: satirlar, hesap: x._h.toplam, not: x.not, durum: "Taslak", iade: x.iade, olusturan: o.kullanici,
       form: { alici: x.alici, tip: x.tip, para: x.para, kur: x.kur, dahil: x.kdvDahil, iade: x.iade, kalemler: x.kalemler, notEk: x.notEk, notIrsaliye: x.notIrsaliye } // "Tekrarla" için
     };
-    bekleyen.set(r.uuid, kayit); gunluk(o, mid, "Taslak oluşturuldu", kayit.belgeNo + " · " + kayit.aliciUnvan);
+    taslakYaz(m, mid, r.uuid, kayit); gunluk(o, mid, "Taslak oluşturuldu", kayit.belgeNo + " · " + kayit.aliciUnvan);
     return cevap(res, 200, { uuid: r.uuid, mesaj: r.mesaj, hesap: x._h.toplam, kayit });
   }
   if (yol === "/api/sms") return cevap(res, 200, await istemci(m, 8 * 60e3).smsGonder());
@@ -922,8 +941,8 @@ async function api(req, res, yol) {
     if (!g.uuid || !/^[A-Za-z0-9]{4,12}$/.test(String(g.kod || "").trim())) return cevap(res, 400, { hata: "SMS kodunu yazın." });
     const gecH = gecTarihHata(g.tarih); if (gecH) return cevap(res, 400, { hata: gecH + " Taslağı düzenleyip tarihi güncelleyin." });
     const r = await istemci(m).imzala(g.uuid, String(g.kod).trim(), g.oid, g.tarih);
-    const kayit = bekleyen.get(g.uuid) && bekleyen.get(g.uuid).mukellefId === m.id ? bekleyen.get(g.uuid) : null;
-    if (kayit) { kayit.durum = "Onaylandı"; kayit.onayZamani = new Date().toISOString(); m.gecmis.push(kayit); if (m.gecmis.length > 2000) m.gecmis.shift(); bekleyen.delete(g.uuid); depo.kaydet(mid); }
+    const kayit = taslakOku(m, g.uuid);
+    if (kayit) { kayit.durum = "Onaylandı"; kayit.onayZamani = new Date().toISOString(); m.gecmis.push(kayit); if (m.gecmis.length > 2000) m.gecmis.shift(); taslakBirak(m, g.uuid); depo.kaydet(mid); }
     gunluk(o, mid, "Fatura onaylandı", (kayit && kayit.belgeNo) || g.uuid); gibKisalt(m.id, 45e3);
     return cevap(res, 200, { mesaj: r.mesaj, kayit: kayit || null });
   }
@@ -1026,7 +1045,7 @@ async function api(req, res, yol) {
     if (!g.uuid || !/^[A-Za-z0-9:_=.-]{8,4000}$/.test(String(g.uuid))) return cevap(res, 400, { hata: "Belge seçilmedi." });
     if (!neden) return cevap(res, 400, { hata: (sil ? "Silme" : "İptal") + " nedenini yazın." });
     const r = await (sil ? istemci(m).sil(g.uuid, neden, g.tarih) : istemci(m).iptal(g.uuid, neden, g.tarih));
-    bekleyen.delete(g.uuid);
+    if (taslakBirak(m, g.uuid)) depo.kaydet(mid);
     const k = (m.gecmis || []).filter((x) => x.id === g.uuid)[0];
     if (k && !sil) { k.durum = "İptal talebi"; k.iptalNedeni = neden; k.iptalZamani = new Date().toISOString(); depo.kaydet(mid); }
     gunluk(o, mid, sil ? "Taslak silindi" : "İptal talebi gönderildi", (k && k.belgeNo) || g.uuid); gibKisalt(m.id, 45e3);
@@ -1178,13 +1197,17 @@ async function api(req, res, yol) {
   if (yol === "/api/liste") {
     const t = (d) => { const q = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!q) throw new Error("Tarih seçin."); return `${q[3]}/${q[2]}/${q[1]}`; };
     const liste = await istemci(m).listeAralik(t(g.bas), t(g.bit));
-    for (const b of liste) { const k = bekleyen.get(b.ettn) || (m.gecmis || []).filter((x) => x.id === b.ettn)[0]; if (k && k.hesap && k.mukellefId === m.id) b.tutar = k.hesap.odenecek; } // tutar GİB listesinde yok; bu programdan açılanlar için bilinir
+    if (liste.length) { /* GİB'de silinmiş ya da başka yerden onaylanmış taslaklar "onay bekliyor" sayılmasın */
+      let degisti = false; for (const [u, k] of Object.entries(m.taslaklar || {})) { if (!k || k.tarih < g.bas || k.tarih > g.bit || Date.now() - new Date(k.zaman).getTime() < 36e5) continue; const b = liste.find((x) => x.ettn === u); if (!b || b.durum !== "Onaylanmadı") degisti = taslakBirak(m, u) || degisti; }
+      if (degisti) depo.kaydet(mid);
+    }
+    for (const b of liste) { const k = taslakOku(m, b.ettn) || (m.gecmis || []).filter((x) => x.id === b.ettn)[0]; if (k && k.hesap && k.mukellefId === m.id) b.tutar = k.hesap.odenecek; } // tutar GİB listesinde yok; bu programdan açılanlar için bilinir
     return cevap(res, 200, { belgeler: liste });
   }
   if (yol === "/api/taslak-duzenle") { /* taslağı Yeni fatura formunda düzenlemek için içeriği: bu programdan açıldıysa kayıtlı form, değilse GİB'in XML'i */
     const uuid = String(g.uuid || ""); if (!/^[A-Za-z0-9:_=.-]{8,4000}$/.test(uuid)) return cevap(res, 400, { hata: "Taslak seçilmedi." });
-    const k = bekleyen.get(uuid);
-    if (k && k.mukellefId === m.id && k.form) return cevap(res, 200, { kaynak: "program", form: k.form, tarih: k.tarih || "", belgeNo: k.belgeNo || "", epostaGonder: !!k.epostaGonder });
+    const k = taslakOku(m, uuid);
+    if (k && k.form) return cevap(res, 200, { kaynak: "program", form: k.form, tarih: k.tarih || "", belgeNo: k.belgeNo || "", epostaGonder: !!k.epostaGonder });
     const v = await istemci(m).faturaVerisi(uuid, "Onaylanmadı");
     return cevap(res, 200, { kaynak: "gib", form: gib.taslakFormu(v), tarih: v.tarih || "", uyari: "Taslak GİB’den okundu (bu programdan açılmamış ya da sunucu yeniden başlamış). Açıklama, not, alıcı e-postası ve özel matrah gibi alanları kontrol edin." });
   }
