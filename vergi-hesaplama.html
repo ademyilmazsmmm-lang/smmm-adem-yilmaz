@@ -290,6 +290,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -335,10 +336,10 @@
     <div class="container calc-grid">
       <div class="reveal">
         <div class="calc-card">
-          <div id="vergi" class="tab-content" style="display:block;">
+          <div id="vergi" data-yil class="tab-content" style="display:block;">
             <h2 class="card-title">Vergi Hesaplama</h2>
             <p class="card-description">Gelir Vergisi, KDV ve Stopaj hesaplama</p>
-            <label>Vergi Türü</label>
+            <label for="vergiTuru">Vergi Türü</label>
             <select id="vergiTuru" onchange="toggleVergiInput()">
               <option value="gelir">Gelir Vergisi (Şahıs)</option>
               <option value="kdv">KDV Hesaplama</option>
@@ -346,51 +347,62 @@
               <option value="stopaj">Stopaj Hesaplama</option>
             </select>
             <div id="gelirVergiGroup">
-              <label>Yıllık Vergi Matrahı (₺)</label>
-              <input type="number" id="gelirTutar" placeholder="Örn: 500000">
+              <label for="gelirTuru">Gelir Türü</label>
+            <select id="gelirTuru">
+              <option value="tarifeDiger">Ticari kazanç, serbest meslek, kira</option>
+              <option value="tarifeUcret">Ücret (maaş) geliri</option>
+            </select>
+            <label for="gelirTutar">Yıllık Vergi Matrahı (₺)</label>
+              <input type="text" inputmode="decimal" autocomplete="off" class="para" id="gelirTutar" placeholder="Örn: 500.000">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:0.88rem;">
                 <input type="checkbox" id="gelirDilimGoster" style="width:auto;margin:0;" checked>
                 Dilim dilim döküm göster
               </label>
             </div>
             <div id="kdvGroup" style="display:none;">
-              <label>Tutar (₺)</label>
-              <input type="number" id="kdvTutar" placeholder="Örn: 10000">
-              <label>KDV Oranı</label>
+              <label for="kdvTutar">Tutar (₺)</label>
+              <input type="text" inputmode="decimal" autocomplete="off" class="para" id="kdvTutar" placeholder="Örn: 10.000">
+              <label for="kdvOrani">KDV Oranı</label>
               <select id="kdvOrani">
                 <option value="20">%20 (Genel)</option>
                 <option value="10">%10 (Gıda/Tekstil)</option>
                 <option value="1">%1 (Temel Gıda)</option>
               </select>
-              <label>İşlem Türü</label>
+              <label for="kdvDurum">İşlem Türü</label>
               <select id="kdvDurum">
                 <option value="haric">KDV Hariçten Hesapla</option>
                 <option value="dahil">KDV Dahilden Ayır</option>
               </select>
             </div>
             <div id="tevkifatKdvGroup" style="display:none;">
-              <label>Fatura Tutarı (KDV Hariç) (₺)</label>
-              <input type="number" id="tevkifatKdvTutar" placeholder="Örn: 100000">
-              <label>Genel KDV Oranı</label>
+              <label for="tevkifatKdvTutar">Fatura Tutarı (KDV Hariç) (₺)</label>
+              <input type="text" inputmode="decimal" autocomplete="off" class="para" id="tevkifatKdvTutar" placeholder="Örn: 100.000">
+              <label for="tevkifatKdvOrani">Genel KDV Oranı</label>
               <select id="tevkifatKdvOrani">
                 <option value="20">%20</option>
                 <option value="10">%10</option>
                 <option value="1">%1</option>
               </select>
-              <label>Tevkifat Oranı (Hizmet Türüne Göre)</label>
+              <label for="tevkifatKesri">Tevkifat Oranı (Hizmet Türüne Göre)</label>
               <select id="tevkifatKesri">
-                <option value="0.3333">2/6 — Yapı Denetim Hizmetleri</option>
-                <option value="0.2">2/10 — Danışmanlık, Denetim, Müşavirlik</option>
-                <option value="0.5">5/10 — Temizlik, Bahçe/Çevre Bakım, Özel Güvenlik, İşgücü Temini</option>
-                <option value="0.7">7/10 — Yemek Servisi, Organizasyon Hizmetleri</option>
-                <option value="0.9">9/10 — Reklam Verme Hizmetleri</option>
-              </select>
-              <div class="info-box"><strong>Not:</strong> Tevkifat oranları hizmet türüne ve alıcının KDV Genel Uygulama Tebliği'nde sayılan mükellef grubunda olup olmamasına göre değişir; işleminize uygun oranı teyit ediniz.</div>
+                <option value="0.9">9/10 — Danışmanlık, Etüt-Proje, Denetim, Yapı Denetim</option>
+              <option value="0.9">9/10 — Temizlik, Çevre ve Bahçe Bakım</option>
+              <option value="0.9">9/10 — İşgücü Temini</option>
+              <option value="0.7">7/10 — Makine, Teçhizat, Demirbaş ve Taşıt Bakım-Onarım</option>
+              <option value="0.7">7/10 — Fason Tekstil ve Konfeksiyon</option>
+              <option value="0.7">7/10 — Baskı ve Basım</option>
+              <option value="0.5">5/10 — Yemek Servisi, Organizasyon</option>
+              <option value="0.5">5/10 — Servis Taşımacılığı</option>
+              <option value="0.4">4/10 — Yapım İşleri (İnşaat)</option>
+              <option value="0.3">3/10 — Ticari Reklam</option>
+              <option value="0.2">2/10 — Yük Taşımacılığı</option>
+            </select>
+              <div class="info-box"><strong>Not:</strong> Tevkifat oranları hizmet türüne ve alıcının KDV Genel Uygulama Tebliği'nde sayılan mükellef grubunda olup olmamasına göre değişir; işleminize uygun oranı teyit ediniz. 2026'da KDV dahil 12.000 TL'yi aşmayan işlemlerde kısmi tevkifat uygulanmaz.</div>
             </div>
             <div id="stopajGroup" style="display:none;">
-              <label>Brüt Tutar (₺)</label>
-              <input type="number" id="stopajTutar" placeholder="Örn: 5000">
-              <label>Stopaj Oranı</label>
+              <label for="stopajTutar">Brüt Tutar (₺)</label>
+              <input type="text" inputmode="decimal" autocomplete="off" class="para" id="stopajTutar" placeholder="Örn: 5.000">
+              <label for="stopajOrani">Stopaj Oranı</label>
               <select id="stopajOrani">
                 <option value="20">%20 (Kira / Serbest Meslek)</option>
                 <option value="17">%17 (Telif Hakkı / Sınai Mülkiyet Devri)</option>
@@ -487,6 +499,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
+  <script src="hesap-ortak.js?v=202612"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
@@ -510,16 +523,6 @@
       const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
     } else { reveals.forEach(el => el.classList.add('visible')); }
-    function fNum(n) { return parseFloat(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; }
-    function kopyalaSonuc(id) {
-      const el = document.getElementById(id);
-      if (!el || !el.textContent.trim()) return;
-      navigator.clipboard.writeText(el.innerText).then(() => alert('Sonuç kopyalandı!'));
-    }
-    function gosterSonuc(id, baslik, satirlar) {
-      document.getElementById(id).innerHTML = `<h3>${baslik}</h3>${satirlar}<button class="btn-copy" onclick="kopyalaSonuc('${id}')"><i class="fas fa-copy"></i> Sonucu Kopyala</button>`;
-      document.getElementById(id).classList.add('show');
-    }
   </script>
   <script>
 
@@ -532,45 +535,30 @@
     }
     function temizleTab(tabId) {
       const tab = document.getElementById(tabId);
-      tab.querySelectorAll('input[type="number"]').forEach(i => i.value = '');
+      tab.querySelectorAll('input:not([type="checkbox"])').forEach(i => i.value = '');
       tab.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
       tab.querySelectorAll('.result').forEach(r => { r.innerHTML = ''; r.classList.remove('show'); });
       toggleVergiInput();
     }
     function kademeliGelirVergisiDokum(m) {
-      const dilimler = [
-        { sinir: 110000, oran: 0.15 },
-        { sinir: 230000, oran: 0.20 },
-        { sinir: 580000, oran: 0.27 },
-        { sinir: 3000000, oran: 0.35 },
-        { sinir: Infinity, oran: 0.40 },
-      ];
-      let kalan = m, oncekiSinir = 0, toplam = 0, satirlar = '';
-      for (const d of dilimler) {
-        if (kalan <= 0) break;
-        const buDilim = Math.min(kalan, d.sinir - oncekiSinir);
-        const vergi = buDilim * d.oran;
-        toplam += vergi;
-        satirlar += `<div class="result-row"><span>%${d.oran * 100} dilimi (${fNum(buDilim)})</span><span>${fNum(vergi)}</span></div>`;
-        kalan -= buDilim;
-        oncekiSinir = d.sinir;
-      }
-      return { toplam, satirlar };
+      const d = tarifeDokum(m, VERGI[document.getElementById('gelirTuru').value]);
+      return { toplam: d.toplam, satirlar: d.satir.map(s => `<div class="result-row"><span>${fOran(s.oran)} dilimi (${fNum(s.matrah)})</span><span>${fNum(s.vergi)}</span></div>`).join('') };
     }
     function hesaplaVergi() {
       const tur = document.getElementById('vergiTuru').value;
       if (tur === 'gelir') {
-        const m = parseFloat(document.getElementById('gelirTutar').value);
-        if (!m) return alert('Lütfen matrah giriniz.');
+        const m = sayi('gelirTutar');
+        if (!(m > 0)) return hata('gelirTutar', 'Yıllık vergi matrahınızı (kârınızı) yazın, örneğin 600.000');
         const dokumGoster = document.getElementById('gelirDilimGoster').checked;
         const { toplam: v, satirlar: dilimSatirlari } = kademeliGelirVergisiDokum(m);
         gosterSonuc('vergiSonuc', 'Gelir Vergisi', `
           <div class="result-row"><span>Yıllık Matrah</span><span>${fNum(m)}</span></div>
           ${dokumGoster ? dilimSatirlari : ''}
-          <div class="result-row"><span class="text-red text-lg">Ödenecek Vergi</span><span class="text-red text-lg">${fNum(v)}</span></div>`);
+          <div class="result-row"><span class="text-red text-lg">Ödenecek Vergi</span><span class="text-red text-lg">${fNum(v)}</span></div>
+          <div class="result-row"><span>Ortalama vergi oranı</span><span>${fOran(Math.round(v / m * 1000) / 1000)}</span></div>`);
       } else if (tur === 'kdv') {
-        const tutar = parseFloat(document.getElementById('kdvTutar').value);
-        if (!tutar) return alert('Lütfen tutar giriniz.');
+        const tutar = sayi('kdvTutar');
+        if (!(tutar > 0)) return hata('kdvTutar', 'Tutarı yazın, örneğin 10.000');
         const oran = parseFloat(document.getElementById('kdvOrani').value) / 100;
         const durum = document.getElementById('kdvDurum').value;
         let kdv, matrah, toplam;
@@ -581,8 +569,8 @@
           <div class="result-row"><span>KDV Tutarı</span><span>${fNum(kdv)}</span></div>
           <div class="result-row"><span class="text-green">Genel Toplam</span><span class="text-green">${fNum(toplam)}</span></div>`);
       } else if (tur === 'tevkifat') {
-        const matrah = parseFloat(document.getElementById('tevkifatKdvTutar').value);
-        if (!matrah) return alert('Lütfen fatura tutarını giriniz.');
+        const matrah = sayi('tevkifatKdvTutar');
+        if (!(matrah > 0)) return hata('tevkifatKdvTutar', 'Tutarı yazın, örneğin 10.000');
         const kdvOrani = parseFloat(document.getElementById('tevkifatKdvOrani').value) / 100;
         const kesir = parseFloat(document.getElementById('tevkifatKesri').value);
         const toplamKdv = matrah * kdvOrani;
@@ -596,8 +584,8 @@
           <div class="result-row"><span class="text-green">Satıcıya Ödenecek KDV</span><span class="text-green">${fNum(saticiyaOdenenKdv)}</span></div>
           <div class="result-row text-lg"><span>Toplam Fatura Bedeli</span><span>${fNum(toplamFatura)}</span></div>`);
       } else {
-        const tutar = parseFloat(document.getElementById('stopajTutar').value);
-        if (!tutar) return alert('Lütfen tutar giriniz.');
+        const tutar = sayi('stopajTutar');
+        if (!(tutar > 0)) return hata('stopajTutar', 'Tutarı yazın, örneğin 10.000');
         const oran = parseFloat(document.getElementById('stopajOrani').value) / 100;
         const stopaj = tutar * oran;
         gosterSonuc('vergiSonuc', 'Stopaj Sonucu', `

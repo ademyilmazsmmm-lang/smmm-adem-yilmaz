@@ -282,6 +282,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -327,30 +328,31 @@
     <div class="container calc-grid">
       <div class="reveal">
         <div class="calc-card">
-          <div id="diger" class="tab-content" style="display:block;">
+          <div id="diger" data-yil class="tab-content" style="display:block;">
             <h2 class="card-title">Hızlı Hesaplamalar</h2>
             <p class="card-description">Damga vergisi, geçici vergi ve tevkifat hesaplama</p>
-            <label>Hesaplama Türü</label>
+            <label for="digerTuru">Hesaplama Türü</label>
             <select id="digerTuru" onchange="toggleDigerInput()">
               <option value="damga">Damga Vergisi</option>
-              <option value="gecici">Geçici Vergi Tahmini (%25)</option>
+              <option value="gecici">Geçici Vergi Tahmini – Şirket (%25)</option>
+            <option value="gecici15">Geçici Vergi Tahmini – Şahıs (%15)</option>
               <option value="tevkifat">Gelir Vergisi Stopajı</option>
               <option value="kdvtevkifat">KDV Tevkifatı (Kısmi Tevkifat)</option>
             </select>
             <div id="digerTutarGroup">
-              <label>Tutar (₺)</label>
-              <input type="number" id="digerTutar" placeholder="Örn: 50000">
+              <label for="digerTutar">Tutar (₺)</label>
+              <input type="text" inputmode="decimal" autocomplete="off" class="para" id="digerTutar" placeholder="Örn: 50.000">
             </div>
             <div id="damgaOranGroup" style="display:none;">
-              <label>Belge Türü</label>
+              <label for="damgaOrani">Belge Türü</label>
               <select id="damgaOrani">
                 <option value="0.759">Maaş Bordrosu (%0,759)</option>
                 <option value="0.948">Sözleşmeler (%0,948)</option>
-                <option value="0.189">Kira Sözleşmesi / Bilanço-Gelir Tablosu (%0,189)</option>
+                <option value="0.189">Kira Sözleşmesi (%0,189)</option>
               </select>
             </div>
             <div id="tevkifatOranGroup" style="display:none;">
-              <label>Stopaj Oranı</label>
+              <label for="tevkifatOrani">Stopaj Oranı</label>
               <select id="tevkifatOrani">
                 <option value="20">%20</option>
                 <option value="15">%15</option>
@@ -360,20 +362,21 @@
               </select>
             </div>
             <div id="kdvTevkifatGroup" style="display:none;">
-              <label>KDV Oranı</label>
+              <label for="digerKdvOrani">KDV Oranı</label>
               <select id="digerKdvOrani">
                 <option value="20">%20</option>
                 <option value="10">%10</option>
                 <option value="1">%1</option>
               </select>
-              <label>Tevkifat Kesri</label>
+              <label for="digerTevkifatKesri">Tevkifat Kesri</label>
               <select id="digerTevkifatKesri">
-                <option value="0.3333">2/6</option>
-                <option value="0.2">2/10</option>
-                <option value="0.5">5/10</option>
-                <option value="0.7">7/10</option>
                 <option value="0.9">9/10</option>
-              </select>
+              <option value="0.7">7/10</option>
+              <option value="0.5">5/10</option>
+              <option value="0.4">4/10</option>
+              <option value="0.3">3/10</option>
+              <option value="0.2">2/10</option>
+            </select>
             </div>
             <div class="btn-row">
               <button class="btn-calc" onclick="hesaplaDiger()"><i class="fas fa-calculator"></i> Hesapla</button>
@@ -459,6 +462,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
+  <script src="hesap-ortak.js?v=202612"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
@@ -482,16 +486,6 @@
       const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
     } else { reveals.forEach(el => el.classList.add('visible')); }
-    function fNum(n) { return parseFloat(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; }
-    function kopyalaSonuc(id) {
-      const el = document.getElementById(id);
-      if (!el || !el.textContent.trim()) return;
-      navigator.clipboard.writeText(el.innerText).then(() => alert('Sonuç kopyalandı!'));
-    }
-    function gosterSonuc(id, baslik, satirlar) {
-      document.getElementById(id).innerHTML = `<h3>${baslik}</h3>${satirlar}<button class="btn-copy" onclick="kopyalaSonuc('${id}')"><i class="fas fa-copy"></i> Sonucu Kopyala</button>`;
-      document.getElementById(id).classList.add('show');
-    }
   </script>
   <script>
 
@@ -511,19 +505,20 @@
     }
     function hesaplaDiger() {
       const tur = document.getElementById('digerTuru').value;
-      const tutar = parseFloat(document.getElementById('digerTutar').value);
-      if (!tutar) return alert('Lütfen tutar giriniz.');
+      const tutar = sayi('digerTutar');
+      if (!(tutar > 0)) return hata('digerTutar', 'Tutarı yazın, örneğin 50.000');
       if (tur === 'damga') {
         const oran = parseFloat(document.getElementById('damgaOrani').value) / 100;
         const damga = tutar * oran;
         gosterSonuc('digerSonuc', 'Damga Vergisi', `
           <div class="result-row"><span>Tutar</span><span>${fNum(tutar)}</span></div>
           <div class="result-row"><span class="text-red">Damga Vergisi (%${document.getElementById('damgaOrani').value.replace('.', ',')})</span><span class="text-red">${fNum(damga)}</span></div>`);
-      } else if (tur === 'gecici') {
-        const gecici = tutar * 0.25;
+      } else if (tur === 'gecici' || tur === 'gecici15') {
+        const gOran = tur === 'gecici' ? 0.25 : 0.15;
+        const gecici = tutar * gOran;
         gosterSonuc('digerSonuc', 'Geçici Vergi Tahmini', `
           <div class="result-row"><span>Kar Tutarı</span><span>${fNum(tutar)}</span></div>
-          <div class="result-row"><span class="text-red">Geçici Vergi (%25)</span><span class="text-red">${fNum(gecici)}</span></div>`);
+          <div class="result-row"><span class="text-red">Geçici Vergi (${fOran(gOran)})</span><span class="text-red">${fNum(gecici)}</span></div>`);
       } else if (tur === 'tevkifat') {
         const oran = parseFloat(document.getElementById('tevkifatOrani').value) / 100;
         const tevkifat = tutar * oran;
