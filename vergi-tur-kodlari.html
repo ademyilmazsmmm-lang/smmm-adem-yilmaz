@@ -255,6 +255,19 @@
     /* Uzun URL gibi bosluksuz metinler mobilde sayfayi yatay tasirmasin. */
     body { overflow-wrap: break-word; }
 
+    /* Kod sorgulama ve tam liste */
+    #kod-ara label{display:block;font-weight:600;color:#1b3557;margin-bottom:6px;}
+    #kodAra{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;font:inherit;font-size:1rem;border:2px solid #c5d2e0;border-radius:10px;background:#fff;color:#243447;}
+    #kodAra:focus{outline:3px solid #f0dfa8;border-color:#1a3052;}
+    .kod-sonuc{list-style:none;margin:0;padding:0;}
+    .kod-sonuc li{display:flex;gap:14px;padding:10px 4px;border-top:1px solid #e3e8f0;}
+    .kod-sonuc strong{flex:0 0 3.2em;color:#1a3052;font-variant-numeric:tabular-nums;}
+    .kod-tablo td:first-child,.kod-tablo th:first-child,.kod-liste td:first-child{width:4.5em;font-variant-numeric:tabular-nums;}
+    .kod-tablo td:nth-child(2){width:42%;}
+    .kod-liste summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:0 16px;border:1px solid #c5d2e0;border-radius:10px;font-weight:600;color:#1a3052;}
+    .kod-liste[open] summary{margin-bottom:12px;}
+    .kod-liste td:nth-child(2){overflow-wrap:anywhere;}
+
     /* Sikca Sorulan Sorular - kendi kendine yeten blok (sayfa sablonundan bagimsiz) */
     .sss-section{background:#f4f6fb;padding:64px 0;scroll-margin-top:96px;}
     .sss-wrap{max-width:900px;margin:0 auto;padding:0 24px;}
@@ -308,7 +321,7 @@
     }
   },
   "datePublished": "2026-09-07",
-  "dateModified": "2026-09-13"
+  "dateModified": "2026-12-22"
 }
   </script>
   <script type="application/ld+json">
@@ -338,6 +351,54 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Tahakkuk fişi üzerindeki vergi tür kodu ile banka ekranındaki seçeneğin aynı olduğundan emin olun. İnteraktif Vergi Dairesi üzerinden \"borç dökümü\" alarak ilgili borcun hangi kodda göründüğünü kontrol edebilirsiniz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KDV vergi kodu kaçtır?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1 No.lu KDV beyannamesiyle ödenen katma değer vergisinin kodu 0015'tir. Hasılat esaslı KDV için 0016, KDV tevkifatı için 4017 kodu kullanılır; KDV mükellefiyeti olmayanların tevkifatında kod 9015'tir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "0010 vergi kodu nedir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0010, kurumlar vergisi kodudur. Şirketlerin geçici vergisi ise 0033 koduyla ödenir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MTV vergi kodu kaçtır?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Motorlu taşıtlar vergisinin kodu 9034'tür."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "9000 vergi kodu ne demek?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "9000, GİB listesinde 4703 sayılı Kanuna göre verilen idari para cezasıdır. Bu kanunun yerini alan 7223 sayılı Kanuna göre verilen cezalar için ayrı bir kod vardır: 9330."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Emlak vergisinin vergi kodu var mı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Emlak vergisi vergi dairesine değil belediyeye ödenir. GİB listesinde yalnızca eski bir ek vergi olan 4007 Ek Emlak Vergisi yer alır; emlak vergisi ödemesi için bağlı olduğunuz belediyenin sicil veya tahakkuk bilgisi kullanılır."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Aradığım kod listede yoksa ne yapmalıyım?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Örneğin 4111 ve 6282 kodları GİB'in yayımladığı listede yer almıyor. Önce kodu tahakkuk fişinden veya borç dökümünden tekrar kontrol edin; kod başka bir kuruma ait olabilir. Emin olmadan ödeme yapmayın, vergi dairenize sorun."
       }
     }
   ]
@@ -396,7 +457,7 @@
 </section>
 <div class="trust-strip">
   <div class="trust-inner">
-    <div class="trust-item"><i class="fas fa-list-ol"></i> <strong>Örnek Kod</strong> Listesi</div>
+    <div class="trust-item"><i class="fas fa-list-ol"></i> <strong>711 Kod</strong> Listesi</div>
     <div class="trust-item"><i class="fas fa-file-invoice"></i> <strong>Tahakkuk</strong> ve Ödeme Takibi</div>
     <div class="trust-item"><i class="fas fa-clock"></i> <strong>18+</strong> Yıl Deneyim</div>
     <div class="trust-item"><i class="fas fa-map-marker-alt"></i> Ümraniye / İstanbul</div>
@@ -413,6 +474,14 @@
     sürecinde karışıklığa yol açabilir.
   </p>
 
+  <div class="card" id="kod-ara">
+    <h2 style="margin-top:0">Vergi Kodu Sorgulama</h2>
+    <label for="kodAra">Kodu veya verginin adını yazın</label>
+    <input type="search" id="kodAra" placeholder="Örnek: 0015, 9163, damga" autocomplete="off" aria-describedby="kodDurum">
+    <p id="kodDurum" class="info" role="status">711 kod içinde arama yapar.</p>
+    <ul id="kodSonuc" class="kod-sonuc"></ul>
+  </div>
+
   <div class="card">
     <h2>Vergi Tür Kodu Nedir?</h2>
     <p>
@@ -420,61 +489,828 @@
       tahsis edilmiş sayısal koddur. Vergi dairesi sistemlerinde, banka tahsilat ekranlarında ve
       interaktif vergi dairesinde bu kodlar üzerinden takip yapılır.
     </p>
+    <p>
+      <strong>Vergi dairesi kodu farklıdır:</strong> vergi türü kodu hangi vergiyi ödediğinizi, vergi dairesi kodu ise
+      ödemenin hangi vergi dairesine gideceğini gösterir.
+    </p>
     <div class="highlight">
       Örneğin aynı tutar için <strong>damga vergisi</strong> yerine yanlışlıkla <strong>GV stopaj</strong> kodu
       seçilirse, sistemde ilgili vergi borcu kapanmaz ve mükellef hâlâ borçlu görünebilir.
     </div>
   </div>
 
-  <div class="card">
-    <h2>Temel Vergi Tür Kodlarına Örnek Liste</h2>
+  <div class="card" id="kodlar">
+    <h2>En Çok Kullanılan Vergi Türü Kodları</h2>
+    <p>Kodlar Gelir İdaresi Başkanlığı'nın (GİB) resmî listesinden alındı; açıklamalar kısaltılmıştır.</p>
+    <h3>Beyannameler: gelir, kurumlar ve KDV</h3>
     <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Kod</th>
-            <th>Vergi Türü</th>
-            <th>Kısa Açıklama</th>
-          </tr>
-        </thead>
+      <table class="kod-tablo">
+        <thead><tr><th>Kod</th><th>Vergi türü</th><th>Açıklama</th></tr></thead>
         <tbody>
-          <tr>
-            <td>0015</td>
-            <td>Muhtasar Gelir Vergisi Stopajı</td>
-            <td>Ücret, serbest meslek, kira vb. stopajlar</td>
-          </tr>
-          <tr>
-            <td>0080</td>
-            <td>KDV Beyannamesi</td>
-            <td>Aylık KDV tahakkukları</td>
-          </tr>
-          <tr>
-            <td>0032</td>
-            <td>Damga Vergisi</td>
-            <td>Muhtelif sözleşme ve kağıtlara ilişkin damga vergisi</td>
-          </tr>
-          <tr>
-            <td>0046</td>
-            <td>Motorlu Taşıtlar Vergisi</td>
-            <td>Taşıtların yıllık MTV ödemeleri</td>
-          </tr>
-          <tr>
-            <td>0061</td>
-            <td>Gelir Vergisi Yıllık Beyan</td>
-            <td>Yıllık gelir vergisi tahakkuku</td>
-          </tr>
-          <tr>
-            <td>0062</td>
-            <td>Kurumlar Vergisi</td>
-            <td>Kurumlar vergisi yıllık beyan tahakkuku</td>
-          </tr>
+          <tr><td><strong>0001</strong></td><td>Yıllık gelir vergisi</td><td>Ticari ve mesleki kazanç için yıllık beyanname</td></tr>
+          <tr><td><strong>0012</strong></td><td>Gelir vergisi (GMSİ, MSİ, ücret, diğer)</td><td>Kira, faiz, temettü, ücret gibi gelirlerin yıllık beyanı</td></tr>
+          <tr><td><strong>0014</strong></td><td>Basit usulde ticari kazanç</td><td>Basit usuldeki esnafın yıllık beyanı</td></tr>
+          <tr><td><strong>0003</strong></td><td>Gelir vergisi stopajı (muhtasar)</td><td>Ücret, kira, serbest meslek ödemelerinden kesilen vergi</td></tr>
+          <tr><td><strong>0010</strong></td><td>Kurumlar vergisi</td><td>Limited, anonim şirket ve diğer kurumların yıllık vergisi</td></tr>
+          <tr><td><strong>0032</strong></td><td>Gelir geçici vergi</td><td>Gelir vergisi mükellefinin geçici vergisi</td></tr>
+          <tr><td><strong>0033</strong></td><td>Kurum geçici vergi</td><td>Şirketlerin geçici vergisi</td></tr>
+          <tr><td><strong>0015</strong></td><td>Gerçek usulde katma değer vergisi</td><td>1 No.lu KDV beyannamesi</td></tr>
+          <tr><td><strong>0016</strong></td><td>Hasılat esaslı KDV</td><td>4 No.lu KDV beyannamesi</td></tr>
+          <tr><td><strong>4017</strong></td><td>KDV tevkifatı</td><td>Alıcının sorumlu sıfatıyla beyan ettiği KDV</td></tr>
+          <tr><td><strong>9015</strong></td><td>KDV tevkifatı (mükellefiyetsiz)</td><td>KDV mükellefi olmayanların tevkifat ödemesi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Damga vergisi</h3>
+    <div class="table-wrap">
+      <table class="kod-tablo">
+        <thead><tr><th>Kod</th><th>Vergi türü</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0040</strong></td><td>Beyannameli damga vergisi</td><td>Sürekli damga vergisi mükellefleri</td></tr>
+          <tr><td><strong>1047</strong></td><td>Damga vergisi</td><td>Genel damga vergisi kodu</td></tr>
+          <tr><td><strong>1048</strong></td><td>5035 sayılı Kanuna göre damga vergisi</td><td>Tahakkuk fişinde genellikle ayrı bir damga vergisi satırı olarak görülür</td></tr>
+          <tr><td><strong>1046</strong></td><td>Tevkifattan alınan damga vergisi</td><td>Ödemelerden kesinti yoluyla alınan</td></tr>
+          <tr><td><strong>9047</strong></td><td>Tek başına alınabilen damga vergisi</td><td>Beyanname dışında tek seferlik ödeme</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Araç, tapu ve harçlar</h3>
+    <div class="table-wrap">
+      <table class="kod-tablo">
+        <thead><tr><th>Kod</th><th>Vergi türü</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>9034</strong></td><td>Motorlu taşıtlar vergisi (MTV)</td><td>Araçların yıllık vergisi</td></tr>
+          <tr><td><strong>9077</strong></td><td>ÖTV (tescile tabi taşıtlar)</td><td>Otomobil gibi tescil edilen araçların ÖTV'si</td></tr>
+          <tr><td><strong>9062</strong></td><td>Tapu harçları</td><td>Alım satım ve diğer tapu işlemleri</td></tr>
+          <tr><td><strong>9262</strong></td><td>Tapuda terkin harcı</td><td>Tescil ve şerhlerin terkininden alınan harç</td></tr>
+          <tr><td><strong>9031</strong></td><td>Veraset ve intikal vergisi</td><td>Miras ve karşılıksız intikaller</td></tr>
+          <tr><td><strong>9014</strong></td><td>Yurt dışı çıkış harcı</td><td>Yurt dışına çıkışta ödenen harç</td></tr>
+          <tr><td><strong>9064</strong></td><td>Pasaport harcı</td><td>Pasaport işlemleri</td></tr>
+          <tr><td><strong>9265</strong></td><td>Sürücü belgesi harcı</td><td>Ehliyet işlemleri</td></tr>
+          <tr><td><strong>9151</strong></td><td>Telefon kullanım izin harcı</td><td>Yolcu beraberinde getirilen telefonlar (IMEI)</td></tr>
+          <tr><td><strong>9163</strong></td><td>Silah ruhsatı harcı</td><td>Silah taşıma, bulundurma ve yivsiz tüfek ruhsatnamesi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Cezalar, zam ve faizler</h3>
+    <div class="table-wrap">
+      <table class="kod-tablo">
+        <thead><tr><th>Kod</th><th>Vergi türü</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1030</strong></td><td>Pişmanlık zammı</td><td>Pişmanlıkla verilen beyannamelerde</td></tr>
+          <tr><td><strong>1084</strong></td><td>Gecikme faizi</td><td>Sonradan tarh edilen vergilerde</td></tr>
+          <tr><td><strong>1086</strong></td><td>Gecikme zammı</td><td>Vadesinde ödenmeyen borçlarda</td></tr>
+          <tr><td><strong>3073</strong></td><td>Usulsüzlük cezası</td><td>VUK kapsamındaki ceza</td></tr>
+          <tr><td><strong>3074</strong></td><td>Özel usulsüzlük cezası</td><td>Belge düzenine uymama gibi hâllerde</td></tr>
+          <tr><td><strong>3080</strong></td><td>Vergi ziyaı cezası</td><td>Eksik veya geç tahakkuk eden vergide</td></tr>
+          <tr><td><strong>9085</strong></td><td>Trafik cezaları</td><td>Trafik idari para cezaları</td></tr>
+          <tr><td><strong>9109</strong></td><td>Kabahatler Kanunu idari para cezası</td><td>5326 sayılı Kanun</td></tr>
+          <tr><td><strong>9000</strong></td><td>4703 sayılı Kanun idari para cezası</td><td>Ürün güvenliği (eski kanun)</td></tr>
+          <tr><td><strong>9330</strong></td><td>7223 sayılı Kanun idari para cezası</td><td>Ürün Güvenliği ve Teknik Düzenlemeler Kanunu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Diğer sık aranan kodlar</h3>
+    <div class="table-wrap">
+      <table class="kod-tablo">
+        <thead><tr><th>Kod</th><th>Vergi türü</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0059</strong></td><td>Konaklama vergisi</td><td>Otel, pansiyon ve benzeri tesisler</td></tr>
+          <tr><td><strong>0061</strong></td><td>KKDF kesintisi</td><td>Kaynak Kullanımı Destekleme Fonu</td></tr>
+          <tr><td><strong>0096</strong></td><td>Değerli konut vergisi</td><td>Belirli değerin üzerindeki konutlar</td></tr>
+          <tr><td><strong>9023</strong></td><td>Yükseköğrenim kredisi borcu</td><td>KYK öğrenim kredisi geri ödemesi</td></tr>
+          <tr><td><strong>9092</strong></td><td>Yükseköğrenim katkı kredisi borcu</td><td>KYK katkı kredisi geri ödemesi</td></tr>
         </tbody>
       </table>
     </div>
     <div class="note">
-      Bu tablo örnek amaçlıdır; uygulamada daha geniş bir vergi tür kodu listesi bulunmaktadır.
-      Ödeme öncesi, tahakkuk fişi üzerindeki kodlarla bankadaki işlemlerin uyumu mutlaka kontrol edilmelidir.
+      Bu bölüm 22 Aralık 2026'da GİB listesine göre yenilendi. Ödemeden önce koddan emin olmak için tahakkuk
+      fişinize bakın; fişteki kod ile bankada seçtiğiniz kod aynı olmalıdır.
     </div>
+  </div>
+
+  <div class="card" id="tum-kodlar">
+    <h2>Tüm Vergi Kodları Listesi (711 Kod)</h2>
+    <p>Aşağıdaki listede GİB'in yayımladığı kodlar resmî adlarıyla yer alır. Bir kısmı kaldırılmış vergilere veya eski yapılandırma kanunlarına aittir. Kaynak: <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fvergi-turu-kodlari.pdf" target="_blank" rel="noopener" style="color:#1a3052;font-weight:600">GİB vergi türü kodları (PDF)</a>, dosya tarihi Şubat 2026.</p>
+    <details class="kod-liste" id="kodListe">
+      <summary>Tüm listeyi aç / kapat</summary>
+      <table>
+        <thead><tr><th>Kod</th><th>GİB listesindeki adı</th></tr></thead>
+        <tbody id="kodSatirlari">
+<tr><td>0001</td><td>YILLIK GELİR VERGİSİ</td></tr>
+<tr><td>0002</td><td>ZIRAİ KAZANÇ GELİR VERGİSİ</td></tr>
+<tr><td>0003</td><td>GELİR VERGİSİ S. (MUHTASAR)</td></tr>
+<tr><td>0004</td><td>GELİR GÖTÜRÜ TİCARİ KAZANÇ</td></tr>
+<tr><td>0005</td><td>GELİR GÖTÜRÜ SERBEST MESLEK KAZANCI</td></tr>
+<tr><td>0006</td><td>GELİR GÖTÜRÜ ÜCRET</td></tr>
+<tr><td>0007</td><td>DAĞITILMAYAN KAR STOPAJI</td></tr>
+<tr><td>0010</td><td>KURUMLAR VERGİSİ</td></tr>
+<tr><td>0011</td><td>KURUMLAR VERGİSİ STOPAJI</td></tr>
+<tr><td>0012</td><td>GELİR VERGİSİ (GMSİ-MSİ-ÜCRET-DİĞER KAZANÇ VE İRATLAR)</td></tr>
+<tr><td>0014</td><td>BASIT USULDE TİCARİ KAZANC</td></tr>
+<tr><td>0015</td><td>GERÇEK USULDE KATMA DEĞER VERGİSİ</td></tr>
+<tr><td>0016</td><td>HASILAT ESASLI KDV4</td></tr>
+<tr><td>0017</td><td>GÖTÜRÜ USULDE KATMA DEĞER VERGİSİ</td></tr>
+<tr><td>0020</td><td>MEP İŞTİRAKÇİSİ KURUMLAR VERGİSİ</td></tr>
+<tr><td>0021</td><td>BANKA MUAMELELERİ VERGİSİ</td></tr>
+<tr><td>0022</td><td>SİGORTA MUAMELELERİ VERGİSİ</td></tr>
+<tr><td>0023</td><td>5811 YURT DIŞINDA SAHİP OLUNAN VARLIKLAR</td></tr>
+<tr><td>0024</td><td>5811 TÜRKİYEDE SAHİP OLUNAN VARLIKLAR(GELİR V. MÜK. OLMAYAN)</td></tr>
+<tr><td>0025</td><td>YURTDIŞINDA SAHİP OLUNAN VARLIKLAR</td></tr>
+<tr><td>0027</td><td>GELİR VERGİSİ GEÇİCİ VERGİ</td></tr>
+<tr><td>0032</td><td>GELİR GEÇİCİ VERGİ</td></tr>
+<tr><td>0033</td><td>KURUM GEÇİCİ VERGİ</td></tr>
+<tr><td>0035</td><td>TANAP PEŞİN ÖDENEN KURUMLAR VERGİSİ</td></tr>
+<tr><td>0040</td><td>DAMGA VERGİSİ (BEYANNAMELİ DAMGA VERGİSİ MÜKELLEFİ)</td></tr>
+<tr><td>0046</td><td>AKARYAKIT TÜKETİM VERGİSİ</td></tr>
+<tr><td>0048</td><td>GELİR V. M.TALİH OYUNLARI ASGARİ VERGİ</td></tr>
+<tr><td>0049</td><td>HER TÜRLÜ İSPİRTOLAR VE FÜZEL YAĞINDAN ALINAN EK VERGİ</td></tr>
+<tr><td>0050</td><td>KURUMLAR V. M.TALİH OYUNLARI ASGARİ VERGİ</td></tr>
+<tr><td>0051</td><td>DİĞER ÜCRETLER</td></tr>
+<tr><td>0053</td><td>KURUMLAR VERGİSİ KURUM GEÇİCİ VERGİ</td></tr>
+<tr><td>0054</td><td>DIGITAL SERVICE TAX / DİJİTAL HİZMET VERGİSİ</td></tr>
+<tr><td>0055</td><td>VALUE ADDED TAX / KATMA DEĞER VERGİSİ 3</td></tr>
+<tr><td>0056</td><td>OYUN KAĞITLARINDAN ALINAN EK VERGİ</td></tr>
+<tr><td>0057</td><td>RÖNTGEN FİLMLERİNDEN ALINAN EK VERGİ</td></tr>
+<tr><td>0058</td><td>GERİ KAZANIM KATILIM PAYI</td></tr>
+<tr><td>0059</td><td>KONAKLAMA VERGİSİ</td></tr>
+<tr><td>0060</td><td>MÜLGA MADEN FONU</td></tr>
+<tr><td>0061</td><td>KAYNAK KULLANIMI DESTEKLEME FONU KESİNTİSİ</td></tr>
+<tr><td>0062</td><td>MÜLGA KOOPERATİFÇİLİK TANITMA VE EĞİTİM FONU</td></tr>
+<tr><td>0063</td><td>YEREL ASGARİ TAMAMLAYICI KURUMLAR VERGİSİ</td></tr>
+<tr><td>0067</td><td>G.V.K. GEÇİCİ 67/11 MADDESİNE GÖRE YAPILAN İHTİYARİ BEYAN</td></tr>
+<tr><td>0068</td><td>7183 SY. KANUNUN 6. MADDESİNİN 3. FIKRASINA GÖRE ALINAN TURİZM PAYI (%95)</td></tr>
+<tr><td>0071</td><td>PETROL VE DOĞALGAZ ÜRÜNLERİNE İLİŞKİN ÖZEL TÜKETİM VERGİSİ</td></tr>
+<tr><td>0073</td><td>KOLALI GAZOZ, ALKOLLÜ İÇEÇEKLER VE TÜTÜN MAMÜLLERİNE İLİŞKİN ÖZEL TÜKETİM VERGİSİ</td></tr>
+<tr><td>0074</td><td>DAYANIKLI TÜKETİM VE DİĞER MALLARA İLİŞKİN ÖZEL TÜKETİM VERGİSİ</td></tr>
+<tr><td>0075</td><td>ALKOLLÜ İÇEÇEKLERE İLİŞKİN ÖZEL TÜKETİM VERGİSİ</td></tr>
+<tr><td>0076</td><td>TÜTÜN MAMÜLLERİNE İLİŞKİN ÖZEL TÜKETİM VERGİSİ</td></tr>
+<tr><td>0077</td><td>KOLALI GAZOZLARA İLİŞKİN ÖZEL TÜKETİM VERGİSİ</td></tr>
+<tr><td>0091</td><td>TÜTÜN MAMÜLLERİNE İLİŞKİN EK VERGİ</td></tr>
+<tr><td>0092</td><td>HER TÜRLÜ ALKOLLÜ İÇKİLERE İLİŞKİN EK VERGİ</td></tr>
+<tr><td>0093</td><td>SAİR ŞARAP VE BİRALARA İLİŞKİN EK VERGİ</td></tr>
+<tr><td>0094</td><td>HER TÜRLÜ ALKOLSÜZ İÇECEKLERDEN ALINAN EK VERGİ</td></tr>
+<tr><td>0095</td><td>ÜCRETLERE İLİŞKİN MUHTASAR VE PRİM HİZMET BEYANNAMESİ</td></tr>
+<tr><td>0096</td><td>DEĞERLİ KONUT VERGİSİ</td></tr>
+<tr><td>1013</td><td>EĞİTİM,GENÇLİK,SPOR VE SAĞLIK HİZMETLERİ VERGİSİ</td></tr>
+<tr><td>1014</td><td>7183 SY. KANUNUN 6. MADDESİNİN 3. FIKRASINA GÖRE ALINAN TURİZM PAYI (%5)</td></tr>
+<tr><td>1018</td><td>MAHSUPLARDAN KESİLEN DAMGA VERGİSİ</td></tr>
+<tr><td>1020</td><td>FON PAYI</td></tr>
+<tr><td>1026</td><td>5254 SAYILI KANUNA GÖRE MUHTAÇ ÇİFTÇİLERE VERİLEN ÖDÜNÇ TOHUMLUKLARDAN HAZİNE ALACAĞINA DÖNÜŞENLER AİT FAİZ</td></tr>
+<tr><td>1027</td><td>2004/5682 SAYILI BKK İLE HAZİNE ALACĞINA DÖNÜŞEN TOHUMLUK KREDİLERİNE DÖNÜŞENLER AİT FAİZ</td></tr>
+<tr><td>1028</td><td>5335 SAYILI KANUNA GÖRE DESTEKLEME FİYAT İSTİKRAR FONUNA AİT FAİZ</td></tr>
+<tr><td>1030</td><td>PİŞMANLIK ZAMMI</td></tr>
+<tr><td>1034</td><td>İKİ İHALE ARASINDAKİ FARK İÇİN ALINAN FAİZ</td></tr>
+<tr><td>1037</td><td>TRAFİK MUAYENESİ PARA CEZALARI</td></tr>
+<tr><td>1040</td><td>İZAH ZAMMI</td></tr>
+<tr><td>1041</td><td>İZAH ZAMMI VUK 370/A</td></tr>
+<tr><td>1042</td><td>E.KATKI PAYI</td></tr>
+<tr><td>1043</td><td>ÖZEL İŞLEM VERGİSİ</td></tr>
+<tr><td>1045</td><td>TARIM DESTEĞİ GERİ ÖDEMESİ FAİZİ</td></tr>
+<tr><td>1046</td><td>TEVKİFATTAN ALINAN DAMGA VERGİSİ</td></tr>
+<tr><td>1047</td><td>DAMGA VERGİSİ</td></tr>
+<tr><td>1048</td><td>5035 SAYILI KANUNA GÖRE DAMGA VERGİSİ</td></tr>
+<tr><td>1049</td><td>NOTERLER TARAFINDAN TAHSİL EDİLEN DAMGA VERGİSİ</td></tr>
+<tr><td>1050</td><td>VERGİ BARIŞI TEFE TUTARI</td></tr>
+<tr><td>1051</td><td>VERGİ BARIŞI GEÇ ÖDEME ZAMMI</td></tr>
+<tr><td>1052</td><td>5335 SAYILI KANUNA GÖRE HAZİNE ALACAĞINA DÖNÜŞEN TOHUMLUK KREDİLERİNE AİT GEÇ ÖDEME ZAMMI</td></tr>
+<tr><td>1053</td><td>5736 SAYILI KANUN UYARINCA GEÇ ÖDEME ZAMMI</td></tr>
+<tr><td>1055</td><td>DÜŞÜK OLAN DEĞERLEME TUTARI</td></tr>
+<tr><td>1058</td><td>GECİKME ZAMMI ORANINDA FAİZ (6183/51)</td></tr>
+<tr><td>1060</td><td>6111 YENİDEN YAPILANDIRMA TEFE TUTARI</td></tr>
+<tr><td>1061</td><td>6111 YENİDEN YAPILANDIRMA GEÇ ÖDEME ZAMMI</td></tr>
+<tr><td>1062</td><td>7143 Sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1063</td><td>7143 Sayılı Kanun Yİ-ÜFE Tutarı (Sadece Fer'i)</td></tr>
+<tr><td>1064</td><td>7143 Sayılı Kanun Katsayı Tutarı</td></tr>
+<tr><td>1065</td><td>7143 Sayılı Kanun Geç Ödeme Zammı</td></tr>
+<tr><td>1066</td><td>7143 Sayılı Kanun Yİ-ÜFE/GF İndirimi</td></tr>
+<tr><td>1067</td><td>VERGİ YARGI HARÇLARI</td></tr>
+<tr><td>1068</td><td>7143 Sayılı Kanun İPC Peşin Ödeme indirimi (9 md 3-a/2 ve 9 md 3-b/2)</td></tr>
+<tr><td>1069</td><td>7143 Sayılı Kanun Madde 10/1 Yİ-ÜFE/GF İndirimi</td></tr>
+<tr><td>1070</td><td>6552 S.K. Yİ-ÜFE TUTARI</td></tr>
+<tr><td>1071</td><td>6552 S.K. KATSAYI TUTARI</td></tr>
+<tr><td>1072</td><td>6552 S.K. GEÇ ÖDEME ZAMMI</td></tr>
+<tr><td>1073</td><td>6736 sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1074</td><td>6736 sayılı Kanun Katsayı Tutarı</td></tr>
+<tr><td>1075</td><td>6736 sayılı Kanun Geç Ödeme Zammı</td></tr>
+<tr><td>1076</td><td>6736 Sayılı Kanun Yİ-ÜFE/GF İndirimi</td></tr>
+<tr><td>1077</td><td>6736 Sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1078</td><td>7020 SAYILI KANUN Yİ-ÜFE TUTARI</td></tr>
+<tr><td>1079</td><td>7020 sayılı Kanun KATSAYI Tutarı</td></tr>
+<tr><td>1080</td><td>7020 SAYILI KANUN GEÇ ÖDEME ZAMMI</td></tr>
+<tr><td>1081</td><td>7020 SAYILI KANUN Yİ-ÜFE İNDİRİMİ</td></tr>
+<tr><td>1082</td><td>VUK 112/6 (TECİL FAİZİ ORANINDA) GECİKME FAİZİ</td></tr>
+<tr><td>1083</td><td>MADENLERDEN ALINAN DEVLET HİSSESİNİN GEÇ ÖDENMESİNDEN ALINAN FAİZ</td></tr>
+<tr><td>1084</td><td>GECİKME FAİZİ</td></tr>
+<tr><td>1085</td><td>PARA CEZASI FAİZİ</td></tr>
+<tr><td>1086</td><td>GECİKME ZAMMI</td></tr>
+<tr><td>1087</td><td>ERKEN ÖDEME İNDİRİMİ</td></tr>
+<tr><td>1088</td><td>PEŞİN ÖDEME İNDİRİMİ</td></tr>
+<tr><td>1089</td><td>ALINAN DİĞER FAİZLER</td></tr>
+<tr><td>1090</td><td>KANUNİ FAİZ</td></tr>
+<tr><td>1091</td><td>5736 SAYILI KANUN UYARINCA ALINAN FAİZ</td></tr>
+<tr><td>1092</td><td>HESAPLANAN FAİZ</td></tr>
+<tr><td>1093</td><td>6111 KATSAYI TUTARI</td></tr>
+<tr><td>1094</td><td>DOĞRUDAN GELİR DESTEĞİ ÖDEMELERİNE İLİŞKİN KANUNİ FAİZ</td></tr>
+<tr><td>1095</td><td>SAVUNMA SANAYİ DESTEKLEME FONU</td></tr>
+<tr><td>1096</td><td>KONUT FONU</td></tr>
+<tr><td>1097</td><td>DEVLET İÇ BORÇLANMA SENEDİ FAİZİ</td></tr>
+<tr><td>1098</td><td>GECİKME ZAMMI ORANINDA HESAPLANAN GECİKME FAİZİ</td></tr>
+<tr><td>1099</td><td>6183 48A sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1100</td><td>7256 Sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1101</td><td>7256 Sayılı Kanun Yİ-ÜFE Tutarı (Sadece Fer’i)</td></tr>
+<tr><td>1102</td><td>7256 Sayılı Kanun Katsayı Tutarı</td></tr>
+<tr><td>1103</td><td>7256 Sayılı Kanun Geç Ödeme Zammı</td></tr>
+<tr><td>1104</td><td>7256 Sayılı Kanun Yİ-ÜFE/GF İndirimi</td></tr>
+<tr><td>1105</td><td>7256 Sayılı Kanun İPC Peşin Ödeme İndirimi (3 md 3-a/2 ve 3 md 3-b/2)</td></tr>
+<tr><td>1106</td><td>7326 Sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1107</td><td>7326 Sayılı Kanun Yİ-ÜFE Tutarı (Sadece Fer’i)</td></tr>
+<tr><td>1108</td><td>7326 Sayılı Kanun Katsayı Tutarı</td></tr>
+<tr><td>1109</td><td>7326 Sayılı Kanun Geç Ödeme Zammı</td></tr>
+<tr><td>1110</td><td>7326 Sayılı Kanun Yİ-ÜFE/GF İndirimi</td></tr>
+<tr><td>1111</td><td>7326 Sayılı Kanun Vergi Aslı Peşin Ödeme İndirimi</td></tr>
+<tr><td>1112</td><td>7440 Sayılı Kanun Yİ-ÜFE Tutarı</td></tr>
+<tr><td>1113</td><td>7440 Sayılı Kanun Yİ-ÜFE Tutarı (Sadece Fer’i)</td></tr>
+<tr><td>1114</td><td>7440 Sayılı Kanun Katsayı Tutarı</td></tr>
+<tr><td>1115</td><td>7440 Sayılı Kanun Geç Ödeme Zammı</td></tr>
+<tr><td>1116</td><td>7440 Sayılı Kanun Yİ-ÜFE/GF İndirimi</td></tr>
+<tr><td>1117</td><td>7440 Sayılı Kanun Vergi Aslı Peşin Ödeme İndirimi</td></tr>
+<tr><td>3024</td><td>KAYNAK KULLANIMI DESTEKLEME PRİMİ CEZAİ FAİZİ</td></tr>
+<tr><td>3061</td><td>CEZAİ FAİZ(KAYNAK KULLANIMI DESTEKLEME FONU KESİNTİLERİ)</td></tr>
+<tr><td>3073</td><td>USULSÜZLÜK CEZASI</td></tr>
+<tr><td>3074</td><td>ÖZEL USULSÜZLÜK CEZASI</td></tr>
+<tr><td>3076</td><td>KUSUR CEZASI</td></tr>
+<tr><td>3077</td><td>AĞIR KUSUR CEZASI</td></tr>
+<tr><td>3078</td><td>KAÇAKÇILIK CEZASI</td></tr>
+<tr><td>3080</td><td>VERGİ ZİYAI CEZASI</td></tr>
+<tr><td>3099</td><td>VUK 112/4,5 Maddesi Gereğince Ödenen Faiz</td></tr>
+<tr><td>4001</td><td>EK GELİR VERGİSİ</td></tr>
+<tr><td>4003</td><td>EK ÜCRET GELİR VERGİSİ</td></tr>
+<tr><td>4004</td><td>EK GÖTÜRÜ TİCARİ KAZANÇ VERGİSİ</td></tr>
+<tr><td>4005</td><td>EK GÖTÜRÜ SERBEST MESLEK KAZANCI VERGİSİ</td></tr>
+<tr><td>4006</td><td>FAİZ VERGİSİ</td></tr>
+<tr><td>4007</td><td>EK EMLAK VERGİSİ</td></tr>
+<tr><td>4008</td><td>GELİR DAHİLİ TEVKİFAT</td></tr>
+<tr><td>4009</td><td>ELEKTRİK ÜRETİM LİSANS HARCI</td></tr>
+<tr><td>4010</td><td>EK KURUMLAR VERGİSİ</td></tr>
+<tr><td>4011</td><td>KURUMLAR VERGİSİ ARGE HARCAMALARI</td></tr>
+<tr><td>4012</td><td>KURUM DAHİLİ TEVKİFAT</td></tr>
+<tr><td>4014</td><td>MÜNFERİT GELİR EKONOMİK DENGE V.</td></tr>
+<tr><td>4015</td><td>TÜRK HAVA KUVVETLERİNİN GÜÇLENDİRİLMESİ VE MİLLİ HAVA SANAYİ KURULMASI KATILMA PAYI</td></tr>
+<tr><td>4016</td><td>ÜCRETLERDEN ALINACAK E.D.V.</td></tr>
+<tr><td>4017</td><td>KATMA DEĞER VERGİSİ TEVKİFATI</td></tr>
+<tr><td>4018</td><td>KATMA DEĞER VERGİSİ TEVKİFATI (HASILAT ESASLI)</td></tr>
+<tr><td>4021</td><td>4705 SAYILI KANUNA GÖRE TAHSİL EDİLEN ÖZEL İŞLEM VERGİSİ</td></tr>
+<tr><td>4023</td><td>5811 YURT DIŞINDA SAHİP OLUNAN VARLIKLAR(BANKA VE ARACI KURUMLAR)</td></tr>
+<tr><td>4024</td><td>5811 TÜRKİYE DE SAHİP OLUNAN VARLIKLAR</td></tr>
+<tr><td>4025</td><td>YURTDIŞINDA SAHİP OLUNAN VARLIKLARIN BİLDİRİMİ(BANKA VE ARACI KURUMLAR)</td></tr>
+<tr><td>4026</td><td>7143 YURT DIŞINDA SAHİP OLUNAN VARLIKLAR(BANKA VE ARACI KURUMLAR)</td></tr>
+<tr><td>4027</td><td>7143 TÜRKİYE'DE SAHİP OLUNAN VARLIKLAR</td></tr>
+<tr><td>4028</td><td>193 S.K. Geç.90.Madde Yurtdışında Sahip Olunan Varlıklar(Banka ve Aracı Kurumlar)</td></tr>
+<tr><td>4029</td><td>193.S.K Geç.90.Madde Türkiye’de Sahip olunan varlıklar</td></tr>
+<tr><td>4030</td><td>G.V.K. GEÇİCİ 67. MADDESİNE GÖRE YAPILAN TEVKİFAT</td></tr>
+<tr><td>4034</td><td>MOTORLU TAŞITLAR EK VERGİSİ</td></tr>
+<tr><td>4035</td><td>4837 S.K EK MOTORLU TAŞITLAR VERGİSİ</td></tr>
+<tr><td>4036</td><td>4962 S. TAŞIT VERGİSİ</td></tr>
+<tr><td>4037</td><td>TRAFİK MUAYENE ÜCRETİ HAZİNE PAYI</td></tr>
+<tr><td>4040</td><td>MÜLGA TRAFİK HİZMETLERİNİ GELİŞTİRME FONU REKLAM GELİRLERİ</td></tr>
+<tr><td>4041</td><td>GELİR VE KURUM EKONOMİK DENGE VERGİSİ</td></tr>
+<tr><td>4042</td><td>5035 RTÜK EĞİTİME KATKI PAYI</td></tr>
+<tr><td>4043</td><td>GÖTÜRÜ EKONOMİK DENGE VERGİSİ</td></tr>
+<tr><td>4044</td><td>GELİR VE KURUM STOPAJ EKONOMİK DENGE VERGİSİ</td></tr>
+<tr><td>4046</td><td>AKARYAKIT FİYAT İSTİKRAR PAYI</td></tr>
+<tr><td>4047</td><td>TEK BAŞINA ALINABİLEN DAMGA VERGİSİ</td></tr>
+<tr><td>4048</td><td>ŞANS OYUNLARI VERGİSİ</td></tr>
+<tr><td>4049</td><td>5035 SAYILI KANUNA GÖRE FİNANSAL FAALİYET HARCI</td></tr>
+<tr><td>4050</td><td>TEKEL SAFİ HASILAT</td></tr>
+<tr><td>4059</td><td>TİCARET SİCİL HARCI BİLDİRİMİ</td></tr>
+<tr><td>4060</td><td>TECİLLİ ALACAKLARDAN TAHSİLAT</td></tr>
+<tr><td>4061</td><td>İTHALATTA KAYNAK KULLANIMI DESTEKLEME FONU KESİNTİSİ</td></tr>
+<tr><td>4063</td><td>NOTER HARÇLARI</td></tr>
+<tr><td>4070</td><td>G.V.K. GEÇİCİ 70. MD KAPSAMINDA MUHTASARV.</td></tr>
+<tr><td>4071</td><td>ELEKTRİK VE HAVAGAZI TÜKETİM VERGİSİ</td></tr>
+<tr><td>4072</td><td>MOTORLU TAŞIT ARAÇLARINA İLİŞKİN ÖZEL TÜKETİM VERGİSİ (TESCİLE TABİ OLMAYANLAR)</td></tr>
+<tr><td>4073</td><td>ERTELENEN GELİR STOPAJ (4325 4.MADDE/4369 GEÇİCİ 5.MADDE)</td></tr>
+<tr><td>4074</td><td>ERTELENEN GELİR STOPAJ (4747 SAYILI KANUNUNUN 2.MADDESİ)</td></tr>
+<tr><td>4077</td><td>MÜNFERİT KURUM E. D. V.</td></tr>
+<tr><td>4078</td><td>NET AKTİF VERGİSİ</td></tr>
+<tr><td>4079</td><td>KIYMETLİ MADEN VE ZIYNET EŞYASINDAN ALINAN VERGİ</td></tr>
+<tr><td>4080</td><td>ÖZEL İLETİŞİM VERGİSİ</td></tr>
+<tr><td>4081</td><td>5035 SAYILI KANUNA GÖRE ÖZEL İLETİŞİM VERGİSİ</td></tr>
+<tr><td>4083</td><td>7440 Sayılı Kanunun 10. Maddesinin 27.Fıkrası Uyarınca Tahsil Edilen Ek Vergi</td></tr>
+<tr><td>4101</td><td>VERGİ BARIŞI MATRAH ARTIRIMI YILLIK GELİR VERGİSİ</td></tr>
+<tr><td>4103</td><td>VERGİ BARIŞI MATRAH ARTIRIMI GELİR VERGİSİ S. (MUHTASAR)</td></tr>
+<tr><td>4107</td><td>VERGİ BARIŞI MATRAH ARTIRIMI DAĞITILMAYAN KAR STOPAJI</td></tr>
+<tr><td>4110</td><td>VERGİ BARIŞI MATRAH ARTIRIMI KURUMLAR VERGİSİ</td></tr>
+<tr><td>4112</td><td>VERGİ BARIŞI MATRAH ARTIRIMI GELİR VERGİSİ (GMSİ)</td></tr>
+<tr><td>4114</td><td>VERGİ BARIŞI MATRAH ARTIRIMI BASIT USULDE TİCARİ KAZANC</td></tr>
+<tr><td>4115</td><td>VERGİ BARIŞI MATRAH ARTIRIMI GERÇEK USULDE KATMA DEĞER VERGİSİ</td></tr>
+<tr><td>4121</td><td>VERGİ BARIŞI KESİNLEŞEN KAMU ALACAKLARI 2. MADDE 1/AB</td></tr>
+<tr><td>4122</td><td>VERGİ BARIŞI KESİNLEŞEN KAMU ALACAKLARI 2. MADDE 1/C</td></tr>
+<tr><td>4123</td><td>VERGİ BARIŞI KESİNLEŞEN KAMU ALACAKLARI 2. MADDE/6 MTV</td></tr>
+<tr><td>4124</td><td>VERGİ BARIŞI KESİNLEŞMEYEN KAMU ALACAKLARI 3. MADDE</td></tr>
+<tr><td>4125</td><td>VERGİ BARIŞI İNCELEME VE TARHİYAT 5.MADDE</td></tr>
+<tr><td>4126</td><td>VERGİ BARIŞI PİŞMANLIK 6.MADDE 1/AB</td></tr>
+<tr><td>4127</td><td>VERGİ BARIŞI PİŞMANLIK 6.MADDE 1/DİĞER HÜKÜMLER</td></tr>
+<tr><td>4128</td><td>VERGİ BARIŞI ECRİMİSİL 15.MADDE</td></tr>
+<tr><td>4130</td><td>VERGİ BARIŞI KIYMETLİ MADEN VE ZİYNET EŞYASI BEYANI</td></tr>
+<tr><td>4140</td><td>6183 B/4 TAHSİLAT GENEL TEBLİĞİ TAHSİLATI</td></tr>
+<tr><td>4150</td><td>KURUMLAR VERGİSİ (PETROL GELİRLERİ)</td></tr>
+<tr><td>4151</td><td>KURUM PETROL GEÇİCİ VERGİ</td></tr>
+<tr><td>4163</td><td>492 SAYILI HARÇLAR KANUNU KAPSAMINDA ALINAN CİNS TASHİHİ HARCI</td></tr>
+<tr><td>4171</td><td>PETROL VE DOĞALGAZ ÜRÜNLERİNE İLİŞKİN ÖTV TEVKİFATI</td></tr>
+<tr><td>4178</td><td>GELİR VERGİSİ KANUNU GEÇİCİ 78. MADDE KAPSAMINDA MUHTASAR VERGİSİ</td></tr>
+<tr><td>4201</td><td>6111 MADDE 6/1-2 GELİR VERGİSİ MATRAH ARTIRIMI</td></tr>
+<tr><td>4203</td><td>6111 MADDE 8/1-2 MATRAH ARTIRIMI (Ücret)</td></tr>
+<tr><td>4204</td><td>6111 MADDE 8/3-a, 8/4-a MATRAH ARTIRIMI (Serbest Meslek)</td></tr>
+<tr><td>4205</td><td>6111 MADDE 8/3-b ve 8/4-c MATRAH ARTIRIMI (Vergiden Muaf Esnaf)</td></tr>
+<tr><td>4206</td><td>6111 MADDE 8/3-a, 8/4-b MATRAH ARTIRIMI (Kira Stp.)</td></tr>
+<tr><td>4207</td><td>6111 MADDE 8/3-b ve 8/4-c MATRAH ARTIRIMI (Çiftçiler)</td></tr>
+<tr><td>4208</td><td>6111 MADDE 8/3-b ve 8/4-c MATRAH ARTIRIMI (Yıllara Sair İnşaat)</td></tr>
+<tr><td>4210</td><td>6111 MADDE 6/1-3 KURUMLAR VERGİSİ MATRAH ARTIRIMI</td></tr>
+<tr><td>4211</td><td>6111 MADDE 6/5-6 KURUMLAR (STOPAJ) VERGİSİ MATRAH ARTIRIMI</td></tr>
+<tr><td>4215</td><td>6111 MADDE 7/1 MATRAH ARTIRIMI</td></tr>
+<tr><td>4216</td><td>6111 MADDE 7/2a-3 MATRAH ARTIRIMI</td></tr>
+<tr><td>4217</td><td>6111 MADDE 7/2b-3 MATRAH ARTIRIMI</td></tr>
+<tr><td>4218</td><td>6111 MADDE 7/2c MATRAH ARTIRIMI</td></tr>
+<tr><td>4220</td><td>6111 SAYILI KANUNUN 10. MADDESİNE GÖRE VERİLECEK KDV BEYANNAMESİ</td></tr>
+<tr><td>4222</td><td>6111 SAYILI KANUNUN 11/2 MADDESİNE GÖRE BEYAN</td></tr>
+<tr><td>4223</td><td>6552 SAYILI KANUNUN 74.MADDESİNE GÖRE BEYAN</td></tr>
+<tr><td>4301</td><td>6736 Madde 5/1-a ve 5/1-b Gelir Vergisi Matrah Artırımı (Tüm Gelir Unsurları İçin)</td></tr>
+<tr><td>4303</td><td>6736 Madde 5/2-a ve 5/2-b Matrah Artırımı Stp.(Ücret-Muhtasar)</td></tr>
+<tr><td>4304</td><td>6736 Madde 5/2-c1/ç1 Matrah Artırımı Stopaj (Serbest Meslek – Muhtasar)</td></tr>
+<tr><td>4305</td><td>6736 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Vergiden Muaf Esnaf – Muhtasar)</td></tr>
+<tr><td>4306</td><td>6736 Madde 5/2-c-1 ve 5/2-ç-2 Matrah Artırımı Stp.(Kira Stopaj-Muhtasar)</td></tr>
+<tr><td>4307</td><td>6736 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Çiftçiler-Muhtasar)</td></tr>
+<tr><td>4308</td><td>6736 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Yıllara Sari İnşaat - Muhtasar)</td></tr>
+<tr><td>4310</td><td>6736 Madde 5/1-a ve 5/1-c Kurumlar Vergisi Matrah Artırımı</td></tr>
+<tr><td>4311</td><td>6736 Madde 5/1-d ve 5/1-e Kurumlar (Stopaj) Vergisi Matrah Artırımı</td></tr>
+<tr><td>4315</td><td>6736 Madde 5/3-a KDV Matrah Artırımı (Yıl İçindeki Tüm Dönemler İçin Beyanname Verenler)</td></tr>
+<tr><td>4316</td><td>6736 Madde 5/3-b-1 ve 5/3-c KDV Matrah Artırımı (Yıl İçinde 12 Dönemden az 2 Dönemden Çok Beyanname Verenler)</td></tr>
+<tr><td>4317</td><td>6736 Madde 5/3-b-2 ve 5/3-c KDV Matrah Artırımı (Yıl İçinde Hiç Beyanname Vermeyenler veya 1 ya da 2 Dönem Beyanname Verenler)</td></tr>
+<tr><td>4318</td><td>6736 Madde 5/3-b-3 KDV Matrah Artırımı (İstisna veya Tecil-Terkin Kapsamına Giren İşlemleri Bulunanlar)</td></tr>
+<tr><td>4320</td><td>6736 sayılı Kanunun 6/1-c Maddesine Göre Verilecek KDV Beyannamesi (STOK)</td></tr>
+<tr><td>4322</td><td>6736 sayılı Kanunun 6/2-a Maddesine göre verilecek KDV Beyannamesi (Stokta Bulunmayan)</td></tr>
+<tr><td>4323</td><td>6736 sayılı Kanunun 6/2-b Maddesine göre verilecek KDV Beyannamesi (Eczane-Stokta Bulunmayan)</td></tr>
+<tr><td>4324</td><td>6736 sayılı Kanunun 6/3 Maddesine Göre Verilecek Beyan (Kasa Mevcudu + Ortaklardan Alacaklar)</td></tr>
+<tr><td>4401</td><td>7143 Madde 5/1-a ve 5/1-b Gelir Vergisi Matrah Artırımı (Tüm Gelir Unsurları İçin)</td></tr>
+<tr><td>4403</td><td>7143 Madde 5/2-a ve 5/2-b Matrah Artırımı Stp.(Ücret - Muhtasar)</td></tr>
+<tr><td>4404</td><td>7143 Madde 5/2-c-1 ve 5/2-ç-1 Matrah Artırımı Stp.(Serbest Meslek - Muhtasar)</td></tr>
+<tr><td>4405</td><td>7143 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Vergiden Muaf Esnaf - Muhtasar)</td></tr>
+<tr><td>4406</td><td>7143 Madde 5/2-c-1 ve 5/2-ç-2 Matrah Artırımı Stp.(Kira Stp. - Muhtasar)</td></tr>
+<tr><td>4407</td><td>7143 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Çiftçiler - Muhtasar)</td></tr>
+<tr><td>4408</td><td>7143 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Yıllara Sari İnşaat - Muhtasar)</td></tr>
+<tr><td>4410</td><td>7143 Madde 5/1-a ve 5/1-c Kurumlar Vergisi Matrah Artırımı</td></tr>
+<tr><td>4411</td><td>7143 Madde 5/1-d ve 5/1-e Kurumlar (Stopaj) Vergisi Matrah Artırımı</td></tr>
+<tr><td>4415</td><td>7143 Madde 5/3-a Matrah Artırımı KDV (Yıl İçindeki Tüm Dönemler İçin Beyanname Verenler)</td></tr>
+<tr><td>4416</td><td>7143 Madde 5/3-b-1 ve 5/3-c Matrah Artırımı KDV (Yıl İçinde 12 Dönemden Az 2 Dönemden Çok Beyanname Verenler)</td></tr>
+<tr><td>4417</td><td>7143 Madde 5/3-b-2 ve 5/3-c Matrah Artırımı KDV (Yıl İçinde Hiç Beyanname Vermeyenler veya 1 ya da 2 Dönem Beyanname Verenler)</td></tr>
+<tr><td>4418</td><td>7143 Madde 5/3-b-3 Matrah Artırımı KDV (İstisna veya Tecil-Terkin Kapsamına Giren İşlemleri Bulunanlar)</td></tr>
+<tr><td>4420</td><td>7143 sayılı Kanunun 6/1-c maddesine Göre Verilecek KDV Beyannamesi (Stok)</td></tr>
+<tr><td>4422</td><td>7143 sayılı Kanunun 6/2-a maddesine Göre Verilecek KDV Beyannamesi (Stokta Bulunmayan)</td></tr>
+<tr><td>4423</td><td>7143 sayılı Kanunun 6/2-b maddesine Göre Verilecek KDV Beyannamesi(Eczane - Stokta Bulunmayan)</td></tr>
+<tr><td>4424</td><td>7143 sayılı Kanunun 6/3 maddesine Göre Verilecek Beyan (Kasa Mevcudu + Ortaklardan Alacaklar)</td></tr>
+<tr><td>4425</td><td>YENİDEN DEĞERLEME (TAŞINMAZ) VUK GEÇİCİ 31. MADDE</td></tr>
+<tr><td>4501</td><td>7326 Madde 5/1-a ve 5/1-b Gelir Vergisi Matrah Artırımı (Tüm Gelir Unsurları İçin)</td></tr>
+<tr><td>4503</td><td>7326 Madde 5/2-a ve 5/2-b Matrah Artırımı Stp. (Ücret - Muhtasar)</td></tr>
+<tr><td>4504</td><td>7326 Madde 5/2-c-1 ve 5/2-ç-1 Matrah Artırımı Stp. (Serbest Meslek - Muhtasar)</td></tr>
+<tr><td>4505</td><td>7326 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp. (Vergiden Muaf Esnaf - Muhtasar)</td></tr>
+<tr><td>4506</td><td>7326 Madde 5/2-c-1 ve 5/2-ç-2 Matrah Artırımı Stp. (Kira Stp. - Muhtasar)</td></tr>
+<tr><td>4507</td><td>7326 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp. (Çiftçiler - Muhtasar)</td></tr>
+<tr><td>4508</td><td>7326 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp. (Yıllara Sari İnşaat - Muhtasar)</td></tr>
+<tr><td>4510</td><td>7326 Madde 5/1-a ve 5/1-c Kurumlar Vergisi Matrah Artırımı</td></tr>
+<tr><td>4511</td><td>7326 Madde 5/1-d ve 5/1-e Kurumlar (Stopaj) Vergisi Matrah Artırımı</td></tr>
+<tr><td>4515</td><td>7326 Madde 5/3-a Matrah Artırımı KDV (Yıl İçindeki Tüm Dönemler İçin Beyanname Verenler)</td></tr>
+<tr><td>4516</td><td>7326 Madde 5/3-b-1 ve 5/3-c Matrah Artırımı KDV (Yıl İçinde 12 Dönemden Az 2 Dönemden Çok Beyanname Verenler)</td></tr>
+<tr><td>4517</td><td>7326 Madde 5/3-b-2 ve 5/3-c Matrah Artırımı KDV (Yıl İçinde Hiç Beyanname Vermeyenler veya 1 ya da 2 Dönem Beyanname Verenler)</td></tr>
+<tr><td>4518</td><td>7326 Madde 5/3-b-3 Matrah Artırımı KDV (İstisna veya Tecil-Terkin Kapsamına Giren İşlemleri Bulunanlar)</td></tr>
+<tr><td>4520</td><td>7326 sayılı Kanunun 6/1-c ve d Maddelerine Göre Verilecek KDV Beyannamesi (Stok)</td></tr>
+<tr><td>4522</td><td>7326 sayılı Kanunun 6/2-a Maddesine Göre Verilecek KDV Beyannamesi (Stokta Bulunmayan)</td></tr>
+<tr><td>4524</td><td>7326 sayılı Kanunun 6/3 maddesine Göre Verilecek Beyan (Kasa Mevcudu + Ortaklardan Alacaklar)</td></tr>
+<tr><td>4525</td><td>Yeniden Değerleme (Taşınmaz) VUK Geçici 31. Madde</td></tr>
+<tr><td>4526</td><td>YENİDEN DEĞERLEME (TAŞINMAZ) VUK GEÇİCİ 32.MADDE</td></tr>
+<tr><td>4527</td><td>5520 SAYILI KANUNUN GEÇİCİ 15. MADDESİ YURTDIŞINDA SAHİP OLUNAN VARLIKLAR(BANKALAR VE ARACI KURUMLAR)</td></tr>
+<tr><td>4601</td><td>7440 Madde 5/1-a ve 5/1-b Gelir Vergisi Matrah Artırımı (Tüm Gelir Unsurları İçin)</td></tr>
+<tr><td>4603</td><td>7440 Madde 5/2-a ve 5/2-b Matrah Artırımı Stp.(Ücret - Muhtasar)</td></tr>
+<tr><td>4604</td><td>7440 Madde 5/2-c-1 ve 5/2-ç-1 Matrah Artırımı Stp.(Serbest Meslek - Muhtasar)</td></tr>
+<tr><td>4605</td><td>7440 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Vergiden Muaf Esnaf - Muhtasar)</td></tr>
+<tr><td>4606</td><td>7440 Madde 5/2-c-1 ve 5/2-ç-2 Matrah Artırımı Stp. (Kira Stp. - Muhtasar)</td></tr>
+<tr><td>4607</td><td>7440 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp. (Çiftçiler - Muhtasar)</td></tr>
+<tr><td>4608</td><td>7440 Madde 5/2-c-2 ve 5/2-ç-3 Matrah Artırımı Stp.(Yıllara Sari İnşaat - Muhtasar)</td></tr>
+<tr><td>4609</td><td>7440 Madde 5/2-c-1 ve ç-4 Kar Payı Ödemeleri İçin Matrah Artırımı (Gelir (Stopaj) Ve Kurumlar (Stopaj))</td></tr>
+<tr><td>4610</td><td>7440 Madde 5/1-a ve 5/1-c Kurumlar Vergisi Matrah Artırımı</td></tr>
+<tr><td>4611</td><td>7440 Madde 5/1-d ve 5/1-e Kurumlar (Stopaj) Vergisi Matrah Artırımı</td></tr>
+<tr><td>4615</td><td>7440 Madde 5/3-a Matrah Artırımı KDV (Yıl İçindeki Tüm Dönemler İçin Beyanname Verenler)</td></tr>
+<tr><td>4616</td><td>7440 Madde 5/3-b-1 ve 5/3-c Matrah Artırımı KDV (Yıl İçinde 12 Dönemden Az 2 Dönemden Çok Beyanname Verenler)</td></tr>
+<tr><td>4617</td><td>7440 Madde 5/3-b-2 ve 5/3-c Matrah Artırımı KDV (Yıl İçinde Hiç Beyanname Vermeyenler veya 1 ya da 2 Dönem Beyanname Verenler)</td></tr>
+<tr><td>4618</td><td>7440 Madde 5/3-b-3 Matrah Artırımı KDV (İstisna veya Tecil-Terkin Kapsamına Giren İşlemleri Bulunanlar)</td></tr>
+<tr><td>4620</td><td>7440 sayılı Kanunun 6/1-c Maddesine Göre Verilecek KDV Beyannamesi (Stok)</td></tr>
+<tr><td>4622</td><td>7440 sayılı Kanunun 6/2-a maddesine Göre Verilecek KDV Beyannamesi (Stokta Bulunmayan)</td></tr>
+<tr><td>4624</td><td>7440 sayılı Kanunun 6/3 maddesine Göre Verilecek Beyan (Kasa Mevcudu + Ortaklardan Alacaklar)</td></tr>
+<tr><td>4811</td><td>4811 VERGİ BARIŞI TECİLLİ TAHSİLAT</td></tr>
+<tr><td>9000</td><td>4703 SK. İDARİ PARA CEZASI</td></tr>
+<tr><td>9001</td><td>EMANETEN YAPILAN TAHSİLAT</td></tr>
+<tr><td>9002</td><td>NÜFUS PARA CEZASI</td></tr>
+<tr><td>9003</td><td>SEÇİM PARA CEZASI</td></tr>
+<tr><td>9004</td><td>ASKERLİK PARA CEZASI</td></tr>
+<tr><td>9005</td><td>ADLİ MAHKEME PARA CEZASI</td></tr>
+<tr><td>9006</td><td>1475 SAYILI İŞ KANUNUNA BAĞLI PARA CEZASI</td></tr>
+<tr><td>9007</td><td>3516 SAYILI KANUNA GÖRE ÖLÇÜ AYAR PARA CEZASI</td></tr>
+<tr><td>9008</td><td>TRAFİK ZABITASI TESPİTİNE DAYALI ÖZEL USULSÜZLÜK CEZASI</td></tr>
+<tr><td>9009</td><td>TURİZM PARA CEZASI</td></tr>
+<tr><td>9010</td><td>TÜKETİCİYİ KORUMA KANUNUNA GÖRE KESİLEN PARA CEZASI</td></tr>
+<tr><td>9011</td><td>ÇEVRE İDARİ PARA CEZASI</td></tr>
+<tr><td>9012</td><td>ESNAF S.HARÇ</td></tr>
+<tr><td>9013</td><td>GÜMRÜK VERGİSİ</td></tr>
+<tr><td>9014</td><td>YURT DIŞI ÇIKIŞ HARCI</td></tr>
+<tr><td>9015</td><td>KATMA DEĞER VERGİSİ TEVKİFATI (MÜKELLEFİYETSİZ)</td></tr>
+<tr><td>9016</td><td>BİLİRKİŞİ ÜCRETİ</td></tr>
+<tr><td>9017</td><td>GEMİ SİCİL HARCI</td></tr>
+<tr><td>9018</td><td>YILLIK TONAJ HARCI</td></tr>
+<tr><td>9019</td><td>ELEKTRİK PİYASASI KANUNU PARA CEZASI</td></tr>
+<tr><td>9020</td><td>MÜKELLEFLERİN VERGİ BORCUNA MAHSUBEN YAPILAN TEVKİFATLAR</td></tr>
+<tr><td>9021</td><td>4961 BANKA SİGORTA MUAMELELERİ VERGİSİ</td></tr>
+<tr><td>9022</td><td>KUR FARKI HESABI</td></tr>
+<tr><td>9023</td><td>YÜKSEK ÖĞRENİM KREDİSİ BORCU</td></tr>
+<tr><td>9024</td><td>KAYNAK KULLANIMI DESTEKLEME PRİMİ HESABI</td></tr>
+<tr><td>9025</td><td>İHRACATTA VERGİ İADESİ HESABI</td></tr>
+<tr><td>9026</td><td>GELİŞTİRME VE DESTEKLEME FONU HESABI</td></tr>
+<tr><td>9027</td><td>ÇALIŞMA İZİN ÜCRETİ</td></tr>
+<tr><td>9028</td><td>DESTEKLEME VE FİYAT İSTİKRAR FONU HESABI</td></tr>
+<tr><td>9029</td><td>DİPLOMA HARCI</td></tr>
+<tr><td>9030</td><td>EK MOTORLU TAŞITLAR VERGİSİ</td></tr>
+<tr><td>9031</td><td>VERASET VE İNTİKAL VERGİSİ</td></tr>
+<tr><td>9032</td><td>EK TAŞIT ALIM VERGİSİ</td></tr>
+<tr><td>9033</td><td>4733 SK. İDARİ PARA CEZASI</td></tr>
+<tr><td>9034</td><td>MOTORLU TAŞITLAR VERGİSİ</td></tr>
+<tr><td>9035</td><td>TAŞIT ALIM VERGİSİ</td></tr>
+<tr><td>9036</td><td>YİYECEK BEDELLERİ</td></tr>
+<tr><td>9037</td><td>VUK 153/A NAKDEN TEMİNAT</td></tr>
+<tr><td>9038</td><td>İADELERDEN ALACAKLILAR</td></tr>
+<tr><td>9039</td><td>HESAP KART VE DEFTERLERİNE İŞLENMEYEN TAHSİLATLAR</td></tr>
+<tr><td>9040</td><td>MERA FONU</td></tr>
+<tr><td>9041</td><td>MERA FONU PARA CEZASI</td></tr>
+<tr><td>9042</td><td>MÜLGA TRAFİK HİZMETLERİNİ GELİŞTİRME FONU TİCARİ PLAKA GELİRLERİ</td></tr>
+<tr><td>9043</td><td>MÜLGA YATIRIM TEŞVİK FONU</td></tr>
+<tr><td>9044</td><td>4961 S.K. GEÇİCİ 2. MAD. 3.FIKRASINA GÖRE TAHSILAT</td></tr>
+<tr><td>9045</td><td>TAHSİLATI HIZLANDIRMA TEBLİĞİNE GÖRE VERİLEN TAHAKKUK</td></tr>
+<tr><td>9046</td><td>ÖZEL HESAP GELİRLERİ</td></tr>
+<tr><td>9047</td><td>TEK BAŞINA ALINABİLEN DAMGA VERGİSİ</td></tr>
+<tr><td>9048</td><td>5035 SAYILI KANUNA GÖRE HARÇ</td></tr>
+<tr><td>9049</td><td>4749 KAMU FINANS BORC YÖN. DÜZEN. HAK. KANUN HAZİNE ALACAKLARI</td></tr>
+<tr><td>9050</td><td>KARAYOLLARI TAŞIMA KANUNU İDARİ PARA CEZASI</td></tr>
+<tr><td>9051</td><td>DIŞ SEYAHAT HARCAMALARI VERGİSİ</td></tr>
+<tr><td>9052</td><td>TAŞINMAZ MALLAR SATIŞ GELİRLERİ</td></tr>
+<tr><td>9053</td><td>ECRİMİSİL GELİRLERİ</td></tr>
+<tr><td>9054</td><td>DİĞER TAŞINMAZ MALLAR İDARE GELİRLERİ</td></tr>
+<tr><td>9055</td><td>TAŞINIR MALLAR SATIŞ GELİRLERİ</td></tr>
+<tr><td>9056</td><td>DOGALGAZ PİYASASI KANUNU PARA CEZASI</td></tr>
+<tr><td>9057</td><td>DOĞRUDAN GELİR DESTEĞİ ÖDEMELERİ</td></tr>
+<tr><td>9058</td><td>PETROLDEN DEVLET HAKKI</td></tr>
+<tr><td>9059</td><td>TİCARET SİCİL HARCI</td></tr>
+<tr><td>9060</td><td>MADENLERDEN DEVLET HAKKI (BÜYÜKŞEHİR İLLER İÇİN)</td></tr>
+<tr><td>9061</td><td>OYUN KAĞIDI GELİRLERİ</td></tr>
+<tr><td>9062</td><td>TAPU HARÇLARI</td></tr>
+<tr><td>9063</td><td>YENİDEN İNŞA OLUNACAK BİNA VESAİR TESİSLERİ TESCİL HARCI</td></tr>
+<tr><td>9064</td><td>PASAPORT HARCI</td></tr>
+<tr><td>9065</td><td>TRAFİK HARÇLARI</td></tr>
+<tr><td>9066</td><td>YARGI HARÇLARI</td></tr>
+<tr><td>9067</td><td>İTHAL VE İMAL RUHSAT VE TEMDİT ÜCRETİ</td></tr>
+<tr><td>9068</td><td>LİMAN HARCI</td></tr>
+<tr><td>9069</td><td>DİĞER HARÇLAR</td></tr>
+<tr><td>9070</td><td>NOTER KAĞITLARI SATIŞ BEDELİ</td></tr>
+<tr><td>9071</td><td>TAVİZLERDEN GERİ ALINANLAR</td></tr>
+<tr><td>9072</td><td>İKRAZLARDAN GERİ ALINANLAR</td></tr>
+<tr><td>9073</td><td>YEM ANALİZ ÜCRETİ</td></tr>
+<tr><td>9074</td><td>ŞEKER FİYAT FARKI</td></tr>
+<tr><td>9075</td><td>AKARYAKIT FİYAT FARKI</td></tr>
+<tr><td>9076</td><td>BAŞKA MUHASEBE BİRİMİ ADINA YAPILAN TAHSİLAT</td></tr>
+<tr><td>9077</td><td>MOTORLU TAŞIT ARAÇLARINA İLİŞKİN ÖZEL TÜKETİM VERGİSİ (TESCİLE TABİ OLANLAR)</td></tr>
+<tr><td>9078</td><td>GÜBRE DENEY VE ANALİZ ÜCRETİ</td></tr>
+<tr><td>9079</td><td>4961 S.K. GEÇİCİ 1. MAD. GÖRE PARA CEZASI</td></tr>
+<tr><td>9080</td><td>DİĞER PARA CEZALARI</td></tr>
+<tr><td>9081</td><td>ZİMMETLERE GEÇİRİLEN PARA VE DEĞERLERDEN BORÇLULAR</td></tr>
+<tr><td>9082</td><td>FAZLA VE YERSİZ YAPILAN ÖDEMELERDEN BORÇLULAR</td></tr>
+<tr><td>9083</td><td>SOSYAL DAYANIŞMA VE YARDIMLAŞMAYI TEŞVİK FONU</td></tr>
+<tr><td>9084</td><td>İSTİHSAL VERGİSİ</td></tr>
+<tr><td>9085</td><td>TRAFİK CEZALARI</td></tr>
+<tr><td>9086</td><td>HESAPLANAN GECİKME ZAMMI</td></tr>
+<tr><td>9087</td><td>TAKİP GİDERLERİ KARŞILIĞI ALINAN</td></tr>
+<tr><td>9088</td><td>ÇIRAKLIK FONU</td></tr>
+<tr><td>9089</td><td>2000/266 SAYILI BKK GEREĞİNCE YATIRIMLARI TEŞVİK FONUNA AKTIRILACAK TUTARLAR</td></tr>
+<tr><td>9090</td><td>ÇEŞİTLİ GELİRLER</td></tr>
+<tr><td>9091</td><td>PETROLDEN DEVLET HİSSESİ</td></tr>
+<tr><td>9092</td><td>YÜKSEK ÖĞRENİM KATKI KREDİSİ BORCU</td></tr>
+<tr><td>9093</td><td>RESMİ ARABULUCULUK ÜCRETİ</td></tr>
+<tr><td>9094</td><td>EM.SAN. 17 MAD. GELİRLERİN THK EDİLMEMESİ CEZASI</td></tr>
+<tr><td>9095</td><td>4961 S.K. GEÇİCİ 2. MAD. 1.FIKRAYA GÖRE TAHSİLAT</td></tr>
+<tr><td>9096</td><td>4369/15 SUÇA İŞTİRAK EDEN KİŞİLER</td></tr>
+<tr><td>9097</td><td>HAKSIZ ALINAN VERGİ İADESİ</td></tr>
+<tr><td>9098</td><td>HAKSIZ ALINAN VERGİ İADESİ CEZASI</td></tr>
+<tr><td>9099</td><td>KALDIRILAN VERGİ ARTIKLARI</td></tr>
+<tr><td>9100</td><td>DEFTER TASDİK HARÇLARI</td></tr>
+<tr><td>9101</td><td>ŞEKER KANUNU İDARİ PARA CEZASI</td></tr>
+<tr><td>9102</td><td>GEÇİŞ ÜCRETİ VE İDARİ PARA CEZASI</td></tr>
+<tr><td>9103</td><td>5188 SK. GÖRE GÜVENLİK RUHSATI HARCI</td></tr>
+<tr><td>9104</td><td>TELGRAF VE TELEFON KANUNU 2. MADDE İDARİ PARA CEZASI</td></tr>
+<tr><td>9105</td><td>SPOR MÜSABAKALRINDA ŞİDDET VE DÜZENSİZLİĞİN ÖNLENMESİ KAN. UYARINCA İPC</td></tr>
+<tr><td>9106</td><td>4857 S.K. 101. MAD. KAP. İDARİ PARA CEZALARI</td></tr>
+<tr><td>9107</td><td>ENERJİ DESTEĞİ ÖDEMELERİNDEN GERİ ALINANLAR</td></tr>
+<tr><td>9108</td><td>4857 SAYILI KANUNA GÖRE GELİR KAYDEDİLECEK PARA CEZALARI</td></tr>
+<tr><td>9109</td><td>5326 S. KABAHATLER KANUNU İDARİ PARA CEZASI</td></tr>
+<tr><td>9110</td><td>93/4000 SAYILI YATIRIMLARIN, DÖVİZ. KAZ. HİZ. TEŞVİKİNE İLİŞKİN B.K.K.`NCA HAKSIZ ÖDENEN ENERJİ TEŞVİK GERİ ÖDEMESİ</td></tr>
+<tr><td>9111</td><td>ORKÖY FONU GELİRLERİ</td></tr>
+<tr><td>9112</td><td>2762 SAYILI KANUNA GÖRE ALINAN TAVİZ BEDELİ</td></tr>
+<tr><td>9113</td><td>GELİR VERGİSİ TEVKİFATI</td></tr>
+<tr><td>9114</td><td>YABANCI ÜLKEDE GÜÇ VE MUHTAÇ DURUMA DÜŞENLERE YURDA DÖNÜŞ İÇİN ÖDÜNÇ VERİLEN PARALAR</td></tr>
+<tr><td>9115</td><td>DENİZ ARAÇLARINDA YER ALAN VERGİSİZ YAKITIN DEVRİNE İLİŞKİN KDV</td></tr>
+<tr><td>9116</td><td>HAZİNE ZARARININ GERİ ALINMASI</td></tr>
+<tr><td>9117</td><td>EVRENSEL HİZMETİN GELİRLERİ KATKI PAYI</td></tr>
+<tr><td>9118</td><td>TELEKOMİNİKASYON KURUMU TARAFINDAN YATIRILAN TELGRAF VE TELEFON KANUNU İDARİ PARA CEZALARI</td></tr>
+<tr><td>9119</td><td>SİVİL HAVA ARAÇLARI ÜÇÜNCÜ ŞAHIS MALİ MESULİYET DEVLET GARANTİSİ BEDELİ</td></tr>
+<tr><td>9120</td><td>TELSİZ, TELEFON VE TELGRAF KANUNU İDARİ PARA CEZASI %20 Sİ</td></tr>
+<tr><td>9121</td><td>5015 SAYILI PETROL PİYASASI KANUNU İPC</td></tr>
+<tr><td>9122</td><td>5307 SAYILI SIVILAŞTIRILMIŞ PETROL GAZLARI PİYASASI KANUNU İPC</td></tr>
+<tr><td>9123</td><td>ENERJİ PİYASASI DÜZENLEME KURULUNCA ÖDENEN ANALİZ ÜCRETİNİN GERİ ALINMASI</td></tr>
+<tr><td>9124</td><td>KİŞİLERDEN ALACAK FAİZLERİ</td></tr>
+<tr><td>9125</td><td>AĞAÇLANDIRMA FONU YÖNETMELİĞİNE GÖRE VERİLEN KREDİLERDEN GERİ ALINANLAR</td></tr>
+<tr><td>9126</td><td>5254 SAYILI KANUNA GÖRE MUHTAÇ ÇİFTÇİLERE VERİLEN ÖDÜNÇ TOHUMLUKLARDAN HAZİNE ALACAĞINA DÖNÜŞENLER</td></tr>
+<tr><td>9127</td><td>2004/5682 SAYILI BKK İLE HAZİNE ALACĞINA DÖNÜŞEN TOHUMLUK KREDİLERİ</td></tr>
+<tr><td>9128</td><td>4447 SAYILI İŞSİZLİK SİGORTASI KANUNU UYARINCA KESİLEN İ.P.C</td></tr>
+<tr><td>9129</td><td>4904 SAYILI İŞ KURUMU KANUNU UYARINCA KESİLEN İ.P.C.</td></tr>
+<tr><td>9130</td><td>YABANCILARA VERİLECEK ÇALIŞMA İZİN BELGESİ HARCI</td></tr>
+<tr><td>9131</td><td>VERASET VE İNTİKAL VERGİSİ (SAİR İVAZSIZ İNTİKALLER)</td></tr>
+<tr><td>9132</td><td>KILAVUZLUK VE RÖMORKÖRCÜLÜK HİZMET PAYI</td></tr>
+<tr><td>9133</td><td>MAHALLİ İDARELERDEN ALINAN PAYLAR</td></tr>
+<tr><td>9134</td><td>İKİ İHALE ARASINDAKİ FARK (MENKULMALLAR İÇİN)</td></tr>
+<tr><td>9135</td><td>İKİ İHALE ARASINDAKİ FARK (GAYRİMENKULMALLAR İÇİN)</td></tr>
+<tr><td>9136</td><td>ENERJİ PİYASASI DÜZENLEME KURUMU PETROL KATILIM PAYI</td></tr>
+<tr><td>9137</td><td>GELİR VERGİSİ MÜNFERİT BEYAN</td></tr>
+<tr><td>9138</td><td>KURUMLAR VERGİSİ ÖZEL BEYANI</td></tr>
+<tr><td>9139</td><td>YABANCI DEVLETLERE AİT VERGİ ALACAĞI</td></tr>
+<tr><td>9140</td><td>DENİZ ARAÇLARI BAĞLAMA KÜTÜĞÜ RUHSATNAMELERİNDEN VE VİZELERİNDEN ALINACAK HARÇLAR-DENİZCİLİK MÜSTEŞARLIĞI</td></tr>
+<tr><td>9141</td><td>DENİZ ARAÇLARI BAĞLAMA KÜTÜĞÜ RUHSAT VE VİZE İDARİ PARA CEZASI</td></tr>
+<tr><td>9142</td><td>BELEDİYELERCE TAHSİL EDİLEN EĞLENCE VERGİSİ %75 LİK KÜLTÜR BAKANLIĞI PAYI</td></tr>
+<tr><td>9143</td><td>TEDAVİ MASRAFLARININ TAHSİLİ</td></tr>
+<tr><td>9144</td><td>5809 S.K YETKİLENDİRME ÜCRETİ(KULLANIM HAKKI)</td></tr>
+<tr><td>9145</td><td>SOSYAL YARDIMLAŞMA DAYANIŞMA VAKFI ALACAKLARI</td></tr>
+<tr><td>9146</td><td>MOTORLU ARAÇ TRAFİK BELGESİ BEDELİ</td></tr>
+<tr><td>9147</td><td>MOTORLU ARAÇ TESCİL BELGESİ BEDELİ</td></tr>
+<tr><td>9148</td><td>4915 ve 5035 SK. GÖRE AVCILIK RUHSATI HARCI</td></tr>
+<tr><td>9149</td><td>2872 S. ÇEVRE KANUNU KAP. GENEL BÜTÇELİ İD. YAPILAN HARCAMALAR VE ANALİZ ÜCRETLERİNİN TAHSİLATI</td></tr>
+<tr><td>9150</td><td>TARIM SATIŞ KOOPERATİFLERİ BİRLİKLERİNİN DESTEKLEME FİYAT İSTİKRAR FONU</td></tr>
+<tr><td>9151</td><td>YOLCU BERABERİNDE GETİRİLEN TELEFON KULLANIM İZİN HARCI</td></tr>
+<tr><td>9152</td><td>5602 SAYILI ŞANS OYUNLARI HASILATINDAN ALINAN VERGİ,FON VE PAYLAR</td></tr>
+<tr><td>9153</td><td>5736 SAYILI KANUN UYARINCA TAHSİL EDİLECEK ECRİMİSİL GELİRLERİ</td></tr>
+<tr><td>9154</td><td>KİMLİK ADRES PAYLAŞIM SİSTEMİNDEN ALINAN KAYIT KATILIM PAYI</td></tr>
+<tr><td>9155</td><td>KARAYOLLARI GEÇİŞ ÜCRETİ</td></tr>
+<tr><td>9156</td><td>ÖZEL YÜK TAŞIMA İZİN BELGESİ HARCI</td></tr>
+<tr><td>9158</td><td>3039 SAYILI ÇELTİK EKİM KANUNU İPC</td></tr>
+<tr><td>9159</td><td>SPK TARAFINDAN VERİLEN İPC LERİN %50 BÜTÇEYE GELİR KAYDEDİLECEK KISMI</td></tr>
+<tr><td>9160</td><td>MADENLERDEN ALINAN DEVLET HAKKINDAN İL ÖZEL İDARE PAYI</td></tr>
+<tr><td>9161</td><td>MADENLERDEN ALINAN DEVLET HAKKININ %30 FAZLALARI(ORMAN GENEL MÜDÜRLÜĞÜ PAYI)</td></tr>
+<tr><td>9162</td><td>KADASTRO HARÇLARI</td></tr>
+<tr><td>9163</td><td>SİLAH TAŞIMA, BULUNDURMA VE YİVSİZ TÜFEK RUHSATNAMESİ HARCI</td></tr>
+<tr><td>9164</td><td>PASAPORT SATIŞ BEDELİ</td></tr>
+<tr><td>9165</td><td>KONSOLOSLUK HARCI</td></tr>
+<tr><td>9166</td><td>KARAR VE İLAM HARCI</td></tr>
+<tr><td>9167</td><td>MADENLERDEN ALINAN DEVLET HAKKINDAN KÖY PAYI</td></tr>
+<tr><td>9168</td><td>KAMU İHALE KANUNU 53. MADDE</td></tr>
+<tr><td>9169</td><td>PETROL RUHSAT HARCI</td></tr>
+<tr><td>9170</td><td>BANKA KURULUŞ FAALİYET HARCI</td></tr>
+<tr><td>9171</td><td>DENİZ ARAÇLARINDA YER ALAN VERGİSİZ YAKITIN DEVRİNE İLİŞKİN ÖTV</td></tr>
+<tr><td>9172</td><td>ASKERİ KANTİN VE SOSYAL TESİSLERDE VERİLEN AÇIĞIN GERİ ALINMASI</td></tr>
+<tr><td>9173</td><td>ECRİMİSİL 6009 S.K 24. MADDESİ BÜTÇE GELİRİ</td></tr>
+<tr><td>9174</td><td>ECRİMİSİL 6009 S.K 24. MADDESİ KÖY PAYI</td></tr>
+<tr><td>9175</td><td>SURİYE UYRUKLULARA AİT TAŞINIR VE TAŞINMAZ MAL GELİRLERİ</td></tr>
+<tr><td>9176</td><td>ANAYASA MAHKEMESİ BAŞVURU HARCI</td></tr>
+<tr><td>9177</td><td>5070 SK.13.MADDESİNE GÖRE SİĞORTA ŞİRKETLERİNE KESİLEN İPC</td></tr>
+<tr><td>9178</td><td>5070 SK. GÖRE ELEKTRONİK SERTİFİKA SAĞLAYICILARINA KESİLEN İPC</td></tr>
+<tr><td>9179</td><td>6183 SAYILI KANUNUN 79.MADDESİ</td></tr>
+<tr><td>9180</td><td>TELSİZ, TELEFON VE TELGRAF KANUNU İDARİ PARA CEZASI %80 İ</td></tr>
+<tr><td>9181</td><td>6111 SAYILI KANUNUN 10. MADDESİNE GÖRE VERİLECEK ÖTV BEYANNAMESİ</td></tr>
+<tr><td>9182</td><td>5996 S. VETERİNER HİZMETLERİ, BİTKİ SAĞLIĞI, GIDA VE YEM KANUNUNA GÖRE VERİLEN İPC</td></tr>
+<tr><td>9183</td><td>BİLİRKİŞİ ÜCRETLERİNDEN KESİNTİ SURETİYLE ALINAN GELİR VERGİSİ (İCRA DAİRELERİ)</td></tr>
+<tr><td>9184</td><td>DAMGA VERGİSİ KESİNTİSİ(İCRA DAİRELERİ)</td></tr>
+<tr><td>9185</td><td>HESAPLANAN TRAFİK CEZASI FAİZİ</td></tr>
+<tr><td>9186</td><td>MÜLGA ELEKTRİK ENERJİSİ FONU KATKI PAYI</td></tr>
+<tr><td>9187</td><td>TİCARİ AMAÇLA TOPLU İNTERNET KULLANIMI SAĞLAYANLARA KESİLEN İPC</td></tr>
+<tr><td>9188</td><td>ERİŞİM SAĞLAYICILARINA KESİLEN İDARİ PARA CEZASI</td></tr>
+<tr><td>9189</td><td>5809 S.K. YETKİLENDİRME ÜCRETİ(İDARİ ÜCRET)</td></tr>
+<tr><td>9190</td><td>ÇEŞİTLİ GELİRLER(GECİKME ZAMMI HESAPLANAN)</td></tr>
+<tr><td>9191</td><td>MEB TARAFINDAN HAKSIZ ÖDENEN EĞİTİM DESTEĞİNİN GERİ ALINMASI (652 KHK)</td></tr>
+<tr><td>9192</td><td>YABANCILARA VERİLECEK İKAMET TEZKERESİ HARCI</td></tr>
+<tr><td>9193</td><td>BES STOPAJ MÜKERRER ÖDEMELERİNİN GERİ ALINMASI</td></tr>
+<tr><td>9194</td><td>HAK KAZANILMAYAN DEVLET KATKISI(4632 Sayılı Kanun)</td></tr>
+<tr><td>9195</td><td>HAKSIZ OLARAK YAPILDIĞI TESPİT EDİLEN DEVLET KATKISI(4632 SAYILI KANUN)</td></tr>
+<tr><td>9196</td><td>EXIMBANK IRAK KREDİ PROGRAMI ANA PARA</td></tr>
+<tr><td>9197</td><td>6113 SAYILI KANUN KAPSAMINDA DEVİR TAHAKKUKLARI</td></tr>
+<tr><td>9198</td><td>MUAYENE DENETİM VE KONTROL ÜCRETLERİ</td></tr>
+<tr><td>9200</td><td>DSİ SULAMA TESİSLERİ İŞLETME VE BAKIM ÜCRETİ</td></tr>
+<tr><td>9201</td><td>DSİ SULAMA TESİSLERİ YATIRIM BEDELİ</td></tr>
+<tr><td>9202</td><td>DSİ İÇME-KULLANMA, SANAYİ SUYU ORTAK TESİS İŞLETME VE BAKIM MASRAFI</td></tr>
+<tr><td>9203</td><td>DSİ HES LERE SU SAĞLAYAN TESİSLERE YAPILAN İŞLETME VE BAKIM MASRAFLARI</td></tr>
+<tr><td>9204</td><td>JEOTERMAL KAYNAKLAR VE DOĞAL MİNERALLİ SULAR İDARE PAYI</td></tr>
+<tr><td>9205</td><td>TÜKETİCİ HAKEM HEYETİ BİLİRKİŞİ ÜCRETİ</td></tr>
+<tr><td>9206</td><td>TÜKETİCİ HAKEM HEYETİ TEBLİGAT MASRAFI</td></tr>
+<tr><td>9207</td><td>İKAMETGAH TEZKERESİ DEFTER SATIŞ BEDELİ</td></tr>
+<tr><td>9208</td><td>TAŞINMAZ KÜLTÜR VARLIKLARININ KORUNMASINA KATKI PAYI</td></tr>
+<tr><td>9209</td><td>ŞİDDET MAĞDURUNA YAPILAN YARDIMIN ŞİDDET UYGULAYANDAN GERİ ALINMASI</td></tr>
+<tr><td>9210</td><td>ÖZEL BAKIM MERKEZLERİ YÖNETMELİĞİNE GÖRE VERİLEN İPC</td></tr>
+<tr><td>9211</td><td>ÇEVRE İPC DÖNÜŞÜM GELİRLERİ</td></tr>
+<tr><td>9212</td><td>ÇEVRE KATKI PAYI (2872 Sayılı Kn. 18/a Md.)</td></tr>
+<tr><td>9213</td><td>GENEL BÜTÇEYE DAHİL, BÜTÇE KAPSAMI DIŞINDAKİ FAALİYETLER NEDENİYLE YAPILAN TEVKİFAT.</td></tr>
+<tr><td>9214</td><td>DİSİPLİN PARA CEZALARI</td></tr>
+<tr><td>9215</td><td>GSM İŞLETMECİLERİ BRÜT SATIŞLARININ % 15 HAZİNE PAYININ % 90'I</td></tr>
+<tr><td>9216</td><td>SÜT ÜRETİCİSİNDEN KESİLEN HİZMET PAYI</td></tr>
+<tr><td>9217</td><td>NOTER HİSSESİNİN GERİ ALINMASI</td></tr>
+<tr><td>9218</td><td>DEVLET DESTEKLERİ KAPSAMINDA EKONOMİ BAKANLIĞI TARAFINDAN YAPILAN ÖDEMELER (KİŞİ NEZDİNDE)</td></tr>
+<tr><td>9219</td><td>DEVLET DESTEKLERİ KAPSAMINDA DİĞER KURULUŞLAR TARAFINDAN YAPILAN ÖDEMELER (KURUM NEZDİNDE)</td></tr>
+<tr><td>9220</td><td>6200 SAYILI KANUNA GÖRE ALINAN ZAM</td></tr>
+<tr><td>9221</td><td>DİĞER HİZMET GELİRLERİ</td></tr>
+<tr><td>9222</td><td>YERSİZ YAPILAN DOĞUM YARDIMI</td></tr>
+<tr><td>9223</td><td>DENETİM KURULUŞLARI YETKİLENDİRME BELGELERİ HARCI (KAMU MAKTU)</td></tr>
+<tr><td>9224</td><td>DENETİM KURULUŞLARI YETKİLENDİRME BELGELERİ HARCI (KAMU NİSBİ)</td></tr>
+<tr><td>9225</td><td>DENETİM KURULUŞLARI YETKİLENDİRME BELGELERİ HARCI (DİĞER MAKTU)</td></tr>
+<tr><td>9226</td><td>DENETİM KURULUŞLARI YETKİLENDİRME BELGELERİ HARCI (DİĞER NİSBİ)</td></tr>
+<tr><td>9227</td><td>YEMİNLİ MALİ MÜŞAVİRLİK RUHSAT HARCI</td></tr>
+<tr><td>9228</td><td>BAĞIMSIZ DENETÇİ YETKİLENDİRME BELGESİ HARCI</td></tr>
+<tr><td>9229</td><td>SERBEST MUHASEBECİ MALİ MÜŞAVİRLİK RUHSAT HARCI</td></tr>
+<tr><td>9230</td><td>YEDİEMİN BORCU</td></tr>
+<tr><td>9231</td><td>ÇEVRE İPC KARAYOLLARI PAYI</td></tr>
+<tr><td>9232</td><td>ÇEVRE KATKI PAYI KURUM DÖNÜŞÜM GELİRİ</td></tr>
+<tr><td>9233</td><td>GÖÇ İDARESİ İKAMET HARCI</td></tr>
+<tr><td>9234</td><td>TEK GİRİŞ VİZE HARCI [492 sayılı Harçlar K. 6 say. II.1.a]</td></tr>
+<tr><td>9235</td><td>2015/1 SERİ NOLU KURUMLAR VERGİSİ İÇ GENELGESİNE GÖRE (KIZILAY’DAN) TAHSİL EDİLECEK TUTAR</td></tr>
+<tr><td>9236</td><td>6183 24 İLA 31 MADDELERİ GEREĞİ ÜÇÜNCÜ KİŞİLERDEN TAHSİL EDİLMESİ GEREKEN AMME ALACAĞI</td></tr>
+<tr><td>9237</td><td>VUK 153/A KAPSAMINDA TEMİNAT TAHAKKUKU</td></tr>
+<tr><td>9238</td><td>MADEN İŞLETME RUHSAT BEDELİ</td></tr>
+<tr><td>9239</td><td>ÇEVRE UYUM MASRAF KARŞILIKLARI</td></tr>
+<tr><td>9240</td><td>SİNEMA FİLM DESTEĞİNİN GERİ ALINMASI</td></tr>
+<tr><td>9241</td><td>ŞEHİRİÇİ RAYLI ULAŞIM SİSTEMLERİ PROJE GELİRLERİ</td></tr>
+<tr><td>9242</td><td>KILAVUZLUK VE RÖMORKÖRCÜLÜK HİZMET PAYI %50 EMANET</td></tr>
+<tr><td>9243</td><td>KİMLİK KARTI SATIŞ BEDELİ</td></tr>
+<tr><td>9244</td><td>DİYANET İŞLERİ BAŞKANLIĞI PAYI</td></tr>
+<tr><td>9245</td><td>SERBEST BÖLGE ÖZEL HESAP GELİRLERİ</td></tr>
+<tr><td>9246</td><td>ASBIS MOTORLU ARAÇ TRAFİK BELGESİ BEDELİ</td></tr>
+<tr><td>9247</td><td>ASBIS MOTORLU ARAÇ TESCİL BELGESİ BEDELİ</td></tr>
+<tr><td>9248</td><td>İŞLETME HAKKI DEVREDİLEN OTOYOL KAÇAK GEÇİŞ ÜCRETİ DEVLET PAYI</td></tr>
+<tr><td>9249</td><td>5996 S. VETERİNER HİZMETLERİ, BİTKİ SAĞLIĞI, GIDA VE YEM KANUNUNA GÖRE TAAHHÜTLERDEN GERİ ALINACAKLAR (MADDE 42)</td></tr>
+<tr><td>9250</td><td>YURTDIŞI HÜKÜMLÜ İADE MASRAFI</td></tr>
+<tr><td>9251</td><td>TURİSTİK MÜESSESE HARCI</td></tr>
+<tr><td>9252</td><td>YETKİLİ MÜESSESE BAŞVURU ÜCRETİ</td></tr>
+<tr><td>9253</td><td>ÇEVRE VE ŞEHİRCİLİK BAKANLIĞI ECRİMİSİL BEDELİ</td></tr>
+<tr><td>9254</td><td>BİREYSEL EMEKLİLİK SİSTEMİ ERKEN ÖDENEN DEVLET KATKISI GECİKME BEDELİ</td></tr>
+<tr><td>9255</td><td>5746 SAYILI KANUNA GÖRE GERİ ALINACAK TEKNOGİRİŞİM SERMAYE DESTEĞİ</td></tr>
+<tr><td>9256</td><td>5746 SAYILI KANUNA GÖRE GERİ ALINACAK AR-GE DESTEK ÖDEMESİ</td></tr>
+<tr><td>9257</td><td>5996 S. VETERİNER HİZM., BİTKİ SAĞLIĞI, GIDA VE YEM KANUNUNA GÖRE ALINAN TOPLATMA MASRAFI</td></tr>
+<tr><td>9258</td><td>KIYMETLİ MADEN RAFİNERİ BAŞVURU ÜCRETİ</td></tr>
+<tr><td>9259</td><td>GENÇLİK VE SPOR BAKANLIĞI ECRİMİSİL BEDELİ</td></tr>
+<tr><td>9260</td><td>TELSİZ ÜCRETLERİ</td></tr>
+<tr><td>9261</td><td>ŞEKER KATILIM PAYI</td></tr>
+<tr><td>9262</td><td>TAPU HARCI MEVZUUNA GİREN İŞLEMLERLE İLGİLİ TESCİL VE ŞERHLERİN TERKİNİNDEN ALINAN HARÇ</td></tr>
+<tr><td>9263</td><td>ELEKTRİK PİYASASI YILLIK LİSANS BEDELİ</td></tr>
+<tr><td>9264</td><td>SÜRÜCÜ BELGESİ DEĞERLİ KAĞIT BEDELİ</td></tr>
+<tr><td>9265</td><td>SÜRÜCÜ BELGESİ HARCI</td></tr>
+<tr><td>9266</td><td>YARGILAMA GİDERLERİ</td></tr>
+<tr><td>9267</td><td>YABANCI ÇALIŞMA İZNİ BELGESİ DEĞERLİ KAĞIT BEDELİ</td></tr>
+<tr><td>9268</td><td>ÇALIŞMA İZNİ MUAFİYETİ BELGESİ DEĞERLİ KAĞIT BEDELİ</td></tr>
+<tr><td>9269</td><td>VUK 160/A KAPSAMINDA TEMİNAT TAHAKKUKU</td></tr>
+<tr><td>9270</td><td>VUK 160/A KAPSAMINDA NAKDEN TEMİNAT</td></tr>
+<tr><td>9271</td><td>BELEDİYELER TARAFINDAN TAHSİL EDİLEN ÇEVRE KATKI PAYI (2872 S. Kanun 18/b Md.)</td></tr>
+<tr><td>9272</td><td>TÜRKİYE ŞOFÖRLER VE OTOMOBİLCİLER FEDERASYONUNCA 2918 S.K. 131.MD. GÖRE ÖDENEN %60 EGM PAYI</td></tr>
+<tr><td>9273</td><td>DOĞAL GAZ PİYASASI YILLIK LİSANS BEDELİ</td></tr>
+<tr><td>9274</td><td>5846 S. FİKİR VE SANAT ESERLERİ KANUNU 44. MADDESİ UYARINCA İTHALAT VEYA İMALAT BEDELİ ÜZERİNDEN YAPILAN KESİNTİ</td></tr>
+<tr><td>9275</td><td>ÖZEL ETİKETİ VEYA İŞARETİ OLMAYAN ALKOLLÜ İÇECEKLERE İLİŞKİN ÖTV</td></tr>
+<tr><td>9276</td><td>ÖZEL ETİKETİ VEYA İŞARETİ OLMAYAN TÜTÜN MAMULLERİNE İLİŞKİN ÖTV</td></tr>
+<tr><td>9277</td><td>VERGİ YARGISI HARCI</td></tr>
+<tr><td>9278</td><td>KİŞİLERDEN ALINAN BAĞIŞ VE YARDIMLAR</td></tr>
+<tr><td>9279</td><td>2976 SAYILI DIŞ TİCARETİN DÜZENLENMESİ HAKKINDA KANUNA İSTİNADEN TAAHHÜTNAME KAPSAMINDA GERİ ALINACAKLAR</td></tr>
+<tr><td>9280</td><td>YABANCILARA VERİLECEK ÇALIŞMA İZNİ MUAFİYETİ BELGESİ HARCI</td></tr>
+<tr><td>9281</td><td>BELEDİYELER TARAFINDAN TAHSİL EDİLEN ÇEVRE KATKI PAYI KURUM DÖNÜŞÜM GELİRİ</td></tr>
+<tr><td>9282</td><td>KIYMETLİ MADENLER ARACI KURUMLARIN VE KURULUŞLARININ FAALİYET İZNİ BAŞVURU ÜCRETİ</td></tr>
+<tr><td>9283</td><td>İKMAL HARCI</td></tr>
+<tr><td>9284</td><td>VEKALET SURET HARCI</td></tr>
+<tr><td>9285</td><td>SURET HARCI</td></tr>
+<tr><td>9286</td><td>ECRİMİSİL GECİKME ZAMMI (Turizm Belgesi Olanlar)</td></tr>
+<tr><td>9287</td><td>5015 İLE 5307 SAYILI KANUNLAR KAPSAMINDA ALINAN TEMİNAT (AKARYAKIT VE LPG)</td></tr>
+<tr><td>9288</td><td>213 SAYILI VUK. MÜKERRER 257/8. MADDESİ KAPSAMINDA ALINAN TEMİNAT (TÜTÜN MAMÜLLERİ/ALKOLLÜ ÜRÜNLER)</td></tr>
+<tr><td>9289</td><td>MAVİ KART DEĞERLİ KÂĞIT BEDELİ</td></tr>
+<tr><td>9290</td><td>ÖTV II SAYILI LİSTE KAPSAMINDA ARAÇ TİCARETİ TEMİNATI</td></tr>
+<tr><td>9291</td><td>TERRA 2A KREDİSİ CEZAİ FAİZİ</td></tr>
+<tr><td>9292</td><td>TERRA 2A KREDİSİ GECİKME ZAMMI</td></tr>
+<tr><td>9293</td><td>SEYİR İZİN BELGESİ HARCI</td></tr>
+<tr><td>9294</td><td>MADEN ARAMA RUHSAT BEDELİ</td></tr>
+<tr><td>9295</td><td>MADEN İŞLETME RUHSAT BEDELİ (%50 GENEL BÜTÇE)</td></tr>
+<tr><td>9296</td><td>MADEN İŞLETME RUHSAT BEDELİ (ÇEVRE UYUM MASRAF KARŞILIKLARI %30 TEMİNAT İÇİN ALINAN)</td></tr>
+<tr><td>9297</td><td>MADEN İŞLETME RUHSAT BEDELİ (ÇEVRE UYUM MASRAF KARŞILIKLARI %20 KURUM GELİRİ)</td></tr>
+<tr><td>9298</td><td>DOĞAL GAZ PİYASASI KATILMA PAYI</td></tr>
+<tr><td>9299</td><td>5520 SAYILI KANUNUN GEÇİCİ 15. MADDESİ YURTİÇİNDE SAHİP OLUNAN VARLIKLAR</td></tr>
+<tr><td>9301</td><td>GENEL BÜTÇE DIŞINDA KALAN KURUMLAR TARAFINDAN YATIRILAN İ.P.C</td></tr>
+<tr><td>9302</td><td>KARAYOLLARI GEÇİŞ ÜCRETİ/İDARİ PARA CEZASI</td></tr>
+<tr><td>9303</td><td>6183 S.K. 22/A MADDESİNE GÖRE İ.P.C.</td></tr>
+<tr><td>9304</td><td>TELGRAF VE TELEFON KANUNU 2.MADDE İDARİ PARA CEZASI</td></tr>
+<tr><td>9305</td><td>SPOR MÜSABAKALARINDA ŞİDDET VE DÜZENSİZLİĞİN ÖNLENMESİ KANUNU UYARINCA İPC</td></tr>
+<tr><td>9306</td><td>1475 SAYILI İŞ KANUNUNA BAĞLI PARA CEZASI</td></tr>
+<tr><td>9307</td><td>3516 SAYILI KANUNA GÖRE ÖLÇÜ AYAR PARA CEZASI</td></tr>
+<tr><td>9308</td><td>SU ÜRÜNLERİ KANUNUNA GÖRE VERİLEN IPC.</td></tr>
+<tr><td>9309</td><td>TURİZM PARA CEZASI</td></tr>
+<tr><td>9310</td><td>5549 SAYILI SUÇ GELİRLERİNİN AKLANMASININ ÖNLENMESİ İ.P.C</td></tr>
+<tr><td>9311</td><td>TÜTÜN MAMULLERİNİN ZARARLARININ ÖNLENMESİNE DAİR KANUN UYARINCA AL.İ.P.C(4207 S.K.)</td></tr>
+<tr><td>9312</td><td>ELEKTRONİK HABERLEŞME KANUNU İDARİ PARA CEZASI</td></tr>
+<tr><td>9313</td><td>6112 SAYILI KANUN KAPSAMINDA RTÜK TARAFINDAN VERİLEN İDARİ PARA CEZASI</td></tr>
+<tr><td>9314</td><td>ÇALIŞMA VE İŞ KURUMU İL MÜDÜRLÜKLERİNCE VERİLEN İPC</td></tr>
+<tr><td>9315</td><td>ŞEKER KANUNU İDARİ PARA CEZASI</td></tr>
+<tr><td>9316</td><td>4054 SAYILI REKABET KANUNUNUN 55. MADDE KAPSAMINDA İPC</td></tr>
+<tr><td>9317</td><td>5326 SAYILI KANUN UYARINCA CUMHURİYET SAVCILIKLARINCA VERİLEN İ.P.C.</td></tr>
+<tr><td>9318</td><td>5326 SAYILI KANUN UYARINCA MAHKEMELER TARAFINDAN VERİLEN İ.P.C.</td></tr>
+<tr><td>9319</td><td>SPK TARAFINDAN VERİLEN İPC.LERİN %50 YATIRIMCILARI KORUMA FONU PAYI</td></tr>
+<tr><td>9320</td><td>SAĞLIK HİZMETLERİ TEMEL KANUNU İPC.</td></tr>
+<tr><td>9321</td><td>TÜKETİCİNİN KORUNMASI HAKKINDA İDARİ PARA CEZASI</td></tr>
+<tr><td>9322</td><td>5378 SAYILI ENGELLİLER HAKKINDA KANUN UYARINCA İPC</td></tr>
+<tr><td>9323</td><td>4250 SAYILI İSPİRTO VE İSPİRTOLU İÇKİLER İNHİSAR KANUNUNA GÖRE VERİLEN İDARİ PARA CEZASI</td></tr>
+<tr><td>9324</td><td>YERALTI SULARI HAKKINDA KANUNA GÖRE VERİLEN İ.P.C.</td></tr>
+<tr><td>9325</td><td>SPORDA ŞİDDET VE DÜZENSİZLİGİN ÖNLENMESİ İPC 6222 SK. MD.23</td></tr>
+<tr><td>9326</td><td>DERNEKLER KANUNUNA GÖRE VERİLEN İPC (5253 sayılı KANUN)</td></tr>
+<tr><td>9327</td><td>ÖZEL ÖĞRETİM KURUMLARI KANUNU İPC.</td></tr>
+<tr><td>9328</td><td>KİŞİSEL VERİLERİN KORUNMASI KANUNU İPC</td></tr>
+<tr><td>9329</td><td>SİVİL HAVACILIK KANUNU İPC</td></tr>
+<tr><td>9330</td><td>7223 SAYILI ÜRÜN GÜVENLİĞİ VE TEKNİK DÜZENLEMELER KANUNUNA GÖRE VERİLEN İDARİ PARA CEZASI</td></tr>
+<tr><td>9332</td><td>MADEN KANUNU İDARİ PARA CEZASI</td></tr>
+<tr><td>9333</td><td>SERMAYE PİYASASI KURULU (SPK) TARAFINDAN 6362 S.KANUN KAPSAMINDA VERİLEN İPC (%50 BÜTÇE PAYI)</td></tr>
+<tr><td>9334</td><td>SERMAYE PİYASASI KURULU (SPK) TARAFINDAN 6362 S.KANUN KAPSAMINDA VERİLEN İPC (%50 YATIRIMCI TAZMİN MERKEZİ PAYI)</td></tr>
+<tr><td>9335</td><td>BANKACILIK KANUNUNA GÖRE VERİLEN İPC (5411 SAYILI KANUN)</td></tr>
+<tr><td>9336</td><td>SERMAYE PİYASASI KANUNUNA GÖRE VERİLEN İPC (6362 SAYILI KANUN)</td></tr>
+<tr><td>9337</td><td>KAMU GÖZETİMİ, MUHASEBE VE DENETİM STANDARTLARI İPC (660 SAYILI KHK)</td></tr>
+<tr><td>9338</td><td>DİĞER GENEL İPC</td></tr>
+<tr><td>9339</td><td>1567 SAYILI TÜRK PARASININ KIYMETİNİ KORUMA KANUNU İPC</td></tr>
+<tr><td>9340</td><td>FİKİR VE SANAT ESERLERİ İPC</td></tr>
+<tr><td>9341</td><td>MERA FONU PARA CEZASI(5326 S.KABAHATLER)</td></tr>
+<tr><td>9342</td><td>6001 SAYILI KANUNUN 30/2.MADDESİ GEREĞİNCE VERİLEN İPC</td></tr>
+<tr><td>9343</td><td>İŞGÜCÜ KANUNU İPC (6735 / 4817)</td></tr>
+<tr><td>9344</td><td>TÜRKİYE İNSAN HAKLARI VE EŞİTLİK KURUMU TARAFINDAN VERİLEN İDARİ PARA CEZASI</td></tr>
+<tr><td>9345</td><td>T. SERMAYE PİYASALARI BİR. ve T.DEĞERLEME UZMANLARI BİR. TARAF. 6362 S.K. KAPS. VERİLEN İPC (%50 BÜTÇE PAYI)</td></tr>
+<tr><td>9346</td><td>T. SERMAYE PİYASALARI BİR. ve T.DEĞERLEME UZMANLARI BİR. TARAF. 6362 S.K. KAPS. VERİLEN İPC (%50 YATIRIMCI TAZMİN MERKEZİ PAYI)</td></tr>
+<tr><td>9347</td><td>PERAKENDE TİCARETİN DÜZENLENMESİ HAKKINDA KANUN İPC</td></tr>
+<tr><td>9350</td><td>NÜKLEER DÜZENLEME KURUMU İDARİ PARA CEZASI</td></tr>
+<tr><td>9351</td><td>KONUTLARIN TURİZM AMAÇLI KİRALANMASINA İLİŞKİN KANUN UYARINCA ALINAN İPC</td></tr>
+<tr><td>9364</td><td>PASAPORT KANUNU İPC.</td></tr>
+<tr><td>9365</td><td>YARDIM TOPLAMA KANUNU UYARINCA ALINAN İPC</td></tr>
+<tr><td>9366</td><td>SES VE GAZ FİŞEĞİ ATABİLEN SİLAHLAR HAKKINDA KANUN UYARINCA ALINAN İPC</td></tr>
+<tr><td>9367</td><td>AVDA VE SPORDA KULLANILAN TÜFEKLER,NİŞAN TABANCALARI VE AV BIÇAKLARININ YAPIMI,ALIMI,SATIMI VE BULUND. DAİR KANUN UY.ALINAN İPC</td></tr>
+<tr><td>9368</td><td>TÜTÜN, TÜTÜN MAMULLERİ VE ALKOL PİYASASININ DÜZENLENMESİNE DAİR KANUN UYARINCA ALINAN İPC</td></tr>
+<tr><td>9369</td><td>İSPİRTO VE İSPİRTOLU İÇKİLER İNHİSARI KANUNU UYARINCA ALINAN İPC</td></tr>
+<tr><td>9370</td><td>FUTBOL VE DİĞER SPOR MÜSABAKALARINDA BAHİS VE ŞANS OYUNLARI DÜZENLENMESİ HAKKINDA KANUN UYARINCA ALINAN İPC</td></tr>
+<tr><td>9371</td><td>YABANCILAR VE ULUSLARARASI KORUMA KANUNU UYARINCA ALINAN İPC</td></tr>
+<tr><td>9372</td><td>1593 SAYILI UMUMİ HIFZISIHHA KANUNUNA GÖRE VERİLEN İPC</td></tr>
+<tr><td>9373</td><td>HAYVANLARI KORUMA KANUNU UYARINCA ALINAN İPC</td></tr>
+<tr><td>9374</td><td>KİMLİK BİLDİRME KANUNU UYARINCA ALINAN İPC</td></tr>
+<tr><td>9375</td><td>5326 S. KABAHATLER KANUNU UYARINCA ALINAN İPC</td></tr>
+<tr><td>9376</td><td>ENERJİ VERİMLİLİĞİ KANUNU UYARINCA VERİLEN İPC</td></tr>
+<tr><td>9399</td><td>ANA VERGI YAVRU OLAN THK LARA İŞLEM YAPABİLMEK İÇİN</td></tr>
+<tr><td>9400</td><td>6736 sayılı Kanunun 6/1-d Maddesine göre verilecek ÖTV Beyannamesi (STOK)</td></tr>
+<tr><td>9401</td><td>7143 sayılı Kanunun 6/1-d maddesine Göre Verilecek ÖTV Beyannamesi (Stok)</td></tr>
+<tr><td>9402</td><td>7326 sayılı Kanunun 6/1-e maddesine Göre Verilecek ÖTV Beyannamesi (Stok)</td></tr>
+<tr><td>9403</td><td>7440 sayılı Kanunun 6/1-d maddesine Göre Verilecek ÖTV Beyannamesi (Stok)</td></tr>
+<tr><td>9410</td><td>PUL VE KIYMETLİ KAĞIT BAYİİ HARCI</td></tr>
+<tr><td>9411</td><td>ÖZEL OKUL / ÖZEL DERSANE HARCI</td></tr>
+<tr><td>9412</td><td>SÜRÜCÜ KURSU HARCI (YILLIK)</td></tr>
+<tr><td>9413</td><td>KAPALI DEVRE TV SİSTEMLERİ HARCI (YILLIK)</td></tr>
+<tr><td>9414</td><td>GÜMRÜK KANUNU GENEL ANTREPO RUHSATNAME HARÇLARI</td></tr>
+<tr><td>9415</td><td>GÜMRÜK KANUNU ÖZEL ANTREPO RUHSATNAME HARÇLARI</td></tr>
+<tr><td>9416</td><td>GÜMRÜK KANUNU GEÇİCİ DEPOLAMA HARCI</td></tr>
+<tr><td>9417</td><td>SERMAYE PİYASASINDA ARACILIK YAPAN KURUMLARA VERİLEN YETKİ BELGESİ HARCI</td></tr>
+<tr><td>9418</td><td>FİNANSAL KİRALAMA ŞİRKETLERİ KURULUŞ İZNİ BELGELERİ HARCI</td></tr>
+<tr><td>9419</td><td>FAKTÖRİNG ŞİRKETLERİ KURULUŞ İZNİ BELGELERİ HARCI</td></tr>
+<tr><td>9420</td><td>YETKİLİ MÜESSESELER (DÖVİZ BÜFELERİ) KURULUŞ İZİN BELGELERİ HARCI</td></tr>
+<tr><td>9421</td><td>SİGORTA / EMEKLİLİK ŞİRKETLERİ KURULUŞ İZİN BELGELERİ HARCI</td></tr>
+<tr><td>9422</td><td>DİĞER FİNANSAL KURUMLARA İLİŞKİN BELGE HARCI</td></tr>
+<tr><td>9423</td><td>RUHSAT (İZİN) HARCI (KARAYOLLARI TRAFİK KANUNU 16. MADDESİ)</td></tr>
+<tr><td>9424</td><td>RUHSAT (İZİN) HARCI (KARAYOLLARI TRAFİK KANUNU 17. MADDESİ)</td></tr>
+<tr><td>9425</td><td>RUHSAT (İZİN) HARCI (KARAYOLLARI TRAFİK KANUNU 35. MADDESİ)</td></tr>
+<tr><td>9426</td><td>1593 SAYILI UMUMİ HIFZISSIHHA KANUNUNA GÖRE VERİLEN İDARİ PARA CEZASI</td></tr>
+<tr><td>9427</td><td>GELİR İDARESİ BAŞKANLIĞI VERİ PAYLAŞIMI KATILIM PAYI</td></tr>
+<tr><td>9434</td><td>7456 S.K. EK MOTORLU TAŞITLAR VERGİSİ</td></tr>
+<tr><td>9435</td><td>SORUMLU SIFATIYLA VERİLEN KDV (ÖTV 2 SAYILI LİSTE)</td></tr>
+<tr><td>9436</td><td>SORUMLU SIFATIYLA VERİLEN KDV (DİĞER)</td></tr>
+<tr><td>9437</td><td>İCRA DAİRESİ/MAHKEME VE KDV MÜK. OLMAYANLAR TARAFINDAN MÜZAYEDE SATIŞLARINDAN DOĞAN KDV</td></tr>
+<tr><td>9459</td><td>YATIRIMLARA PROJE BAZLI VERİLEN DEVLET YARDIMININ GERİ ALINMASI</td></tr>
+<tr><td>9460</td><td>MADENLERDEN DEVLET HAKKI (BÜYÜKŞEHİR OLMAYAN İLLER İÇİN)</td></tr>
+<tr><td>9461</td><td>SATIŞ RUHSATNAMELERİ HARCI (KUYUM TİCARETİ)</td></tr>
+<tr><td>9462</td><td>SATIŞ RUHSATNAMELERİ HARCI (2. EL MOTORLU KARA TAŞITI TİCARETİ)</td></tr>
+<tr><td>9463</td><td>SATIŞ RUHSATNAMELERİ HARCI (TAŞINMAZ TİCARETİ)</td></tr>
+<tr><td>9464</td><td>HUSUSİ HASTANE AÇMA RUHSATNAMELERİ HARCI</td></tr>
+<tr><td>9465</td><td>LABORATUVARLARA AİT RUHSATNAME HARCI</td></tr>
+<tr><td>9466</td><td>ÖZEL SAĞLIK KURULUŞ RUHSATNAME HARCI (AYAKTA TEŞHİS VE TEDAVİ)</td></tr>
+<tr><td>9467</td><td>ÖZEL SAĞLIK KURULUŞ RUHSATNAME HARCI (AĞIZ VE DİŞ SAĞLIĞI)</td></tr>
+<tr><td>9468</td><td>VETERİNER HİZMETLERİ RUHSATNAME HARCI (MUAYENEHANE, POLİKLİNİK, HASTANE)</td></tr>
+<tr><td>9469</td><td>KIYMETLİ MADEN KURULUŞ VE İZİN BELGESİ HARCI</td></tr>
+<tr><td>9470</td><td>TİCARİ HAVA TAŞIMA İŞLETME RUHSAT HARCI</td></tr>
+<tr><td>9471</td><td>HAVA TAKSİ İŞLETME RUHSAT HARCI</td></tr>
+<tr><td>9472</td><td>GENEL HAVACILIK RUHSAT HARCI</td></tr>
+        </tbody>
+      </table>
+    </details>
   </div>
 
   <div class="card">
@@ -505,6 +1341,30 @@
         <details class="sss-item">
           <summary>Ödeme yaparken nelere dikkat etmeliyim?</summary>
           <div class="sss-a"><p>Tahakkuk fişi üzerindeki vergi tür kodu ile banka ekranındaki seçeneğin aynı olduğundan emin olun. İnteraktif Vergi Dairesi üzerinden &quot;borç dökümü&quot; alarak ilgili borcun hangi kodda göründüğünü kontrol edebilirsiniz.</p></div>
+        </details>
+        <details class="sss-item">
+          <summary>KDV vergi kodu kaçtır?</summary>
+          <div class="sss-a"><p>1 No.lu KDV beyannamesiyle ödenen katma değer vergisinin kodu 0015'tir. Hasılat esaslı KDV için 0016, KDV tevkifatı için 4017 kodu kullanılır; KDV mükellefiyeti olmayanların tevkifatında kod 9015'tir.</p></div>
+        </details>
+        <details class="sss-item">
+          <summary>0010 vergi kodu nedir?</summary>
+          <div class="sss-a"><p>0010, kurumlar vergisi kodudur. Şirketlerin geçici vergisi ise 0033 koduyla ödenir.</p></div>
+        </details>
+        <details class="sss-item">
+          <summary>MTV vergi kodu kaçtır?</summary>
+          <div class="sss-a"><p>Motorlu taşıtlar vergisinin kodu 9034'tür.</p></div>
+        </details>
+        <details class="sss-item">
+          <summary>9000 vergi kodu ne demek?</summary>
+          <div class="sss-a"><p>9000, GİB listesinde 4703 sayılı Kanuna göre verilen idari para cezasıdır. Bu kanunun yerini alan 7223 sayılı Kanuna göre verilen cezalar için ayrı bir kod vardır: 9330.</p></div>
+        </details>
+        <details class="sss-item">
+          <summary>Emlak vergisinin vergi kodu var mı?</summary>
+          <div class="sss-a"><p>Emlak vergisi vergi dairesine değil belediyeye ödenir. GİB listesinde yalnızca eski bir ek vergi olan 4007 Ek Emlak Vergisi yer alır; emlak vergisi ödemesi için bağlı olduğunuz belediyenin sicil veya tahakkuk bilgisi kullanılır.</p></div>
+        </details>
+        <details class="sss-item">
+          <summary>Aradığım kod listede yoksa ne yapmalıyım?</summary>
+          <div class="sss-a"><p>Örneğin 4111 ve 6282 kodları GİB'in yayımladığı listede yer almıyor. Önce kodu tahakkuk fişinden veya borç dökümünden tekrar kontrol edin; kod başka bir kuruma ait olabilir. Emin olmadan ödeme yapmayın, vergi dairenize sorun.</p></div>
         </details>
     </div>
   </div>
@@ -603,6 +1463,34 @@
   } else {
     reveals.forEach(el => el.classList.add('visible'));
   }
+</script>
+
+<script>
+  (function () {
+    const kutu = document.getElementById('kodAra'), sonuc = document.getElementById('kodSonuc'), durum = document.getElementById('kodDurum');
+    if (!kutu || !sonuc || !durum) return;
+    const sade = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const sik = new Map(Array.from(document.querySelectorAll('.kod-tablo tbody tr'), tr => [tr.cells[0].textContent, tr.cells[1].textContent + ' ' + tr.cells[2].textContent]));
+    const kodlar = Array.from(document.querySelectorAll('#kodSatirlari tr'), tr => {
+      const kod = tr.cells[0].textContent, ad = tr.cells[1].textContent;
+      return { kod, ad, ara: sade(ad + ' ' + (sik.get(kod) || '')) };
+    }).sort((a, b) => sik.has(b.kod) - sik.has(a.kod));
+    const ilk = durum.textContent, SINIR = 12;
+    kutu.addEventListener('input', () => {
+      const q = sade(kutu.value.trim());
+      sonuc.textContent = '';
+      if (q.length < 2) { durum.textContent = ilk; return; }
+      const rakam = /^\d+$/.test(q);
+      const bulunan = kodlar.filter(k => rakam ? k.kod.startsWith(q) || k.kod.replace(/^0+/, '') === q : q.split(/\s+/).every(p => k.ara.includes(p)));
+      durum.textContent = !bulunan.length
+        ? 'GİB listesinde bulunamadı. Tahakkuk fişinizdeki kodu kontrol edin veya vergi dairenize sorun.'
+        : bulunan.length > SINIR ? bulunan.length + ' kod bulundu, ilk ' + SINIR + ' tanesi gösteriliyor.' : bulunan.length + ' kod bulundu.';
+      bulunan.slice(0, SINIR).forEach(k => {
+        const li = document.createElement('li'), b = document.createElement('strong'), s = document.createElement('span');
+        b.textContent = k.kod; s.textContent = k.ad; li.append(b, s); sonuc.append(li);
+      });
+    });
+  })();
 </script>
 
 </body>
