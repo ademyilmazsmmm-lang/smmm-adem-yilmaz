@@ -15,6 +15,10 @@
   <meta property="og:description" content="İşletmeler arası geciken fatura ödemeleri için temerrüt faizi hesaplama.">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="SMMM Adem Yılmaz">
+  <meta property="og:image" content="https://smmmyilmaz.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
@@ -346,10 +350,7 @@
             <label for="temerrutOran">Yıllık Temerrüt Faiz Oranı (%)</label>
             <input type="text" inputmode="decimal" autocomplete="off" id="temerrutOran" placeholder="Güncel oranı giriniz, örn: 45">
             <div class="info-box">
-              <strong>Not:</strong> 3095 sayılı Kanun ve 6102 sayılı Türk Ticaret Kanunu gereği, ticari işlerde
-              (iki tarafın da tacir olduğu işlemlerde) uygulanacak temerrüt faiz oranı her yıl Hazine ve Maliye
-              Bakanlığı/Ticaret Bakanlığı tarafından ayrıca ilan edilir ve adi işlerdeki yasal faiz oranından
-              farklı (genellikle daha yüksek) olabilir. Hesaplamadan önce güncel oranı teyit ediniz.
+              <strong>Not:</strong> Ticari işlerde sözleşmede oran yoksa 3095 sayılı Kanun'a göre TCMB'nin kısa vadeli avans faiz oranı istenebilir. Tacirler arasındaki mal ve hizmet tedarikinde geç ödemeler için ise TCMB her yıl ocak ayında ayrı bir oran ilan eder (TTK m. 1530; 2026 için %43). Hesaplamadan önce güncel oranı TCMB'nin sitesinden teyit ediniz.
               Bu hesaplama, kanunda öngörülen basit faiz yöntemiyle yapılır.
             </div>
             <div class="btn-row">
