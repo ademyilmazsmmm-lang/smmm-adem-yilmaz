@@ -6,7 +6,7 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="Adem Yılmaz">
   <title>Kurumlar Vergisi Hesaplama 2026 | SMMM Adem Yılmaz</title>
-  <meta name="description" content="Şirketinizin vergi öncesi karına göre 2026 güncel oranla kurumlar vergisi hesaplayın. İhracat ve üretim kazançlarına uygulanan 1 puanlık indirimli oranı da.">
+  <meta name="description" content="Şirketinizin vergi öncesi karına göre 2026 güncel oranla kurumlar vergisi hesaplayın. İhracat (%20) ve üretim (%24) kazançlarına uygulanan indirimli oranlar dahil.">
   <meta name="keywords" content="kurumlar vergisi hesaplama, 2026 kurumlar vergisi oranı, şirket vergisi hesaplama, ihracat kazancı indirimli kurumlar vergisi, üretim kazancı indirimi">
   <link rel="canonical" href="https://smmmyilmaz.com/kurumlar-vergisi-hesaplama.html">
   <meta property="og:type" content="website">
@@ -260,7 +260,7 @@
       "name": "Kurumlar vergisi oranı 2026'da kaç?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Genel kurumlar vergisi oranı %25'tir. İhracat ve üretim (imalat) faaliyetinden elde edilen kazançlar için ise 1 puan indirimli olarak %24 oranı uygulanır."
+        "text": "Genel kurumlar vergisi oranı %25'tir. İhracattan elde edilen kazançlara 5 puan indirimli %20, sanayi sicil belgeli üretim (imalat) kazançlarına 1 puan indirimli %24 oranı uygulanır."
       }
     },
     {
@@ -268,7 +268,7 @@
       "name": "İhracat ve üretim indirimi nasıl hesaplanıyor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; bu kazançlara %24, kalan kazanca %25 oranı uygular ve toplam vergi ile net kârı gösterir."
+        "text": "Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; ihracat kazancına %20, üretim kazancına %24, kalan kazanca %25 oranı uygular ve toplam vergi ile net kârı gösterir."
       }
     },
     {
@@ -282,6 +282,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -312,7 +313,7 @@
       </nav>
       <div class="page-badge"><i class="fas fa-calculator"></i> Ücretsiz · 2026 Güncel</div>
       <h1><em>Kurumlar Vergisi</em> Hesaplama</h1>
-      <p class="page-hero-desc">2026 güncel %25 oranına, ihracat ve üretim kazançları için indirimli %24 orana göre kurumlar vergisi ve net karınızı hesaplayın.</p>
+      <p class="page-hero-desc">2026 güncel %25 oranına, ihracat kazançları için indirimli %20, üretim kazançları için indirimli %24 orana göre kurumlar vergisi ve net karınızı hesaplayın.</p>
     </div>
   </section>
   <div class="trust-strip">
@@ -327,25 +328,23 @@
     <div class="container calc-grid">
       <div class="reveal">
         <div class="calc-card">
-          <div id="kurumsal" class="tab-content" style="display:block;">
+          <div id="kurumsal" data-yil class="tab-content" style="display:block;">
             <h2 class="card-title">Kurumlar Vergisi Hesaplama</h2>
             <p class="card-description">Şirketinizin vergi öncesi karına göre, ihracat ve üretim indirimleri dahil kurumlar vergisi hesaplayın</p>
-            <label>Toplam Vergi Öncesi Kar (₺)</label>
-            <input type="number" id="karTutari" placeholder="Örn: 1000000">
+            <label for="karTutari">Toplam Vergi Öncesi Kar (₺)</label>
+            <input type="text" inputmode="decimal" autocomplete="off" class="para" id="karTutari" placeholder="Örn: 1.000.000">
             <div class="input-row-2">
               <div>
-                <label>İhracattan Elde Edilen Kazanç (₺)</label>
-                <input type="number" id="ihracatKazanci" placeholder="Yoksa boş bırakın" value="0">
+                <label for="ihracatKazanci">İhracattan Elde Edilen Kazanç (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="ihracatKazanci" placeholder="Yoksa boş bırakın" value="0">
               </div>
               <div>
-                <label>Üretim (İmalat) Faaliyeti Kazancı (₺)</label>
-                <input type="number" id="uretimKazanci" placeholder="Yoksa boş bırakın" value="0">
+                <label for="uretimKazanci">Üretim (İmalat) Faaliyeti Kazancı (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="uretimKazanci" placeholder="Yoksa boş bırakın" value="0">
               </div>
             </div>
             <div class="info-box">
-              2026 Kurumlar Vergisi genel oranı <strong>%25</strong>'tir. KVK m.32/7 gereği ihracat kazançlarına,
-              m.32/8 gereği sanayi sicil belgeli üretim faaliyeti kazançlarına <strong>1 puan indirimli (%24)</strong>
-              oran uygulanır. İki tutarın toplamı, toplam kardan fazla olamaz.
+              2026 Kurumlar Vergisi genel oranı <strong>%25</strong>'tir. KVK m.32/7 gereği ihracat kazançlarına <strong>5 puan indirimli (%20)</strong>, m.32/8 gereği sanayi sicil belgeli üretim faaliyeti kazançlarına <strong>1 puan indirimli (%24)</strong> oran uygulanır. İki tutarın toplamı, toplam kardan fazla olamaz.
             </div>
             <div class="btn-row">
               <button class="btn-calc" onclick="hesaplaKurumsal()"><i class="fas fa-calculator"></i> Hesapla</button>
@@ -392,11 +391,11 @@
     <div class="sss-list">
         <details class="sss-item">
           <summary>Kurumlar vergisi oranı 2026&#x27;da kaç?</summary>
-          <div class="sss-a"><p>Genel kurumlar vergisi oranı %25&#x27;tir. İhracat ve üretim (imalat) faaliyetinden elde edilen kazançlar için ise 1 puan indirimli olarak %24 oranı uygulanır.</p></div>
+          <div class="sss-a"><p>Genel kurumlar vergisi oranı %25&#x27;tir. İhracattan elde edilen kazançlara 5 puan indirimli %20, sanayi sicil belgeli üretim (imalat) kazançlarına 1 puan indirimli %24 oranı uygulanır.</p></div>
         </details>
         <details class="sss-item">
           <summary>İhracat ve üretim indirimi nasıl hesaplanıyor?</summary>
-          <div class="sss-a"><p>Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; bu kazançlara %24, kalan kazanca %25 oranı uygular ve toplam vergi ile net kârı gösterir.</p></div>
+          <div class="sss-a"><p>Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; ihracat kazancına %20, üretim kazancına %24, kalan kazanca %25 oranı uygular ve toplam vergi ile net kârı gösterir.</p></div>
         </details>
         <details class="sss-item">
           <summary>Hesaplama sonucu resmî beyan yerine geçer mi?</summary>
@@ -431,6 +430,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
+  <script src="hesap-ortak.js?v=202612"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
@@ -454,16 +454,6 @@
       const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
     } else { reveals.forEach(el => el.classList.add('visible')); }
-    function fNum(n) { return parseFloat(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; }
-    function kopyalaSonuc(id) {
-      const el = document.getElementById(id);
-      if (!el || !el.textContent.trim()) return;
-      navigator.clipboard.writeText(el.innerText).then(() => alert('Sonuç kopyalandı!'));
-    }
-    function gosterSonuc(id, baslik, satirlar) {
-      document.getElementById(id).innerHTML = `<h3>${baslik}</h3>${satirlar}<button class="btn-copy" onclick="kopyalaSonuc('${id}')"><i class="fas fa-copy"></i> Sonucu Kopyala</button>`;
-      document.getElementById(id).classList.add('show');
-    }
   </script>
   <script>
 
@@ -473,18 +463,18 @@
       tab.querySelectorAll('.result').forEach(r => { r.innerHTML = ''; r.classList.remove('show'); });
     }
     function hesaplaKurumsal() {
-      const kar = parseFloat(document.getElementById('karTutari').value);
-      if (!kar) return alert('Lütfen kar tutarı giriniz.');
-      const ihracatKazanci = parseFloat(document.getElementById('ihracatKazanci').value) || 0;
-      const uretimKazanci = parseFloat(document.getElementById('uretimKazanci').value) || 0;
-      if (ihracatKazanci + uretimKazanci > kar) return alert('İhracat ve üretim kazançları toplamı, toplam kardan fazla olamaz.');
+      const kar = sayi('karTutari');
+      if (!(kar > 0)) return hata('karTutari', 'Vergi öncesi kârı yazın, örneğin 1.000.000');
+      const ihracatKazanci = sayi('ihracatKazanci') || 0;
+      const uretimKazanci = sayi('uretimKazanci') || 0;
+      if (ihracatKazanci + uretimKazanci > kar) return hata('uretimKazanci', 'İhracat ve üretim kazançlarının toplamı, toplam kârdan fazla olamaz');
       const digerKazanc = kar - ihracatKazanci - uretimKazanci;
-      const vergiDiger = digerKazanc * 0.25;
-      const vergiIhracat = ihracatKazanci * 0.24;
-      const vergiUretim = uretimKazanci * 0.24;
+      const vergiDiger = digerKazanc * VERGI.kvGenel;
+      const vergiIhracat = ihracatKazanci * VERGI.kvIhracat;
+      const vergiUretim = uretimKazanci * VERGI.kvUretim;
       const toplamVergi = vergiDiger + vergiIhracat + vergiUretim;
       let satirlar = `<div class="result-row"><span>Toplam Vergi Öncesi Kar</span><span>${fNum(kar)}</span></div>`;
-      if (ihracatKazanci > 0) satirlar += `<div class="result-row"><span>İhracat Kazancı (%24)</span><span>${fNum(vergiIhracat)}</span></div>`;
+      if (ihracatKazanci > 0) satirlar += `<div class="result-row"><span>İhracat Kazancı (%20)</span><span>${fNum(vergiIhracat)}</span></div>`;
       if (uretimKazanci > 0) satirlar += `<div class="result-row"><span>Üretim Kazancı (%24)</span><span>${fNum(vergiUretim)}</span></div>`;
       satirlar += `
         <div class="result-row"><span>Diğer Kazançlar (%25)</span><span>${fNum(vergiDiger)}</span></div>

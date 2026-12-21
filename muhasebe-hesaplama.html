@@ -491,6 +491,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -553,25 +554,25 @@
           <div id="amortisman" class="tab-content active">
             <h2 class="card-title">Amortisman Hesaplama</h2>
             <p class="card-description">Normal (eşit tutarlı) veya azalan bakiyeler usulüne göre yıllık amortisman tablosu</p>
-            <label>Yöntem</label>
+            <label for="amortYontem">Yöntem</label>
             <select id="amortYontem">
               <option value="normal">Normal (Eşit Tutarlı) Amortisman</option>
               <option value="azalan">Azalan Bakiyeler Usulü</option>
             </select>
             <div class="input-row-2">
               <div>
-                <label>Varlık Bedeli (₺)</label>
-                <input type="number" id="amortBedel" placeholder="Örn: 500000">
+                <label for="amortBedel">Varlık Bedeli (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="amortBedel" placeholder="Örn: 500.000">
               </div>
               <div>
-                <label>Faydalı Ömür (Yıl)</label>
-                <input type="number" id="amortOmur" placeholder="Örn: 5">
+                <label for="amortOmur">Faydalı Ömür (Yıl)</label>
+                <input type="number" inputmode="numeric" id="amortOmur" placeholder="Örn: 5">
               </div>
             </div>
             <div class="info-box">
               <strong>Not:</strong> Amortisman oranı varlık cinsine göre Hazine ve Maliye Bakanlığı'nın yayınladığı
               amortisman listesine göre belirlenir. Azalan bakiyeler usulünde oran, normal amortisman oranının
-              en fazla iki katı olabilir (bu araç azalan bakiyelerde normal oranın 2 katını esas alır).
+              iki katıdır ve %50'yi geçemez (VUK mükerrer 315); araç bu sınırı uygular.
             </div>
             <div class="btn-row">
               <button class="btn-calc" onclick="hesaplaAmortisman()"><i class="fas fa-calculator"></i> Hesapla</button>
@@ -585,42 +586,42 @@
             <p class="card-description">Bilanço ve gelir tablosu kalemlerinizden temel finansal oranları hesaplayın</p>
             <div class="input-row-2">
               <div>
-                <label>Dönen Varlıklar (₺)</label>
-                <input type="number" id="oranDonenVarlik" placeholder="Örn: 800000">
+                <label for="oranDonenVarlik">Dönen Varlıklar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranDonenVarlik" placeholder="Örn: 800.000">
               </div>
               <div>
-                <label>Stoklar (₺)</label>
-                <input type="number" id="oranStok" placeholder="Örn: 200000">
-              </div>
-            </div>
-            <div class="input-row-2">
-              <div>
-                <label>Kısa Vadeli Yabancı Kaynaklar (₺)</label>
-                <input type="number" id="oranKVYK" placeholder="Örn: 400000">
-              </div>
-              <div>
-                <label>Toplam Yabancı Kaynaklar (₺)</label>
-                <input type="number" id="oranToplamYK" placeholder="Örn: 600000">
+                <label for="oranStok">Stoklar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranStok" placeholder="Örn: 200.000">
               </div>
             </div>
             <div class="input-row-2">
               <div>
-                <label>Toplam Varlıklar (₺)</label>
-                <input type="number" id="oranToplamVarlik" placeholder="Örn: 1500000">
+                <label for="oranKVYK">Kısa Vadeli Yabancı Kaynaklar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranKVYK" placeholder="Örn: 400.000">
               </div>
               <div>
-                <label>Özkaynaklar (₺)</label>
-                <input type="number" id="oranOzkaynak" placeholder="Örn: 900000">
+                <label for="oranToplamYK">Toplam Yabancı Kaynaklar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranToplamYK" placeholder="Örn: 600.000">
               </div>
             </div>
             <div class="input-row-2">
               <div>
-                <label>Net Satışlar (₺)</label>
-                <input type="number" id="oranNetSatis" placeholder="Örn: 2000000">
+                <label for="oranToplamVarlik">Toplam Varlıklar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranToplamVarlik" placeholder="Örn: 1.500.000">
               </div>
               <div>
-                <label>Net Kar (Dönem Karı) (₺)</label>
-                <input type="number" id="oranNetKar" placeholder="Örn: 150000">
+                <label for="oranOzkaynak">Özkaynaklar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranOzkaynak" placeholder="Örn: 900.000">
+              </div>
+            </div>
+            <div class="input-row-2">
+              <div>
+                <label for="oranNetSatis">Net Satışlar (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranNetSatis" placeholder="Örn: 2.000.000">
+              </div>
+              <div>
+                <label for="oranNetKar">Net Kar (Dönem Karı) (₺)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="para" id="oranNetKar" placeholder="Örn: 150.000">
               </div>
             </div>
             <div class="btn-row">
@@ -633,27 +634,25 @@
           <div id="gecikme" class="tab-content">
             <h2 class="card-title">Gecikme Zammı Hesaplama</h2>
             <p class="card-description">Vadesinde ödenmeyen vergi/SGK borçları için gecikme zammı tutarı</p>
-            <label>Borç Tutarı (₺)</label>
-            <input type="number" id="gecikmeTutar" placeholder="Örn: 50000">
+            <label for="gecikmeTutar">Borç Tutarı (₺)</label>
+            <input type="text" inputmode="decimal" autocomplete="off" class="para" id="gecikmeTutar" placeholder="Örn: 50.000">
             <div class="input-row-2">
               <div>
-                <label>Vade Tarihi</label>
+                <label for="gecikmeVadeTarihi">Vade Tarihi</label>
                 <input type="date" id="gecikmeVadeTarihi">
               </div>
               <div>
-                <label>Ödeme Tarihi</label>
+                <label for="gecikmeOdemeTarihi">Ödeme Tarihi</label>
                 <input type="date" id="gecikmeOdemeTarihi">
               </div>
             </div>
-            <label>Aylık Gecikme Zammı Oranı (%)</label>
-            <input type="number" id="gecikmeOran" step="0.01" placeholder="Güncel oranı giriniz, örn: 3,5">
+            <label for="gecikmeOran">Aylık Oran (%) – boş bırakın, resmî oranlar otomatik uygulansın</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="gecikmeOran" placeholder="Otomatik (27.11.2026'dan itibaren %3,2)">
             <div class="info-box">
-              <strong>Not:</strong> Gecikme zammı oranı Hazine ve Maliye Bakanlığı tarafından zaman zaman
-              güncellenir; hesaplamadan önce güncel oranı teyit ediniz. 6183 sayılı Kanun gereği ay kesirleri
-              tam ay sayılır; bu araç ay hesabını 30 günlük dönemler üzerinden <strong>yaklaşık</strong> olarak
-              yapar (örn. 32 gün gecikme 2 ay olarak hesaba katılır). Takvim ayı bazlı kesin hesap için
-              vergi dairenizle teyitleşmenizi öneririz.
-            </div>
+              <strong>Nasıl hesaplanır?</strong> 6183 sayılı Kanun m.51'e göre vadeden itibaren her tam ay için aylık oran,
+            ay kesirleri için ise günlük oran (aylık oran ÷ 30) uygulanır. Oran değiştiyse her dönem kendi oranıyla hesaplanır.
+            Kesin tutar için vergi dairenizle veya SGK ile teyitleşin.
+          </div>
             <div class="btn-row">
               <button class="btn-calc" onclick="hesaplaGecikmeZammi()"><i class="fas fa-calculator"></i> Hesapla</button>
               <button class="btn-clear" onclick="temizleTab('gecikme')" title="Temizle"><i class="fas fa-eraser"></i></button>
@@ -664,20 +663,20 @@
           <div id="reeskont" class="tab-content">
             <h2 class="card-title">Reeskont (Senet İskontosu) Hesaplama</h2>
             <p class="card-description">Vadeli senet/çek alacaklarında iç iskonto yöntemiyle reeskont tutarı</p>
-            <label>Senedin Nominal Değeri (₺)</label>
-            <input type="number" id="reeskontNominal" placeholder="Örn: 100000">
+            <label for="reeskontNominal">Senedin Nominal Değeri (₺)</label>
+            <input type="text" inputmode="decimal" autocomplete="off" class="para" id="reeskontNominal" placeholder="Örn: 100.000">
             <div class="input-row-2">
               <div>
-                <label>Değerleme (İşlem) Tarihi</label>
+                <label for="reeskontDegerlemeTarihi">Değerleme (İşlem) Tarihi</label>
                 <input type="date" id="reeskontDegerlemeTarihi">
               </div>
               <div>
-                <label>Vade Tarihi</label>
+                <label for="reeskontVadeTarihi">Vade Tarihi</label>
                 <input type="date" id="reeskontVadeTarihi">
               </div>
             </div>
-            <label>Reeskont Faiz Oranı (Yıllık %)</label>
-            <input type="number" id="reeskontOran" step="0.01" placeholder="Örn: 45">
+            <label for="reeskontOran">Reeskont Faiz Oranı (Yıllık %)</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="reeskontOran" placeholder="Örn: 45">
             <div class="info-box">
               <strong>Not:</strong> Hesaplama, VUK'ta öngörülen iç iskonto formülüyle yapılır:
               <strong>İskonto = (Nominal × Gün × Oran) / (36000 + Gün × Oran)</strong>.
@@ -779,6 +778,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
+  <script src="hesap-ortak.js?v=202612"></script>
   <script>
     // Tab yönetimi
     document.querySelectorAll('.tab-btn').forEach(button => {
@@ -790,9 +790,6 @@
         document.getElementById(tabId).classList.add('active');
       });
     });
-    function fNum(n) {
-      return parseFloat(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
-    }
     function fPct(n) {
       return parseFloat(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
     }
@@ -802,20 +799,6 @@
       tab.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
       tab.querySelectorAll('.result').forEach(r => { r.innerHTML = ''; r.classList.remove('show'); });
     }
-    function kopyalaSonuc(id) {
-      const el = document.getElementById(id);
-      if (!el || !el.textContent.trim()) return;
-      navigator.clipboard.writeText(el.innerText).then(() => alert('Sonuç kopyalandı!'));
-    }
-    function gosterSonuc(id, baslik, icerik) {
-      document.getElementById(id).innerHTML = `
-        <h3>${baslik}</h3>
-        ${icerik}
-        <button class="btn-copy" onclick="kopyalaSonuc('${id}')">
-          <i class="fas fa-copy"></i> Sonucu Kopyala
-        </button>`;
-      document.getElementById(id).classList.add('show');
-    }
     function gunFarki(t1, t2) {
       const d1 = new Date(t1), d2 = new Date(t2);
       return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
@@ -823,9 +806,9 @@
     // AMORTİSMAN
     function hesaplaAmortisman() {
       const yontem = document.getElementById('amortYontem').value;
-      const bedel = parseFloat(document.getElementById('amortBedel').value);
+      const bedel = sayi('amortBedel');
       const omur = parseInt(document.getElementById('amortOmur').value);
-      if (!bedel || !omur || omur < 1) { alert('Lütfen varlık bedeli ve faydalı ömrü giriniz.'); return; }
+      if (!bedel || !omur || omur < 1) return hata(!bedel ? 'amortBedel' : 'amortOmur', !bedel ? 'Varlık bedelini yazın, örneğin 500.000' : 'Faydalı ömrü yıl olarak yazın, örneğin 5');
       const normalOran = 1 / omur;
       let birikmis = 0;
       let satirlar = '';
@@ -837,7 +820,7 @@
           satirlar += `<tr><td>${yil}. Yıl</td><td>${fNum(yillikTutar)}</td><td>${fNum(birikmis)}</td><td>${fNum(netDeger < 0.5 ? 0 : netDeger)}</td></tr>`;
         }
       } else {
-        const azalanOran = Math.min(normalOran * 2, 1);
+        const azalanOran = Math.min(normalOran * 2, 0.5); // VUK mük. 315: en fazla %50
         let kalan = bedel;
         for (let yil = 1; yil <= omur; yil++) {
           let tutar = kalan * azalanOran;
@@ -858,15 +841,15 @@
     }
     // FİNANSAL ORAN
     function hesaplaFinansalOran() {
-      const dv = parseFloat(document.getElementById('oranDonenVarlik').value) || 0;
-      const stok = parseFloat(document.getElementById('oranStok').value) || 0;
-      const kvyk = parseFloat(document.getElementById('oranKVYK').value) || 0;
-      const toplamYK = parseFloat(document.getElementById('oranToplamYK').value) || 0;
-      const toplamVarlik = parseFloat(document.getElementById('oranToplamVarlik').value) || 0;
-      const ozkaynak = parseFloat(document.getElementById('oranOzkaynak').value) || 0;
-      const netSatis = parseFloat(document.getElementById('oranNetSatis').value) || 0;
-      const netKar = parseFloat(document.getElementById('oranNetKar').value) || 0;
-      if (!kvyk || !toplamVarlik || !ozkaynak) { alert('Lütfen en azından KVYK, Toplam Varlıklar ve Özkaynak alanlarını doldurun.'); return; }
+      const dv = sayi('oranDonenVarlik') || 0;
+      const stok = sayi('oranStok') || 0;
+      const kvyk = sayi('oranKVYK') || 0;
+      const toplamYK = sayi('oranToplamYK') || 0;
+      const toplamVarlik = sayi('oranToplamVarlik') || 0;
+      const ozkaynak = sayi('oranOzkaynak') || 0;
+      const netSatis = sayi('oranNetSatis') || 0;
+      const netKar = sayi('oranNetKar') || 0;
+      if (!kvyk || !toplamVarlik || !ozkaynak) return hata(!kvyk ? 'oranKVYK' : !toplamVarlik ? 'oranToplamVarlik' : 'oranOzkaynak', 'Oranların hesaplanması için bu alan gerekli');
       const cariOran = dv / kvyk;
       const asitTest = (dv - stok) / kvyk;
       const kaldirac = toplamYK / toplamVarlik;
@@ -886,31 +869,49 @@
     }
     // GECİKME ZAMMI
     function hesaplaGecikmeZammi() {
-      const tutar = parseFloat(document.getElementById('gecikmeTutar').value);
-      const vade = document.getElementById('gecikmeVadeTarihi').value;
-      const odeme = document.getElementById('gecikmeOdemeTarihi').value;
-      const oran = parseFloat(document.getElementById('gecikmeOran').value);
-      if (!tutar || !vade || !odeme || !oran) { alert('Lütfen tüm alanları doldurun.'); return; }
+      const tutar = sayi('gecikmeTutar');
+      const vade = document.getElementById('gecikmeVadeTarihi').value, odeme = document.getElementById('gecikmeOdemeTarihi').value;
+      const elle = sayi('gecikmeOran');
+      if (!(tutar > 0)) return hata('gecikmeTutar', 'Borç tutarını yazın, örneğin 50.000');
+      if (!vade) return hata('gecikmeVadeTarihi', 'Borcun son ödeme (vade) tarihini seçin');
+      if (!odeme) return hata('gecikmeOdemeTarihi', 'Ödeyeceğiniz tarihi seçin');
       const gun = gunFarki(vade, odeme);
-      if (gun <= 0) { alert('Ödeme tarihi vade tarihinden sonra olmalıdır.'); return; }
-      const ayTamKesir = Math.ceil(gun / 30);
-      const gecikmeZammi = tutar * (oran / 100) * ayTamKesir;
-      const satirlar = `
-        <div class="result-row"><span>Gecikme Süresi</span><span>${gun} gün (${ayTamKesir} ay olarak hesaplanır)</span></div>
-        <div class="result-row"><span>Asıl Borç</span><span>${fNum(tutar)}</span></div>
-        <div class="result-row"><span class="text-red">Gecikme Zammı</span><span class="text-red">${fNum(gecikmeZammi)}</span></div>
-        <div class="result-row text-lg"><span class="text-green">Toplam Ödenecek Tutar</span><span class="text-green">${fNum(tutar + gecikmeZammi)}</span></div>`;
-      gosterSonuc('gecikmeSonuc', 'Gecikme Zammı Sonucu', satirlar);
+      if (gun <= 0) return hata('gecikmeOdemeTarihi', 'Ödeme tarihi vade tarihinden sonra olmalı');
+      const ilk = VERGI.gecikmeZammi[0][0];
+      if (!(elle > 0) && vade < ilk) return hata('gecikmeOran', '21.07.2022 öncesi vadeler için oranı elle yazın');
+      // Dönemlere böl: her oran dönemi kendi içinde tam ay + kalan gün
+      const donem = [];
+      if (elle > 0) donem.push({ bas: vade, bit: odeme, oran: elle });
+      else VERGI.gecikmeZammi.forEach((g, i, d) => {
+        const son = d[i + 1] ? d[i + 1][0] : '9999-12-31', bas = vade > g[0] ? vade : g[0], bit = odeme < son ? odeme : son;
+        if (bas < bit) donem.push({ bas, bit, oran: g[1] });
+      });
+      const ayEkle = (t, n) => { const [y, a, g] = t.split('-').map(Number), s = new Date(Date.UTC(y, a - 1 + n + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, a - 1 + n, Math.min(g, s))).toISOString().slice(0, 10); };
+      const tr = t => t.split('-').reverse().join('.');
+      let zam = 0, h = '';
+      donem.forEach(d => {
+        let ay = 0; while (ayEkle(d.bas, ay + 1) <= d.bit) ay++;
+        const kalan = gunFarki(ayEkle(d.bas, ay), d.bit), z = tutar * d.oran / 100 * (ay + kalan / 30);
+        zam += z;
+        h += `<div class="result-row"><span>${tr(d.bas)} – ${tr(d.bit)}: ${ay ? ay + ' ay ' : ''}${kalan ? kalan + ' gün' : ''} × %${d.oran.toLocaleString('tr-TR')}</span><span>${fNum(z)}</span></div>`;
+      });
+      gosterSonuc('gecikmeSonuc', 'Gecikme Zammı Sonucu', `
+        <div class="result-row"><span>Asıl borç (${gun} gün gecikme)</span><span>${fNum(tutar)}</span></div>${h}
+        <div class="result-row"><span class="text-red">Toplam gecikme zammı</span><span class="text-red">${fNum(zam)}</span></div>
+        <div class="result-row text-lg"><span class="text-green">Toplam Ödenecek Tutar</span><span class="text-green">${fNum(tutar + zam)}</span></div>`);
     }
     // REESKONT
     function hesaplaReeskont() {
-      const nominal = parseFloat(document.getElementById('reeskontNominal').value);
+      const nominal = sayi('reeskontNominal');
       const degerleme = document.getElementById('reeskontDegerlemeTarihi').value;
       const vade = document.getElementById('reeskontVadeTarihi').value;
-      const oran = parseFloat(document.getElementById('reeskontOran').value);
-      if (!nominal || !degerleme || !vade || !oran) { alert('Lütfen tüm alanları doldurun.'); return; }
+      const oran = sayi('reeskontOran');
+      if (!(nominal > 0)) return hata('reeskontNominal', 'Senet tutarını yazın, örneğin 100.000');
+      if (!degerleme) return hata('reeskontDegerlemeTarihi', 'Değerleme tarihini seçin');
+      if (!vade) return hata('reeskontVadeTarihi', 'Senedin vade tarihini seçin');
+      if (!(oran > 0)) return hata('reeskontOran', 'Yıllık faiz oranını yazın');
       const gun = gunFarki(degerleme, vade);
-      if (gun <= 0) { alert('Vade tarihi, değerleme tarihinden sonra olmalıdır.'); return; }
+      if (gun <= 0) return hata('reeskontVadeTarihi', 'Vade tarihi, değerleme tarihinden sonra olmalıdır.');
       const iskonto = (nominal * gun * oran) / (36000 + (gun * oran));
       const bugunkuDeger = nominal - iskonto;
       const satirlar = `

@@ -290,6 +290,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -335,21 +336,24 @@
     <div class="container calc-grid">
       <div class="reveal">
         <div class="calc-card">
-          <div id="isci" class="tab-content" style="display:block;">
+          <div id="isci" data-yil class="tab-content" style="display:block;">
             <h2 class="card-title">Kıdem ve İhbar Tazminatı Hesaplama</h2>
             <p class="card-description">Çalışma süreniz ve son brüt maaşınıza göre işçi haklarınızı hesaplayın</p>
-            <label>Hesaplama Türü</label>
+            <label for="isciTuru">Hesaplama Türü</label>
             <select id="isciTuru" onchange="toggleIsciInput()">
               <option value="kidem">Kıdem Tazminatı</option>
               <option value="ihbar">İhbar Tazminatı</option>
               <option value="birlikte">Kıdem + İhbar Birlikte</option>
             </select>
-            <label>Son Brüt Maaş (₺)</label>
-            <input type="number" id="isciBrutMaas" placeholder="Örn: 50000">
-            <label>Çalışma Süresi (Yıl)</label>
-            <input type="number" id="calismaSuresiYil" placeholder="Yıl" step="1" min="0">
-            <label>Çalışma Süresi (Ay)</label>
-            <input type="number" id="calismaSuresiAy" placeholder="Ay" step="1" min="0" max="11">
+            <label for="isciBrutMaas">Son Brüt Maaş (₺)</label>
+            <input type="text" inputmode="decimal" autocomplete="off" class="para" id="isciBrutMaas" placeholder="Örn: 50.000">
+            <p class="arac-not" style="margin:-8px 0 16px;">Düzenli ödenen yol, yemek, ikramiye gibi haklar varsa brüt tutarın içine ekleyin.</p>
+          <label for="kidemDonem">İşten Çıkış Dönemi</label>
+          <select id="kidemDonem"></select>
+          <label for="calismaSuresiYil">Çalışma Süresi (Yıl)</label>
+            <input type="number" inputmode="numeric" id="calismaSuresiYil" placeholder="Yıl" step="1" min="0">
+            <label for="calismaSuresiAy">Çalışma Süresi (Ay)</label>
+            <input type="number" inputmode="numeric" id="calismaSuresiAy" placeholder="Ay" step="1" min="0" max="11">
             <div id="ihbarInfo" class="info-box" style="display:none;">
               İhbar süresi: 0–6 ay → 2 hafta, 6–18 ay → 4 hafta, 18–36 ay → 6 hafta, 36+ ay → 8 hafta ücreti.
               İhbar tazminatı gelir vergisi ve damga vergisine tabidir; kıdem tazminatı ise yalnızca damga vergisi keser.
@@ -442,6 +446,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
+  <script src="hesap-ortak.js?v=202612"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
@@ -465,16 +470,6 @@
       const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
     } else { reveals.forEach(el => el.classList.add('visible')); }
-    function fNum(n) { return parseFloat(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; }
-    function kopyalaSonuc(id) {
-      const el = document.getElementById(id);
-      if (!el || !el.textContent.trim()) return;
-      navigator.clipboard.writeText(el.innerText).then(() => alert('Sonuç kopyalandı!'));
-    }
-    function gosterSonuc(id, baslik, satirlar) {
-      document.getElementById(id).innerHTML = `<h3>${baslik}</h3>${satirlar}<button class="btn-copy" onclick="kopyalaSonuc('${id}')"><i class="fas fa-copy"></i> Sonucu Kopyala</button>`;
-      document.getElementById(id).classList.add('show');
-    }
   </script>
   <script>
 
@@ -489,21 +484,15 @@
       tab.querySelectorAll('.result').forEach(r => { r.innerHTML = ''; r.classList.remove('show'); });
       toggleIsciInput();
     }
-    function kademeliGelirVergisi(m) {
-      if (m <= 0) return 0;
-      if (m <= 110000) return m * 0.15;
-      if (m <= 230000) return 16500 + (m - 110000) * 0.20;
-      if (m <= 580000) return 40500 + (m - 230000) * 0.27;
-      if (m <= 3000000) return 135000 + (m - 580000) * 0.35;
-      return 982000 + (m - 3000000) * 0.40;
-    }
+    document.getElementById('kidemDonem').innerHTML = VERGI.kidemTavan.map((k, i) => `<option value="${i}">${k.ad} (tavan ${fNum(k.tutar)})</option>`).join('');
     function hesaplaKidemTutari(brut, yil, ay) {
       const toplamYil = yil + ay / 12;
-      const tavan = 55000;
+      const tavan = VERGI.kidemTavan[document.getElementById('kidemDonem').value].tutar;
+      if (toplamYil < 1) return { hakYok: true, tavan, brutKidem: 0, damga: 0, netKidem: 0 };
       const esasMaas = Math.min(brut, tavan);
       const brutKidem = esasMaas * toplamYil;
       const damga = brutKidem * 0.00759;
-      return { brutKidem, damga, netKidem: brutKidem - damga };
+      return { tavan, tavanAsti: brut > tavan, brutKidem, damga, netKidem: brutKidem - damga };
     }
     function hesaplaIhbarTutari(brut, toplamAy) {
       let ihbarHafta = 2;
@@ -511,24 +500,27 @@
       else if (toplamAy >= 18) ihbarHafta = 6;
       else if (toplamAy >= 6) ihbarHafta = 4;
       const brutIhbar = (brut / 30) * (ihbarHafta * 7);
-      const gelirVergisi = kademeliGelirVergisi(brutIhbar);
+      const gelirVergisi = vergiHesapla(brutIhbar, VERGI.tarifeUcret);
       const damga = brutIhbar * 0.00759;
       return { ihbarHafta, brutIhbar, gelirVergisi, damga, netIhbar: brutIhbar - gelirVergisi - damga };
     }
     function hesaplaIsci() {
       const tur = document.getElementById('isciTuru').value;
-      const brut = parseFloat(document.getElementById('isciBrutMaas').value);
+      const brut = sayi('isciBrutMaas');
       const yil = parseInt(document.getElementById('calismaSuresiYil').value) || 0;
       const ay = parseInt(document.getElementById('calismaSuresiAy').value) || 0;
-      if (!brut) return alert('Lütfen brüt maaş giriniz.');
+      if (!(brut > 0)) return hata('isciBrutMaas', 'Son brüt maaşı yazın, örneğin 50.000');
       const toplamAy = yil * 12 + ay;
+      if (toplamAy <= 0) return hata('calismaSuresiYil', 'Çalışma süresini yıl veya ay olarak yazın');
+      const kidemNot = k => k.hakYok ? '<p class="arac-not"><strong>Kıdem tazminatı hakkı doğmamış:</strong> aynı işverende en az 1 tam yıl çalışmış olmak gerekir.</p>'
+        : k.tavanAsti ? `<p class="arac-not">Brüt maaş kıdem tazminatı tavanını aştığı için hesap ${fNum(k.tavan)} üzerinden yapıldı.</p>` : '';
       if (tur === 'kidem') {
         const k = hesaplaKidemTutari(brut, yil, ay);
         gosterSonuc('isciSonuc', 'Kıdem Tazminatı', `
           <div class="result-row"><span>Çalışma Süresi</span><span>${yil} yıl ${ay} ay</span></div>
           <div class="result-row"><span>Kıdem Tazminatı (Brüt)</span><span>${fNum(k.brutKidem)}</span></div>
           <div class="result-row"><span class="text-red">Damga Vergisi (%0,759)</span><span class="text-red">-${fNum(k.damga)}</span></div>
-          <div class="result-row"><span class="text-green text-lg">Net Kıdem Tazminatı</span><span class="text-green text-lg">${fNum(k.netKidem)}</span></div>`);
+          <div class="result-row"><span class="text-green text-lg">Net Kıdem Tazminatı</span><span class="text-green text-lg">${fNum(k.netKidem)}</span></div>${kidemNot(k)}`);
       } else if (tur === 'ihbar') {
         const i = hesaplaIhbarTutari(brut, toplamAy);
         gosterSonuc('isciSonuc', 'İhbar Tazminatı', `
@@ -547,7 +539,7 @@
           <div class="result-row"><span>Çalışma Süresi</span><span>${yil} yıl ${ay} ay</span></div>
           <div class="result-row"><span>Kıdem Tazminatı (Net)</span><span>${fNum(k.netKidem)}</span></div>
           <div class="result-row"><span>İhbar Tazminatı (Net)</span><span>${fNum(i.netIhbar)}</span></div>
-          <div class="result-row"><span class="text-green text-lg">Toplam Net Tazminat</span><span class="text-green text-lg">${fNum(toplamNet)}</span></div>`);
+          <div class="result-row"><span class="text-green text-lg">Toplam Net Tazminat</span><span class="text-green text-lg">${fNum(toplamNet)}</span></div>${kidemNot(k)}`);
       }
     }
   </script>

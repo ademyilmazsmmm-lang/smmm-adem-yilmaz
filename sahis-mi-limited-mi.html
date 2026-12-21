@@ -343,6 +343,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
 </head>
 <body>
 
@@ -468,6 +469,60 @@
       Güncel oran ve haddler için <a href="https://smmmyilmaz.com/2026-hadler.html" style="color:var(--navy-800);font-weight:700;">2026 Hadler ve Oranlar</a>
       sayfamıza bakabilir, kendi ciro/kâr projeksiyonunuza göre kişiye özel hesaplama için bizimle iletişime geçebilirsiniz.
     </div>
+  </section>
+
+  <section id="karsilastir" class="card">
+    <style>
+      .kars-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:18px 0;}
+      .kars-form label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;color:#0f1e35;}
+      .kars-form input[type=text],.kars-form select{width:100%;min-height:50px;padding:12px 14px;border:1px solid #c5cedb;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#1b2a3b;}
+      .kars-form input:focus-visible,.kars-form select:focus-visible,.kars-hizli button:focus-visible{outline:3px solid #d4af5a;outline-offset:2px;}
+      .kars-tam{grid-column:1/-1;}
+      .kars-hizli{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+      .kars-hizli button{min-height:44px;padding:8px 14px;border:1px solid #c5cedb;border-radius:22px;background:#f4f6fb;font:inherit;font-size:.9rem;color:#1a3052;cursor:pointer;}
+      .kars-form input[type=range]{width:100%;height:44px;accent-color:#b8943f;}
+      .kars-onay{display:flex !important;gap:10px;align-items:center;min-height:44px;cursor:pointer;}
+      .kars-onay input{width:22px;height:22px;accent-color:#b8943f;flex:none;}
+      .kars-ozet{background:#0f1e35;color:#fff;border-radius:14px;padding:20px 22px;line-height:1.55;}
+      .kars-ozet strong{color:#f0dfa8;}
+      .kars-ozet b{display:block;font-size:1.3rem;line-height:1.35;margin-bottom:4px;color:#fff;}
+      .kars-tablo{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums;font-size:.95rem;}
+      .kars-tablo th,.kars-tablo td{padding:11px 8px;border-bottom:1px solid #dfe5ee;text-align:right;}
+      .kars-tablo th:first-child,.kars-tablo td:first-child{text-align:left;}
+      .kars-tablo tr.son td{font-weight:700;border-bottom:none;background:#f7f2e3;}
+      .kars-not{font-size:.86rem;color:#5c7086;margin-top:14px;line-height:1.6;}
+      @media(max-width:600px){.kars-form{grid-template-columns:1fr;}.kars-tablo{font-size:.86rem;}.kars-tablo th,.kars-tablo td{padding:10px 4px;}}
+    </style>
+    <h2>Kendi Kazancınızla Karşılaştırın</h2>
+    <p>Yıllık kârınızı yazın; 2026 oranlarıyla iki şirket türünde ne kadar vergi çıktığını ve size ne kaldığını yan yana görün.</p>
+    <div class="kars-form">
+      <div class="kars-tam">
+        <label for="ksKar">Yıllık kârınız (gelir − giderler, KDV hariç) ₺</label>
+        <input type="text" inputmode="decimal" autocomplete="off" class="para" id="ksKar" value="1.000.000">
+        <div class="kars-hizli" role="group" aria-label="Hazır tutarlar">
+          <button type="button" data-kar="300000">300 bin</button><button type="button" data-kar="600000">600 bin</button><button type="button" data-kar="1000000">1 milyon</button><button type="button" data-kar="3000000">3 milyon</button><button type="button" data-kar="10000000">10 milyon</button>
+        </div>
+      </div>
+      <div>
+        <label for="ksBagkur">Bağ-Kur durumunuz</label>
+        <select id="ksBagkur">
+          <option value="indirimli">Bağ-Kur'lu, primini düzenli ödeyen</option>
+          <option value="tam">Bağ-Kur'lu, indirimsiz</option>
+          <option value="yok">Başka yerde sigortalı çalışıyorum (SSK)</option>
+        </select>
+      </div>
+      <div>
+        <label for="ksMasraf">Limited'in yıllık ek masrafı ₺ (isteğe bağlı)</label>
+        <input type="text" inputmode="decimal" autocomplete="off" class="para" id="ksMasraf" placeholder="Boş bırakabilirsiniz">
+      </div>
+      <div class="kars-tam">
+        <label for="ksCek">Limited'de kârın ne kadarını kendinize çekeceksiniz? <output id="ksCekYaz" for="ksCek">%100</output></label>
+        <input type="range" id="ksCek" min="0" max="100" step="10" value="100">
+      </div>
+      <label class="kars-onay kars-tam" for="ksGenc"><input type="checkbox" id="ksGenc"> Genç girişimci istisnasından yararlanacağım (18-29 yaş, ilk işyeri; yalnızca şahısta geçerli)</label>
+    </div>
+    <div id="ksSonuc" aria-live="polite"></div>
+    <p class="kars-not"><strong>Hesapta neler var?</strong> Şahıs: gelir vergisi tarifesi, Bağ-Kur primi gider yazılır. Limited: %25 kurumlar vergisi, çekilen kâr için %15 stopaj; kâr payının yarısı 400.000 TL'yi aşarsa yıllık beyan ve stopaj mahsubu. Tek ortak ve asgari Bağ-Kur primi varsayılır; huzur hakkı, yedek akçe, geçmiş yıl zararı ve özel indirimler dahil değildir. Tahminidir; karar vermeden önce mali müşavirinize danışın.</p>
   </section>
 
   <section id="maliyet" class="card">
@@ -700,5 +755,52 @@
   }
 </script>
 
+<script src="hesap-ortak.js?v=202612"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function sahis(kar, prim, genc) {
+    var matrah = Math.max(0, kar - prim - (genc ? VERGI.gencIstisna : 0)), v = vergiHesapla(matrah, VERGI.tarifeDiger);
+    return { vergi: v, prim: prim, cep: kar - prim - v, kalan: 0, yuk: v };
+  }
+  function limited(kar, prim, oran, masraf) {
+    var k = Math.max(0, kar - masraf), kv = k * VERGI.kvGenel, net = k - kv, cekilen = net * oran;
+    var stopaj = cekilen * VERGI.karPayiStopaj, yari = cekilen / 2;
+    // Kâr payının yarısı istisna; kalan yarı sınırı aşarsa beyan edilir, stopajın tamamı mahsup edilir
+    var kisi = yari > VERGI.karPayiBeyan ? vergiHesapla(yari, VERGI.tarifeDiger) : stopaj;
+    return { kv: kv, kisi: kisi, beyan: yari > VERGI.karPayiBeyan, prim: prim, cep: cekilen - kisi - prim, kalan: net - cekilen, yuk: kv + kisi + Math.min(masraf, kar) };
+  }
+  function yaz() {
+    var kar = sayi('ksKar'), oran = +$('ksCek').value / 100, masraf = sayi('ksMasraf') || 0, genc = $('ksGenc').checked;
+    var prim = VERGI.asgariBrut * VERGI.bagkur[$('ksBagkur').value] * 12;
+    $('ksCekYaz').textContent = '%' + $('ksCek').value;
+    if (!(kar > 0)) { $('ksSonuc').innerHTML = '<p class="kars-not">Karşılaştırma için yıllık kârınızı yazın.</p>'; return; }
+    var s = sahis(kar, prim, genc), l = limited(kar, prim, oran, masraf), fark = Math.abs(s.yuk - l.yuk), sahisIyi = s.yuk <= l.yuk;
+    var tl = function (n) { return (Math.round(n) || 0).toLocaleString('tr-TR') + ' ₺'; };
+    // Vergi yükünün eşitlendiği kâr seviyesi (50 milyon TL'ye kadar)
+    var esik = null;
+    for (var k = 50000; k <= 50000000; k += k < 5000000 ? 10000 : 100000)
+      if (limited(k, prim, oran, masraf).yuk < sahis(k, prim, genc).yuk) { esik = k; break; }
+    var esikYazi = esik === null ? 'Bu seçimlerle limited şirket, 50 milyon TL kâra kadar vergi yönünden öne geçmiyor.'
+      : 'Bu seçimlerle limited şirket, yıllık yaklaşık <strong>' + tl(esik) + '</strong> kârdan sonra daha az vergi çıkarıyor.';
+    var sat = function (ad, a, b, c) { return '<tr' + (c ? ' class="' + c + '"' : '') + '><td>' + ad + '</td><td>' + a + '</td><td>' + b + '</td></tr>'; };
+    $('ksSonuc').innerHTML = '<div class="kars-ozet"><b>' + (fark < 1000 ? 'Vergi yükü neredeyse aynı' : (sahisIyi ? 'Şahıs şirketinde' : 'Limited şirkette') + ' yılda ' + tl(fark) + ' daha az ' + (masraf ? 'vergi ve masraf' : 'vergi')) + '</b>' + esikYazi + '</div>'
+      + '<table class="kars-tablo"><thead><tr><th scope="col">Yıllık</th><th scope="col">Şahıs</th><th scope="col">Limited</th></tr></thead><tbody>'
+      + sat('Gelir / kurumlar vergisi', tl(s.vergi), tl(l.kv))
+      + sat('Kâr payı vergisi' + (l.beyan ? ' (beyan sonrası)' : ''), '–', tl(l.kisi))
+      + (masraf ? sat('Ek masraf', '–', tl(masraf)) : '')
+      + (prim ? sat('Bağ-Kur primi', tl(s.prim), tl(l.prim)) : '')
+      + (l.kalan >= 1 ? sat('Şirkette kalan para', '–', tl(l.kalan)) : '')
+      + sat('Cebinize kalan', tl(s.cep), tl(l.cep), 'son') + '</tbody></table>'
+      + (l.cep < 0 ? '<p class="kars-not">Limited sütununun eksi olması, çekilen kârın Bağ-Kur primini karşılamadığı anlamına gelir.</p>' : '');
+  }
+  document.querySelectorAll('#karsilastir [data-kar]').forEach(function (b) {
+    b.addEventListener('click', function () { $('ksKar').value = Number(b.dataset.kar).toLocaleString('tr-TR'); yaz(); });
+  });
+  $('karsilastir').addEventListener('input', function (e) { if (e.target.classList.contains('para')) binlik(e.target); yaz(); });
+  $('karsilastir').addEventListener('change', yaz);
+  yaz();
+})();
+</script>
 </body>
 </html>
