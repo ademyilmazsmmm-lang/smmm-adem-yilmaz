@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2026-12-21-344";
+const SURUM = "2026-12-22-345";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -768,16 +768,6 @@ async function api(req, res, yol) {
 
   if (yol === "/api/kur" && req.method === "GET") { const q = new URL(req.url, "http://x").searchParams; try { return cevap(res, 200, await tcmbKur(String(q.get("para") || ""), String(q.get("tarih") || ""))); } catch (e) { return cevap(res, 502, { hata: e.message }); } }
   if (yol === "/api/kira-orani" && req.method === "GET") return cevap(res, 200, { oran: await kiraOrani() });
-  /* Tüm firmalar görünümü (ofis: hepsi, çalışan: atandıkları): son sorgulardan kalan özetler; GİB/SGK'ya istek gitmez */
-  if (yol === "/api/firmalar-durum" && req.method === "GET") {
-    personelOlur(o); const l = [];
-    for (const id of depo.mukellefIdleri(o)) {
-      const v = depo.mukellef(o, id).veri, s = v.son || {}, sinir = Date.now() - TASLAK_SAKLA, para = (x) => (x && Number.isFinite(Number(x.toplam)) ? { toplam: Number(x.toplam), zaman: x.zaman || "" } : null);
-      l.push({ id, vergi: para(s.vdBorc), sgk: para(s.sgkBorc), sgkVar: !!(v.sgk && v.sgk.kullanici), teb: s.tebligat ? { okunmadi: s.tebligat.okunmadi || 0, onemli: s.tebligat.onemli || 0, zaman: s.tebligat.zaman || "" } : null,
-        talep: (v.talepler || []).filter((t) => t.durum === "Bekliyor").length, taslak: Object.values(v.taslaklar || {}).filter((t) => new Date(t.zaman).getTime() > sinir).length });
-    }
-    return cevap(res, 200, { firmalar: l });
-  }
   if (yol === "/api/ozet" && req.method === "GET") {
     const mid = o.rol === "mukellef" ? o.mid : new URL(req.url, "http://x").searchParams.get("mid") || "";
     let bekleyenToplam = null, hesapTalep = 0; if (o.rol === "ofis") { htTemizle(); hesapTalep = hesapTalepleri.length; } if (!mGibi(o)) { bekleyenToplam = hesapTalep; for (const id of depo.mukellefIdleri(o)) bekleyenToplam += (depo.mukellef(o, id).veri.talepler || []).filter((t) => t.durum === "Bekliyor").length; }

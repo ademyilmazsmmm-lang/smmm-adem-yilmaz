@@ -135,23 +135,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .a2-tar .gun{font-weight:700;font-size:.74rem;white-space:nowrap;color:var(--muted);background:var(--bg);padding:3px 9px;border-radius:99px}
 .a2-tar.yakin .gun{color:var(--danger);background:var(--danger-soft)}.a2-tar.orta .gun{color:var(--warn);background:var(--warn-soft)}
 .a2 details.a2-not summary{cursor:pointer;color:var(--muted);font-size:.78rem;list-style:none}.a2 details.a2-not p{font-size:.76rem;color:var(--muted);margin:6px 0 0}
-/* Tüm firmalar görünümü */
-.fd-ust{display:flex;gap:8px;align-items:center}.fd-ust .seg{display:flex;flex:1;min-width:0;max-width:520px}.fd-ust>.k{margin-left:auto}.fd-ust .seg .chip{flex:1;justify-content:center;min-height:40px}
-.fd-kutu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fd-kutu button{font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-height:74px;display:grid;align-content:space-between;gap:4px}
-.fd-kutu button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
-.fd-kutu b{font-size:1.4rem;line-height:1.1;font-variant-numeric:tabular-nums}.fd-kutu span{font-size:.78rem;color:var(--muted);font-weight:550;line-height:1.25}
-.fd-kutu .kotu b{color:var(--danger)}.fd-kutu .uyari b{color:var(--warn)}.fd-kutu .sifir b{color:var(--muted)}
-.fd-liste{display:grid}
-.fd-sat{font:inherit;text-align:left;cursor:pointer;background:none;color:var(--fg);border:0;border-top:1px solid var(--line);padding:11px 2px;min-height:58px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
-.fd-sat:first-child{border-top:0}.fd-sat:hover{background:var(--surface2)}
-.fd-sat strong{font-size:.95rem;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd-sat>small{font-size:.76rem;color:var(--muted);text-align:right;white-space:nowrap}
-.fd-et{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}.fd-et i{font-style:normal;font-size:.76rem;font-weight:650;border-radius:99px;padding:2px 9px;background:var(--bg);color:var(--muted);font-variant-numeric:tabular-nums}
-.fd-et .kotu{color:var(--danger);background:var(--danger-soft)}.fd-et .uyari{color:var(--warn);background:var(--warn-soft)}.fd-et .iyi{color:var(--accent);background:var(--accent-soft)}
-@media (min-width:900px){.fd-kutu{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (min-width:900px){
   [data-sayfa=ana].liste{max-width:none}
-  .a2.iki{display:block;columns:2;column-gap:16px}.a2.iki>*{break-inside:avoid;margin:0 0 14px}.a2.iki>.a2-bas,.a2.iki>.kayit,.a2.iki>[role=alert],.a2.iki>.a2-alt{column-span:all}
-  .fd-liste.cok{grid-template-columns:1fr 1fr;column-gap:28px}.fd-liste.cok .fd-sat:nth-child(2){border-top:0}}
+  .a2.iki{display:block;columns:2;column-gap:16px}.a2.iki>*{break-inside:avoid;margin:0 0 14px}.a2.iki>.a2-bas,.a2.iki>.kayit,.a2.iki>[role=alert],.a2.iki>.a2-alt{column-span:all}}
 /* parmakla rahat basılsın: metin bağlantılarının dokunma alanı */
 .a2-lnk{min-height:44px;display:inline-flex;align-items:center;margin:-8px 0}.a2-sat small .a2-lnk{min-height:36px;margin:-7px 0}
 #tListe .satir3{grid-template-columns:repeat(3,minmax(0,1fr))}#tListe .satir3 .k{padding-left:6px;padding-right:6px}
@@ -727,7 +713,6 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   </section>
 
   <section data-sayfa="ana" class="liste" hidden>
-    <div id="anaKapsam" hidden></div>
     <div class="card" id="anaGunc" hidden style="gap:10px;border-left:4px solid var(--accent)">
       <div class="abas" style="margin:0"><b id="gBaslik">Bilgileri güncelle</b><small id="gSon"></small></div>
       <p class="not" style="margin:0" id="gAciklama">Vergi borcu, tebligat, SGK borcu, kâr durumu, KDV devri ve fatura özeti tek seferde yenilenir.</p>
@@ -1155,7 +1140,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var git = gizli.earsiv && EAGRUP.indexOf(aktifSekme) >= 0 ? (gizli.vd ? "ana" : "vd") : (gizli[aktifSekme] ? "ana" : "");
     if (git) sekme(git);
   }
-  function seritGoster(){ $("mSerit").hidden = !((ROL === "ofis" || COKLU) && V && V.mukellefler.length > 0) || aktifSekme === "ayar" || (aktifSekme === "ana" && tumMu()); }
+  function seritGoster(){ $("mSerit").hidden = !((ROL === "ofis" || COKLU) && V && V.mukellefler.length > 0) || aktifSekme === "ayar"; }
   function cizAlici(){
     var m = mk(), h = '<option value="">— Alıcı seç —</option>';
     if (m) m.aliciler.forEach(function(a){ h += '<option value="' + a.id + '"' + (a.id === F.alici ? " selected" : "") + '>' + (a.yurtdisi || a.vkn === "2222222222" ? "🌍 " : a.vkn === KIMLIKSIZ ? "👤 " : "") + esc(a.ad) + (a.yurtdisi && a.ulke ? " · " + esc(a.ulke) : "") + '</option>'; });
@@ -4388,55 +4373,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   });
   /* Ana ekran görünümü: "yeni" (sade, varsayılan) ya da "klasik"; seçim bu cihazda saklanır, tek dokunuşla değişir */
   var ANA_GORUNUM = "yeni"; try { if (localStorage.getItem("anaGorunum") === "klasik") ANA_GORUNUM = "klasik"; } catch (e) { /* kayıt yok */ }
-  /* ---- Ana ekran kapsamı (ofis/çalışan): "Tüm firmalar" listesi ya da seçili firma ---- */
-  var KAPSAM = "tum", FD = null, FD_F = "ilgi", FD_Q = "", FD_SIRA = []; try { KAPSAM = localStorage.getItem("anaKapsam") || "tum"; } catch (e) { /* depolama kapalı */ }
-  function tumMu(){ return KAPSAM === "tum" && ROL === "ofis" && !!V && V.mukellefler.length > 1; }
-  function kapsamYaz(k){ KAPSAM = k; try { localStorage.setItem("anaKapsam", k); } catch (e) { /* depolama kapalı */ } seritGoster(); }
-  function kapsamHtml(){
-    if (ROL !== "ofis" || !V || V.mukellefler.length < 2) return ""; var t = tumMu(), i = FD_SIRA.indexOf(mSec);
-    return '<div class="fd-ust"><div class="seg" role="group" aria-label="Kapsam"><button class="chip" type="button" data-kapsam="tum" aria-pressed="' + t + '">Tüm firmalar</button><button class="chip" type="button" data-kapsam="firma" aria-pressed="' + !t + '">Seçili firma</button></div>' + (!t && i >= 0 && i < FD_SIRA.length - 1 ? '<button class="k" type="button" data-fd-sonraki="1" style="min-height:44px">Sıradaki ›</button>' : "") + '</div>';
-  }
-  function fdGun(z){ var t = z ? new Date(z).getTime() : 0; return t ? Math.floor((Date.now() - t) / 864e5) : null; }
-  /* bir firmanın durumu: borç / okunmamış tebligat / talep / taslak ve bilginin yaşı (hiç sorgulanmadıysa ya da 7 günü geçtiyse "güncel değil") */
-  function fdDurum(f){
-    var g = [f.vergi && f.vergi.zaman, f.sgkVar && f.sgk ? f.sgk.zaman : "", f.teb && f.teb.zaman].filter(Boolean).map(fdGun), v = f.vergi ? f.vergi.toplam : 0, s = f.sgkVar && f.sgk ? f.sgk.toplam : 0, o = f.teb ? f.teb.okunmadi : 0;
-    var yas = g.length ? Math.max.apply(null, g) : null;
-    return { vergi: v > 0, sgk: s > 0, teb: o > 0, talep: f.talep > 0, taslak: f.taslak > 0, eski: yas === null || yas > 7 || !f.vergi, yas: yas, ilgi: v > 0 || s > 0 || o > 0 || f.talep > 0 || f.taslak > 0, puan: (o > 0 ? 1e12 : 0) + (f.talep > 0 ? 5e11 : 0) + Math.max(0, v) + Math.max(0, s) + (f.taslak > 0 ? 1 : 0) };
-  }
-  function firmalarCiz(){
-    kapsamCiz(); var h = '<div class="a2">' + yedekUyariHtml();
-    if (!FD) { $("anaIc").innerHTML = h + '<p class="not">Firmaların durumu getiriliyor…</p></div>'; return; }
-    var l = FD.map(function(f){ var m = mBul(f.id); return m ? { f: f, m: m, d: fdDurum(f) } : null; }).filter(Boolean), say = function(k){ return l.filter(function(x){ return x.d[k]; }).length; };
-    var kutu = function(k, ad, tur){ var n = say(k); return '<button type="button" data-fdf="' + k + '" aria-pressed="' + (FD_F === k) + '" class="' + (n ? tur : "sifir") + '"><b>' + n + '</b><span>' + ad + '</span></button>'; };
-    h += '<div class="fd-kutu" role="group" aria-label="Süz">' + kutu("vergi", "Vergi borcu olan", "kotu") + kutu("sgk", "SGK borcu olan", "kotu") + kutu("teb", "Okunmamış tebligat", "uyari") + kutu("talep", "Bekleyen talep", "uyari") + kutu("taslak", "Onay bekleyen taslak", "uyari") + kutu("eski", "Güncel olmayan", "") + '</div>';
-    var q = arak(FD_Q).trim(), g = l.filter(function(x){ return (FD_F === "hepsi" || q || x.d[FD_F]) && (!q || arak(x.m.ad + " " + x.m.vkn).indexOf(q) > -1); });
-    g.sort(function(a, b){ return b.d.puan - a.d.puan || String(a.m.ad).localeCompare(String(b.m.ad), "tr"); }); FD_SIRA = g.map(function(x){ return x.m.id; });
-    var top = l.reduce(function(t, x){ return t + (x.d.vergi ? x.f.vergi.toplam : 0) + (x.d.sgk ? x.f.sgk.toplam : 0); }, 0), BAS = { ilgi: "İlgi isteyenler", hepsi: "Tüm firmalar", vergi: "Vergi borcu olanlar", sgk: "SGK borcu olanlar", teb: "Okunmamış tebligatı olanlar", talep: "Bekleyen talebi olanlar", taslak: "Onay bekleyen taslağı olanlar", eski: "Bilgisi güncel olmayanlar" };
-    h += '<section class="a2-kart"><div class="a2-kbas"><div><b>' + (q ? "Arama sonucu" : BAS[FD_F]) + ' · ' + g.length + '</b>' + (top > 0 && !q && FD_F === "ilgi" ? '<small style="display:block">Toplam borç ' + anaTl(top) + '</small>' : "") + '</div>' + (FD_F === "hepsi" ? '<button type="button" class="a2-lnk" data-fdf="ilgi">Yalnız ilgi isteyenler</button>' : '<button type="button" class="a2-lnk" data-fdf="hepsi">Hepsini göster (' + l.length + ')</button>') + '</div>' +
-      '<input id="fdAra" type="search" placeholder="Firma ya da VKN ara…" aria-label="Firma ara" autocomplete="off" value="' + esc(FD_Q) + '"><div class="fd-liste' + (g.length > 5 ? " cok" : "") + '">' + g.map(fdSatir).join("") + '</div>' +
-      (g.length ? "" : '<p class="not" style="margin:0">' + (q ? "Eşleşen firma yok." : FD_F === "ilgi" ? "Son sorgulara göre ilgilenmeniz gereken firma yok." : "Bu durumda firma yok.") + '</p>') +
-      '<p class="not" style="margin:0;font-size:.76rem">Tutarlar her firmanın son sorgusuna aittir. Yenilemek için firmaya girip “Güncelle”ye basın; “Sıradaki ›” listedeki bir sonraki firmayı açar.</p></section></div>';
-    var od = document.activeElement && document.activeElement.id === "fdAra"; $("anaIc").innerHTML = h; $("anaGunc").hidden = true;
-    if (od) { var a = $("fdAra"); a.focus(); a.setSelectionRange(a.value.length, a.value.length); }
-  }
-  function fdSatir(x){
-    var f = x.f, d = x.d, e = function(t, c){ return '<i class="' + c + '">' + t + '</i>'; }, r = "";
-    if (d.vergi) r += e("Vergi " + anaTl(f.vergi.toplam), "kotu"); if (d.sgk) r += e("SGK " + anaTl(f.sgk.toplam), "kotu"); if (d.teb) r += e(f.teb.okunmadi + " okunmamış tebligat", "uyari"); if (d.talep) r += e(f.talep + " talep", "uyari"); if (d.taslak) r += e(f.taslak + " taslak onay bekliyor", "uyari");
-    if (!r) r = d.yas === null ? "" : e("Borç yok", "iyi");
-    return '<button type="button" class="fd-sat" data-fd="' + x.m.id + '"><strong>' + esc(x.m.ad || "(adsız)") + '</strong><small>' + (d.yas === null ? "Hiç sorgulanmadı" : d.yas === 0 ? "Bugün" : d.yas === 1 ? "Dün" : d.yas + " gün önce") + '</small>' + (r ? '<span class="fd-et">' + r + '</span>' : "") + '</button>';
-  }
-  function fdYukle(){ api("/api/firmalar-durum").then(function(r){ FD = r.firmalar || []; if (aktifSekme === "ana" && tumMu()) firmalarCiz(); }, function(er){ if (oturumDustu(er)) return; if (!FD && aktifSekme === "ana" && tumMu()) $("anaIc").innerHTML = '<div class="durum hata">' + esc(er.message) + '</div>'; }); }
-  function fdAc(id){ kapsamYaz("firma"); firmaSec(id); window.scrollTo(0, 0); }
-  document.querySelector('[data-sayfa="ana"]').addEventListener("click", function(e){
-    var b = e.target.closest("[data-kapsam],[data-fdf],[data-fd],[data-fd-sonraki]"); if (!b) return;
-    if (b.hasAttribute("data-kapsam")) { kapsamYaz(b.getAttribute("data-kapsam")); anaAc(); }
-    else if (b.hasAttribute("data-fdf")) { var k = b.getAttribute("data-fdf"); FD_F = FD_F === k && k !== "hepsi" ? "ilgi" : k; FD_Q = ""; firmalarCiz(); }
-    else if (b.hasAttribute("data-fd")) fdAc(b.getAttribute("data-fd"));
-    else { var i = FD_SIRA.indexOf(mSec); if (FD_SIRA[i + 1]) fdAc(FD_SIRA[i + 1]); }
-  });
-  $("anaIc").addEventListener("input", function(e){ if (e.target.id === "fdAra") { FD_Q = e.target.value; firmalarCiz(); } });
-  function kapsamCiz(){ var h = kapsamHtml(); $("anaKapsam").hidden = !h; if ($("anaKapsam").innerHTML !== h) $("anaKapsam").innerHTML = h; }
-  function anaCiz(r){ kapsamCiz(); if (tumMu()) return firmalarCiz(); if (ANA_GORUNUM === "klasik") anaCizKlasik(r); else anaCizYeni(r); }
+  function anaCiz(r){ if (ANA_GORUNUM === "klasik") anaCizKlasik(r); else anaCizYeni(r); }
   function anaCizYeni(r){
     r = r || {}; var son = r.son || {}, ofis = ROL === "ofis", m = mk(), now = new Date(), ad = m ? m.ad : "Mükellef Portalı";
     var gB = gizliMi("ana", "borc"), gT = gizliMi("ana", "tebligat"), vb = son.vdBorc, sb = son.sgkBorc, tb = son.tebligat, sgkVar = !!(m && m.sgk && m.sgk.kullanici) && !gizliMi("ana", "sgkborc"), seviye = 0;
@@ -4538,7 +4475,6 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function anaAc(){
     yedekSaglikYukle();
     if (Date.now() - KIRA_ZAMAN > 30 * 60e3) { KIRA_ZAMAN = Date.now(); api("/api/kira-orani").then(function(r){ if (r.oran) { KIRA = r.oran; if (aktifSekme === "ana") anaCiz(OZET || {}); } }, function(){}); }
-    if (tumMu()) fdYukle();
     duyuruYukle(); var m = mk(); anaCiz(OZET && OZET.mid === (m && m.id) ? OZET : {});
     if (!m && ROL !== "ofis") return;
     api("/api/ozet" + (m ? "?mid=" + encodeURIComponent(m.id) : "")).then(function(r){ r.mid = m && m.id; OZET = r; if (aktifSekme === "ana") anaCiz(r); talepRozet(r.bekleyenToplam); }, function(er){ oturumDustu(er); });
