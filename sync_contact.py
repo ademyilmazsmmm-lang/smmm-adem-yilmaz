@@ -23,8 +23,8 @@ def extract_contact_data(html):
             return None
         return m.group(1).strip()
 
-    phone_href = find(r'href="tel:(\d+)"', "telefon (tel:)")
-    phone_display = find(r'href="tel:\d+">\s*([^<]+?)\s*</a>', "telefon (görünen)")
+    phone_href = find(r'href="tel:\+?(\d+)"', "telefon (tel:)")
+    phone_display = find(r'href="tel:\+?\d+">\s*([^<]+?)\s*</a>', "telefon (görünen)")
     email = find(r'href="mailto:([^"]+)"', "e-posta")
     address = find(r'<strong>Adres:</strong>\s*<span>([^<]+)</span>', "adres")
     linkedin = find(r'class="linkedin-row"\s+href="([^"]+)"', "linkedin")
@@ -58,7 +58,7 @@ def build_block(d):
           <div class="ico">📞</div>
           <div class="site-contact-text">
             <strong>Telefon:</strong>
-            <a href="tel:{tel_link}">{d["phone_display"]}</a>
+            <a href="tel:+{tel_link}">{d["phone_display"]}</a>
           </div>
         </div>
         <div class="site-contact-row">
@@ -107,6 +107,11 @@ FAB_ONLY_RE = re.compile(
 # Bazı sayfalarda "site-" ön eksiz kendi whatsapp-fab'ı zaten var (ör. index.html
 # ve birkaç sayfa); bunlara ikinci bir yüzen buton eklemeyelim.
 OTHER_FAB_RE = re.compile(r'class="whatsapp-fab"')
+# Telefonda görünen "Ara" düğmesindeki numara.
+ARA_FAB_RE = re.compile(r'(<a class="ara-fab" href="tel:)\+?\d+')
+# 26 Aralık 2026'ya kadar dokunulmayacak sayfa (Google yeniden tarıyor);
+# o tarihte listeden çıkarılacak.
+ATLA = {"motor-kurye-muhasebesi.html"}
 
 
 def _append_before_body_close(content, snippet):
@@ -115,9 +120,10 @@ def _append_before_body_close(content, snippet):
     return content.replace("</html>", snippet + "\n</body>\n</html>", 1)
 
 
-def sync_file(path, full_block, section_only, fab_only):
+def sync_file(path, full_block, section_only, fab_only, phone):
     content = open(path, encoding="utf-8").read()
     original = content
+    content = ARA_FAB_RE.sub(lambda m: m.group(1) + "+" + phone, content)
 
     if FULL_BLOCK_RE.search(content):
         content = FULL_BLOCK_RE.sub(lambda m: full_block, content, count=1)
@@ -165,14 +171,14 @@ def main():
 
     changed = []
     for path in sorted(glob.glob("*.html")):
-        if path == SOURCE_FILE:
+        if path == SOURCE_FILE or path in ATLA:
             continue
         # Eski URL'leri yeni adreslerine tasiyan noindex yonlendirme sayfalari
         # sade kalmali; iletisim blogu eklenmez.
         with open(path, encoding="utf-8", errors="replace") as fh:
             if re.search(r'name=["\']robots["\'][^>]*noindex', fh.read(4000), re.I):
                 continue
-        if sync_file(path, full_block, section_only, fab_only):
+        if sync_file(path, full_block, section_only, fab_only, data["phone_href"]):
             changed.append(path)
 
     print(f"Kaynak: {SOURCE_FILE}")
