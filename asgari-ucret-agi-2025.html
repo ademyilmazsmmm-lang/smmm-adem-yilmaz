@@ -309,7 +309,7 @@
     }
   },
   "datePublished": "2026-09-07",
-  "dateModified": "2026-12-23"
+  "dateModified": "2026-12-24"
 }
   </script>
   <script type="application/ld+json">
@@ -460,12 +460,12 @@
         <thead><tr><th>İşveren durumu</th><th>2026</th><th>2027</th></tr></thead>
         <tbody>
           <tr><td>2 puan prim indirimiyle (imalat dışı sektörler)</td><td>40.214,03 TL</td><td>52.311,11 TL</td></tr>
-          <tr><td>5 puan prim indirimiyle (imalat sektörü)</td><td>39.223,13 TL</td><td>51.022,13 TL *</td></tr>
+          <tr><td>5 puan prim indirimiyle (imalat sektörü)</td><td>39.223,13 TL</td><td>51.022,13 TL</td></tr>
           <tr><td>İndirimsiz (SGK %21,75 + işsizlik %2)</td><td>40.874,63 TL</td><td>53.170,43 TL</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="au-kucuk">* İmalattaki 5 puanlık indirimin süresi kanunda 31 Aralık 2026'da doluyor. Cumhurbaşkanı 2027 sonuna kadar uzatabilir; 23 Aralık 2026 itibarıyla uzatma kararı görülmedi. Uzatılmazsa imalatta da 52.311,11 TL geçerli olur.</p>
+    <p class="au-kucuk">İmalattaki 5 puanlık indirim, 12145 sayılı Cumhurbaşkanı Kararı ile 31 Aralık 2027'ye kadar uzatıldı (Resmî Gazete, 24 Aralık 2026).</p>
     <div class="note">
       <strong>Asgari ücret desteği:</strong> 2027'de işçi başına aylık 2.270 TL olarak açıklandı (2026'da 1.270 TL). Şartları taşıyan
       işverenin SGK prim borcundan düşülür; yukarıdaki maliyetlere dahil değildir. 2027 şartları ve günlük tutar henüz yayımlanmadı.
@@ -692,8 +692,7 @@
     var satir = function (a, d) { return '<tr><td>' + a + '</td><td>' + d + '</td></tr>'; };
     cikti.innerHTML = '<div class="net-kart"><small>2027 aylık toplam maliyet (' + k.toLocaleString('tr-TR') + ' çalışan)</small><strong>' + fNum(m1) + '</strong><small>2026\'ya göre aylık ' + fNum(m1 - m0) + ' fazla</small></div>' +
       '<div class="table-wrap"><table class="au-tablo"><tbody>' + satir('2026 aylık toplam maliyet', fNum(m0)) + satir('2027 aylık toplam maliyet', fNum(m1)) +
-      satir('2027 yıllık toplam maliyet', fNum(m1 * 12)) + '</tbody></table></div>' +
-      (tesvik.value === 'imalat' ? '<p class="au-kucuk">5 puanlık indirim 2027\'ye uzatılmazsa sonuç 2 puana göre hesaplanmalıdır.</p>' : '');
+      satir('2027 yıllık toplam maliyet', fNum(m1 * 12)) + '</tbody></table></div>';
   }
   kisi.addEventListener('input', yaz); tesvik.addEventListener('change', yaz); destek.addEventListener('change', yaz); yaz();
 })();
