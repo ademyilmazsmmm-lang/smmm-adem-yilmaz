@@ -32,7 +32,7 @@
     "description": "Tahakkuk fişlerini PDF'ten okuyup firma bazında birleştiren, vadeleri otomatik hesaplayan ve WhatsApp ile e-posta ile toplu gönderen mali müşavir programı.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Windows 10, Windows 11 (64 bit)",
-    "softwareVersion": "2026.12.21",
+    "softwareVersion": "2026.12.27",
     "url": "https://smmmyilmaz.com/musavir-otomasyon.html",
     "downloadUrl": "https://smmmyilmaz.com/programlar/MusavirOtomasyon_Kurulum.exe",
     "author": {
@@ -59,6 +59,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Windows 10 ve Windows 11 (64 bit). WhatsApp gönderimi için WhatsApp Desktop, e-posta gönderimi için Outlook kurulu olmalıdır. Python ya da başka bir program kurmanız gerekmez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gönderimi ileri bir tarihe planlayabilir miyim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet. Firmaları seçip tarih ve saat verirsiniz, program o saatte WhatsApp ya da e-posta ile gönderir. O saatte bilgisayarın açık, ekranın kilitsiz ve programın çalışıyor olması gerekir. WhatsApp gönderimi başlamadan bir dakika önce ekranda uyarı çıkar."
       }
     },
     {
@@ -257,7 +265,7 @@
     .tbl td{padding:13px 16px;border-top:1px solid var(--gray-100);color:var(--gray-600);vertical-align:top}
     .tbl tr:nth-child(even) td{background:var(--off-white)}
     .tbl td:first-child{color:var(--navy-800);font-weight:600}
-    .yeni-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+    .yeni-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}
     @media(max-width:920px){.yeni-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
     .yeni-grid figure{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden}
     .yeni-grid a{display:block;background:var(--off-white);border-bottom:1px solid var(--gray-200)}
@@ -369,11 +377,15 @@
 <section id="yenilikler" style="background:#fff">
   <div class="container">
     <div class="baslik">
-      <div class="etiket">Sürüm 2026.12.21</div>
+      <div class="etiket">Sürüm 2026.12.27</div>
       <h2>Son sürümde neler var?</h2>
       <p>Neyin gideceğini önceden, neyin gittiğini sonradan görürsünüz.</p>
     </div>
     <div class="yeni-grid">
+      <figure>
+        <a href="programlar/musavir-otomasyon-planla.webp" target="_blank" rel="noopener"><img src="programlar/musavir-otomasyon-planla.webp" alt="İleri tarihe planlama: seçilen firmalar için tarih ve saat" width="1400" height="1256" loading="lazy"></a>
+        <figcaption><h3>İleri tarihe planlama</h3>Firmaları seçin, tarih ve saati verin; program o saatte kendisi göndersin. Bilgisayar açık, ekran kilitsiz ve program çalışıyor olmalıdır.</figcaption>
+      </figure>
       <figure>
         <a href="programlar/musavir-otomasyon-kontrol.webp" target="_blank" rel="noopener"><img src="programlar/musavir-otomasyon-kontrol.webp" alt="Göndermeden önce kontrol penceresi: firmalar, gidecek tahakkuklar ve hedefler" width="1400" height="1018" loading="lazy"></a>
         <figcaption><h3>Göndermeden önce kontrol</h3>Kime hangi tahakkukun gideceği ve kimin neden gitmeyeceği tek listede. İstemediğiniz firmanın işaretini kaldırın.</figcaption>
@@ -400,7 +412,7 @@
     <div class="adimlar">
       <div class="adim"><h3>Klasörü seçin</h3><p>Tahakkuk PDF'lerinin bulunduğu klasörü seçin. Dosyaları yeniden adlandırmanız gerekmez.</p></div>
       <div class="adim"><h3>Kontrol edin</h3><p>Firma, dönem, tutar ve vade tabloda hazır gelir. Gerekirse düzeltin, mesajı önizleyin.</p></div>
-      <div class="adim"><h3>Gönderin</h3><p>Tek firmaya ya da listedeki tüm firmalara WhatsApp veya e-posta ile gönderin.</p></div>
+      <div class="adim"><h3>Gönderin</h3><p>Tek firmaya ya da listedeki tüm firmalara WhatsApp veya e-posta ile gönderin; hemen ya da seçtiğiniz tarih ve saatte.</p></div>
       <div class="adim"><h3>Takip edin</h3><p>Giden, gitmeyen ve nedeni raporda görünür. Geçmiş sekmesi tarih, saat ve hedefi saklar.</p></div>
     </div>
   </div>
@@ -515,6 +527,7 @@
     <div class="baslik"><div class="etiket">S.S.S.</div><h2>Sık sorulanlar</h2></div>
     <div class="sss">
       <details><summary>Hangi bilgisayarlarda çalışır?</summary><p>Windows 10 ve Windows 11 (64 bit). WhatsApp gönderimi için WhatsApp Desktop, e-posta gönderimi için Outlook kurulu olmalıdır. Python ya da başka bir program kurmanız gerekmez.</p></details>
+      <details><summary>Gönderimi ileri bir tarihe planlayabilir miyim?</summary><p>Evet. Firmaları seçip tarih ve saat verirsiniz, program o saatte WhatsApp ya da e-posta ile gönderir. O saatte bilgisayarın açık, ekranın kilitsiz ve programın çalışıyor olması gerekir. WhatsApp gönderimi başlamadan bir dakika önce ekranda uyarı çıkar.</p></details>
       <details><summary>Verilerim nerede tutulur?</summary><p>Firma rehberiniz, ayarlarınız ve gönderim geçmişiniz yalnızca kendi bilgisayarınızda tutulur; herhangi bir sunucuya gönderilmez. İsterseniz iki bilgisayarda ortak kullanmak için kendi bulut klasörünüzü seçebilirsiniz.</p></details>
       <details><summary>Gönderim sırasında bilgisayarı kullanabilir miyim?</summary><p>WhatsApp gönderimi sırasında program klavyeyi ve WhatsApp penceresini kullanır; bu süre boyunca bilgisayarda başka işlem yapmamanız gerekir. Gönderim bitince normal çalışmaya dönebilirsiniz.</p></details>
       <details><summary>Lisans nasıl çalışır?</summary><p>Program bilgisayara özel lisansla çalışır. Süre dolduğunda size iletilen lisans dosyasını programa yüklemeniz yeterlidir; verileriniz silinmez.</p></details>
@@ -533,7 +546,7 @@
     <h2>Ay sonu gönderimini dakikalara indirin</h2>
     <p>Kurulum dosyasını indirip çift tıklamanız yeterli; Python ya da başka bir program gerekmez. Windows 10/11 (64 bit).</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
-      <a href="programlar/MusavirOtomasyon_Kurulum.exe" download class="btn btn-gold">⬇ Kurulum dosyasını indir (9 MB · sürüm 2026.12.21)</a>
+      <a href="programlar/MusavirOtomasyon_Kurulum.exe" download class="btn btn-gold">⬇ Kurulum dosyasını indir (9 MB · sürüm 2026.12.27)</a>
       <a href="index.html#iletisim" class="btn btn-outline">Lisans için iletişime geç →</a>
     </div>
     <p style="margin-top:16px;font-size:.82rem;color:rgba(255,255,255,.55)">Windows "Bilinmeyen yayıncı" uyarısı verirse <b>Ek bilgi → Yine de çalıştır</b> deyin.</p>
