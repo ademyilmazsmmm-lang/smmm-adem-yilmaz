@@ -109,9 +109,8 @@ FAB_ONLY_RE = re.compile(
 OTHER_FAB_RE = re.compile(r'class="whatsapp-fab"')
 # Telefonda görünen "Ara" düğmesindeki numara.
 ARA_FAB_RE = re.compile(r'(<a class="ara-fab" href="tel:)\+?\d+')
-# 26 Aralık 2026'ya kadar dokunulmayacak sayfa (Google yeniden tarıyor);
-# o tarihte listeden çıkarılacak.
-ATLA = {"motor-kurye-muhasebesi.html"}
+# Geçici olarak dokunulmayacak sayfalar (gerekirse dosya adını ekleyin).
+ATLA = set()
 
 
 def _append_before_body_close(content, snippet):
