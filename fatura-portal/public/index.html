@@ -262,6 +262,21 @@ details.grup[open]>summary{margin-bottom:6px}
 details.kayit>summary{font-weight:600;display:flex;flex-direction:column;gap:0}
 details.kayit>summary small,details.alt2>summary small{font-weight:400;color:var(--muted)}
 details.alt2{border-left:3px solid var(--accent-soft);padding-left:10px}
+/* Ayarlar: firma ve bölüm başlıkları. Kapalı bölüm çerçeveli satır, açık olan renkli başlık; ikisi de kaydırırken üstte sabit kalır ki hangi firmanın hangi bölümünde olunduğu görünsün */
+#ayarIc summary{list-style:none;cursor:pointer}#ayarIc summary::-webkit-details-marker{display:none}
+#ayarIc details.grup>summary,#ayarIc details.kayit>summary,#ayarIc .ay-bol>summary{position:relative;padding-right:34px}
+#ayarIc details.grup>summary::after,#ayarIc details.kayit>summary::after,#ayarIc .ay-bol>summary::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.65}
+#ayarIc details.grup[open]>summary::after,#ayarIc details.kayit[open]>summary::after,#ayarIc .ay-bol[open]>summary::after{transform:rotate(225deg);margin-top:-2px;opacity:1}
+#ayarIc .ay-bol{border:1px solid var(--line2);border-radius:var(--r2);background:var(--surface);padding:0}
+#ayarIc .ay-bol>summary{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-height:50px;padding:10px 34px 10px 14px;font-weight:600;border-radius:9px}
+#ayarIc .ay-bol>summary small{font-weight:500}#ayarIc .ay-bol>summary:hover{background:var(--surface2)}
+#ayarIc .ay-bol>.icerik{padding:14px;margin:0}
+#ayarIc .ay-bol[open]{border:2px solid var(--accent)}
+#ayarIc .ay-bol[open]>summary{position:sticky;top:calc(var(--bar-y,72px) + var(--firma-y,0px));z-index:3;background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:1.02rem;border-radius:8px 8px 0 0;border-bottom:1px solid var(--accent)}
+#ayarIc .ay-firma[open]{border:2px solid var(--accent);padding:0}
+#ayarIc .ay-firma[open]>summary{position:sticky;top:var(--bar-y,72px);z-index:4;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:0 10px;min-height:46px;padding:8px 38px 8px 14px;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:8px 8px 0 0}
+#ayarIc .ay-firma[open]>summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ayarIc .ay-firma[open]>summary small{color:inherit;opacity:.85;flex:none}
+#ayarIc .ay-firma[open]>.icerik{padding:14px 12px;margin:0;--firma-y:46px}
 .icerik{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 
 /* sekmeler: telefonda altta, geniş ekranda üstte */
@@ -2522,9 +2537,11 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     return (ofis ? '<label class="onay" style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" data-ea="' + m.id + '"' + (ea ? " checked" : "") + ' style="margin-top:3px;flex:none"><span>e-Arşiv fatura kullanıyor <small class="not">(kapalıysa yalnız Vergi Dairesi bölümü açılır)</small></span></label><label class="onay" style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" data-db="' + m.id + '"' + (m.defterBeyan ? " checked" : "") + ' style="margin-top:3px;flex:none"><span>Defter-Beyan kullanıyor <small class="not">(şahıs, 2. sınıf; Vergi D. bölümünde “Hesap özeti” açılır)</small></span></label>' + (m.defterBeyan ? '<div><label>Defter-Beyan’a verisi girilen son dönem</label><input type="month" data-f="sonBeyan" value="' + esc(m.sonBeyan || "") + '"><p class="not" style="margin:4px 0 0;font-size:.78rem">Ana ekrandaki kâr/zarar durumu bu döneme kadar hesaplanır (örn. 2026-09). Boş bırakırsanız otomatik: ayın 28’inden sonra önceki ayın sonuna, 28’inden önce iki ay öncesinin sonuna kadar.</p></div>' : "") : "") + (ofis ? gizliAyarHtml(m) : "") + (ea ? markaHtml(m, true) + hizmetHtml(m) + aliciHtml(m) + iceHtml(m) : "") + gibBagHtml(m) + gibKullaniciHtml(m) + sgkAyarHtml(m) + (ea ? smsAyarHtml(m) : "") + (ofis && !PERSONEL ? hesapHtml(m) + etkinlikHtml(m) : "") +
       '<div class="durum" data-md role="status"></div>' + (ofis && !PERSONEL ? '<button class="btn tehlike" type="button" data-sil-m="' + m.id + '">Mükellefi sil</button>' : "");
   }
+  /* firma ayarlarının en üst düzey bölümlerini işaretler (içteki açılır kutular etkilenmez) */
+  function ayBolum(h){ var t = document.createElement("template"); t.innerHTML = h; [].forEach.call(t.content.children, function(x){ if (x.matches("details.alt2")) x.classList.add("ay-bol"); }); return t.innerHTML; }
   function mukellefAyarHtml(m){
-    if (ROL !== "ofis") return '<div class="duz" data-mid="' + m.id + '" style="display:flex;flex-direction:column;gap:10px"><p class="not" style="margin:0"><b>' + esc(m.ad || "(adsız)") + '</b> · ' + esc(m.vkn) + '</p>' + mukellefBolumler(m, false) + '</div>';
-    return '<details class="kayit" data-mid="' + m.id + '" data-ak="m:' + m.id + '"' + ac("m:" + m.id) + '><summary><span data-ozet>' + esc(m.ad || "(adsız)") + '</span><small data-ozet2>' + esc(m.vkn) + '</small></summary><div class="icerik">' + (ayarAcik["m:" + m.id] ? mukellefBolumler(m, true) : "") + '</div></details>'; /* kapalı mükellefin ayrıntıları açılınca çizilir: yüzlerce firmada sayfa şişmesin (telefonda yazı yazmayı geciktiriyordu) */
+    if (ROL !== "ofis") return '<div class="duz" data-mid="' + m.id + '" style="display:flex;flex-direction:column;gap:10px"><p class="not" style="margin:0"><b>' + esc(m.ad || "(adsız)") + '</b> · ' + esc(m.vkn) + '</p>' + ayBolum(mukellefBolumler(m, false)) + '</div>';
+    return '<details class="kayit ay-firma" data-mid="' + m.id + '" data-ak="m:' + m.id + '"' + ac("m:" + m.id) + '><summary><span data-ozet>' + esc(m.ad || "(adsız)") + '</span><small data-ozet2>' + esc(m.vkn) + '</small></summary><div class="icerik">' + (ayarAcik["m:" + m.id] ? ayBolum(mukellefBolumler(m, true)) : "") + '</div></details>'; /* kapalı mükellefin ayrıntıları açılınca çizilir: yüzlerce firmada sayfa şişmesin (telefonda yazı yazmayı geciktiriyordu) */
   }
   /* ---------- GİB’deki eski faturalardan cari + hizmet listesi ---------- */
   var IA = {};
@@ -2833,14 +2850,25 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       return kaydetV().then(function(){ hepsi(); mDurum(id, "Sicilden güncellendi: " + degisen.join(", ") + ". Kontrol edin.", "ok"); gkProfildenDoldur(id).then(function(n){ if (n === null) return; hepsi(); mDurum(id, "Sicilden güncellendi: " + degisen.join(", ") + ". GİB e-Arşiv kullanıcı bilgileri formu da hazırlandı" + (n ? " (" + n + " alan)" : "") + ".", "ok"); }, function(){}); });
     }, function(er){ if (oturumDustu(er)) return; if (er.girisGerek) { VD.bagli = false; } dur(er.message, "hata"); });
   }
+  /* Başlığa dokunup açınca: üstteki açık bölüm kapandığı için sayfa kayıyor, başlık ekran dışında kalıyordu; açılan başlık hep üst çubuğun altına getirilir (yalnız dokunuşta, yeniden çizimde değil) */
+  var AY_TIK = "";
+  function ayBarOlc(){ document.documentElement.style.setProperty("--bar-y", Math.round(document.querySelector("#uyg .bar").getBoundingClientRect().height) + "px"); }
+  if (window.ResizeObserver) new ResizeObserver(ayBarOlc).observe(document.querySelector("#uyg .bar")); else window.addEventListener("resize", ayBarOlc);
+  function ayBasaGetir(k){
+    var d = [].filter.call($("ayarIc").querySelectorAll("details[open][data-ak]"), function(x){ return x.getAttribute("data-ak") === k; })[0]; if (!d) return; ayBarOlc();
+    var ust = document.querySelector("#uyg .bar").getBoundingClientRect().height + (d.classList.contains("ay-bol") && d.closest(".ay-firma") ? 46 : 0) + 6;
+    window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.pageYOffset - ust), behavior: "auto" });
+  }
+  $("ayarIc").addEventListener("click", function(e){ var s = e.target.closest("summary"), d = s && s.parentElement; AY_TIK = d && !d.open && d.matches(".ay-bol,.ay-firma,.grup") ? d.getAttribute("data-ak") || "" : ""; });
   $("ayarIc").addEventListener("toggle", function(e){
     var k = e.target.getAttribute && e.target.getAttribute("data-ak"); if (!k) return; ayarAcik[k] = e.target.open;
-    if (e.target.open && /^m:/.test(k)) { var ic0 = e.target.querySelector(":scope > .icerik"), m0 = mBul(k.slice(2)); if (ic0 && m0 && !ic0.firstChild) { ic0.innerHTML = mukellefBolumler(m0, true); sifreleriHazirla(ic0); } }
+    if (e.target.open && k === AY_TIK) { AY_TIK = ""; requestAnimationFrame(function(){ ayBasaGetir(k); }); }
+    if (e.target.open && /^m:/.test(k)) { var ic0 = e.target.querySelector(":scope > .icerik"), m0 = mBul(k.slice(2)); if (ic0 && m0 && !ic0.firstChild) { ic0.innerHTML = ayBolum(mukellefBolumler(m0, true)); sifreleriHazirla(ic0); } }
     if (e.target.open && k === "g:ht") htYukle();
     if (e.target.open && k === "g:dy") duyuruAyarYukle();
     if (e.target.open && /^pf:/.test(k)) { var pid0 = k.slice(3); if (!PROF_GIB[pid0]) { PROF_GIB[pid0] = true; profilGibdenDoldur(pid0, false, true).then(function(){ if (!PROF_SICIL[pid0] && VD.bagli && VD.mid === pid0) { PROF_SICIL[pid0] = true; profilSicilDoldur(pid0, false, true); } }, function(){ if (!PROF_SICIL[pid0] && VD.bagli && VD.mid === pid0) { PROF_SICIL[pid0] = true; profilSicilDoldur(pid0, false, true); } }); } else if (!PROF_SICIL[pid0] && VD.bagli && VD.mid === pid0) { PROF_SICIL[pid0] = true; profilSicilDoldur(pid0, false, true); } }
     if (e.target.open && e.target.parentElement) [].slice.call(e.target.parentElement.children).forEach(function(c){ if (c !== e.target && c.tagName === "DETAILS" && c.open) { c.open = false; var ck = c.getAttribute("data-ak"); if (ck) ayarAcik[ck] = false; } }); /* aynı düzeyde yalnız biri açık */
-    if (e.target.open && /^ku?:/.test(k) && !MARKA[k.replace(/^ku?:/, "")]) markaYukle(k.replace(/^ku?:/, "")).then(function(){ if (ayarAcik[k]) cizAyar(); }); // yalnız ilk açılışta; yeniden çizim toggle’ı tekrar tetikler
+    if (e.target.open && /^ku?:/.test(k) && !MARKA[k.replace(/^ku?:/, "")]) markaYukle(k.replace(/^ku?:/, "")).then(function(){ if (ayarAcik[k]) { cizAyar(); ayBasaGetir(k); } }); // yalnız ilk açılışta; yeniden çizim toggle’ı tekrar tetikler
   }, true);
   $("ayarIc").addEventListener("click", function(e){
     var b = e.target.closest("[data-gz-hepsi]"); if (!b) return; var gm = mBul(b.getAttribute("data-gz-hepsi")), gd = $("ayarDurum"); if (!gm) return;
