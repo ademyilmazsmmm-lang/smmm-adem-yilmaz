@@ -37,8 +37,8 @@ jobs:
             printf '%s\n' $INPUT_URLS > urls.txt
           else
             if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="$(git rev-parse HEAD~1)"; fi
-            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' | grep -v '/' | while read -r f; do
-              if [ "$f" = "index.html" ]; then echo "https://$HOST/"; else echo "https://$HOST/$f"; fi
+            git -c core.quotePath=false diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' | grep -v '/' | while read -r f; do
+              if [ "$f" = "index.html" ]; then echo "https://$HOST/"; else echo "https://$HOST/$(printf '%s' "$f" | jq -sRr @uri)"; fi
             done | head -100 > urls.txt
           fi
           echo "Bildirilecek URL sayısı: $(wc -l < urls.txt)"

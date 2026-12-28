@@ -1,28 +1,43 @@
 name: SEO Audit
 
+# Her gece tüm sayfaları ve yayındaki siteyi denetler (seo_audit.py).
+# Yeni ve acil bir sorun çıkarsa aynı gün, her pazartesi de kısa özet olarak mail gönderir.
+# Hatırlatma sisteminin SMTP secret'larını kullanır. Bu depo ve günlükler herkese açıktır; adres yazdırılmaz.
 on:
   schedule:
-    - cron: "15 3 * * *"   # Run every day at 03:15
+    - cron: "15 3 * * *"
   workflow_dispatch:
+    inputs:
+      ozet:
+        description: 'Haftalık özeti şimdi mail at'
+        type: boolean
+        default: false
+
+concurrency:
+  group: seo-audit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
-    - name: Setup Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.11'
-
-    - name: Install dependencies
-      run: pip install beautifulsoup4 requests
-
-    - name: Run SEO Audit
-      run: python seo_audit.py
+    - name: SEO denetimi
+      env:
+        SMTP_HOST: ${{ secrets.SMTP_HOST }}
+        SMTP_PORT: ${{ secrets.SMTP_PORT }}
+        SMTP_USER: ${{ secrets.SMTP_USER }}
+        SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        MAIL_TO: ${{ secrets.MAIL_TO }}
+        OZET: ${{ inputs.ozet && '--ozet' || '' }}
+      run: python3 seo_audit.py --canli --mail $OZET
 
     - name: Commit SEO report
       run: |
