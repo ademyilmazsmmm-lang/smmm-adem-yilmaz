@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2026-12-27-346";
+const SURUM = "2027-01-01-347";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -1045,6 +1045,12 @@ async function api(req, res, yol) {
     const t = g.tebligat && typeof g.tebligat === "object" ? g.tebligat : {}, n = (v) => Math.max(0, Math.min(9999, parseInt(v, 10) || 0));
     if (g.tebligat) (m.son = m.son || {}).tebligat = { onemli: n(t.onemli), okunmadi: n(t.okunmadi), trafik: n(t.trafik), toplam: n(t.toplam), zaman: new Date().toISOString() }; depo.kaydet(mid);
     if (g.kdv && typeof g.kdv === "object" && (g.kdv.donem === "onceki" || g.kdv.donem === "cari")) { const k = g.kdv, kr = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.max(-1e13, Math.min(1e13, Math.round(Number(v))))); (m.son = m.son || {}).kdv = m.son.kdv || {}; m.son.kdv[k.donem] = { ad: String(k.ad || "").slice(0, 40), bitti: !!k.bitti, gelir: kr(k.gelir), gider: kr(k.gider), gelirAdet: kr(k.gelirAdet), giderAdet: kr(k.giderAdet), zaman: new Date().toISOString() }; depo.kaydet(mid); }
+    /* ay ay fatura toplamları (kuruş, KDV hariç): sm/sk kesilen matrah ve KDV, am/ak gelen, zm/zk Z raporu; son 14 ay saklanır */
+    if (g.fatAy && typeof g.fatAy === "object" && /^20\d{2}-(0[1-9]|1[0-2])$/.test(String(g.fatAy.ay || ""))) {
+      const k = g.fatAy, kr = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.max(-1e13, Math.min(1e13, Math.round(Number(v))))), y = {}, s = (m.son = m.son || {});
+      for (const a of ["sm", "sk", "sa", "am", "ak", "aa", "zm", "zk", "okunmadi"]) y[a] = kr(k[a]); y.tam = k.tam === true; y.zaman = new Date().toISOString();
+      const hepsi = Object.assign({}, s.fatAy, { [k.ay]: y }); s.fatAy = Object.fromEntries(Object.keys(hepsi).sort().slice(-14).map((a) => [a, hepsi[a]])); depo.kaydet(mid);
+    }
     if (g.hesapOzeti && typeof g.hesapOzeti === "object") { const h = g.hesapOzeti, kr = (v) => (Number.isFinite(Number(v)) ? Math.max(-1e13, Math.min(1e13, Math.round(Number(v) * 100) / 100)) : null), tarih = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
       if (tarih(h.bas) && tarih(h.bit)) (m.son = m.son || {}).hesapOzeti = { bas: tarih(h.bas), bit: tarih(h.bit), gelir: kr(h.gelir), gider: kr(h.gider), kar: kr(h.kar), zaman: new Date().toISOString() }; depo.kaydet(mid); }
     if (g.geciciKar && typeof g.geciciKar === "object") { const h = g.geciciKar, ay = (v) => (/^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || "")) ? String(v) : ""), kr = Number(h.tutar);
