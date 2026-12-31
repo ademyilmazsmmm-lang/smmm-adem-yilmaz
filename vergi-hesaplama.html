@@ -264,7 +264,7 @@
       "name": "Bu araçla hangi vergileri hesaplayabilirim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "2026 güncel vergi dilimleri ve oranlarına göre gelir vergisi, KDV, KDV tevkifatı ve gelir vergisi stopajı hesaplaması yapabilirsiniz."
+        "text": "2027 güncel vergi dilimleri ve oranlarına göre gelir vergisi, KDV, KDV tevkifatı ve gelir vergisi stopajı hesaplaması yapabilirsiniz."
       }
     },
     {
@@ -294,7 +294,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
+  <link rel="stylesheet" href="hesap-ortak.css?v=202701">
 <style>
   .ara-fab{display:none;}
   @media(max-width:900px){.ara-fab{position:fixed;left:16px;bottom:30px;display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:0 22px;border-radius:27px;background:#1a3052;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 1.02rem/1 'DM Sans',Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(8,18,34,.38);z-index:998;}.ara-fab svg{width:20px;height:20px;fill:currentColor;}body:has(input:focus,select:focus,textarea:focus) .ara-fab{display:none;}}
@@ -328,9 +328,9 @@
         <a href="/hesaplama.html">Hesaplama Araçları</a><span>/</span>
         <span style="color: var(--gold-light);">Vergi Hesaplama</span>
       </nav>
-      <div class="page-badge"><i class="fas fa-calculator"></i> Ücretsiz · 2026 Güncel</div>
+      <div class="page-badge"><i class="fas fa-calculator"></i> Ücretsiz · 2027 Güncel</div>
       <h1>Gelir Vergisi, KDV ve <em>Stopaj</em> Hesaplama</h1>
-      <p class="page-hero-desc">2026 güncel vergi dilimleri ve oranlarına göre gelir vergisi, KDV, KDV tevkifatı ve stopaj hesaplaması yapın.</p>
+      <p class="page-hero-desc">2027 güncel vergi dilimleri ve oranlarına göre gelir vergisi, KDV, KDV tevkifatı ve stopaj hesaplaması yapın.</p>
     </div>
   </section>
   <div class="trust-strip">
@@ -356,6 +356,11 @@
               <option value="stopaj">Stopaj Hesaplama</option>
             </select>
             <div id="gelirVergiGroup">
+              <label for="gelirYil">Hangi Yılın Geliri?</label>
+            <select id="gelirYil">
+              <option value="2027">2027 geliri</option>
+              <option value="2026">2026 geliri (Mart 2027'de beyan edilir)</option>
+            </select>
               <label for="gelirTuru">Gelir Türü</label>
             <select id="gelirTuru">
               <option value="tarifeDiger">Ticari kazanç, serbest meslek, kira</option>
@@ -406,7 +411,7 @@
               <option value="0.3">3/10 — Ticari Reklam</option>
               <option value="0.2">2/10 — Yük Taşımacılığı</option>
             </select>
-              <div class="info-box"><strong>Not:</strong> Tevkifat oranları hizmet türüne ve alıcının KDV Genel Uygulama Tebliği'nde sayılan mükellef grubunda olup olmamasına göre değişir; işleminize uygun oranı teyit ediniz. 2026'da KDV dahil 12.000 TL'yi aşmayan işlemlerde kısmi tevkifat uygulanmaz.</div>
+              <div class="info-box"><strong>Not:</strong> Tevkifat oranları hizmet türüne ve alıcının KDV Genel Uygulama Tebliği'nde sayılan mükellef grubunda olup olmamasına göre değişir; işleminize uygun oranı teyit ediniz. 2027'de KDV dahil 15.000 TL'yi aşmayan işlemlerde kısmi tevkifat uygulanmaz.</div>
             </div>
             <div id="stopajGroup" style="display:none;">
               <label for="stopajTutar">Brüt Tutar (₺)</label>
@@ -465,7 +470,7 @@
     <div class="sss-list">
         <details class="sss-item">
           <summary>Bu araçla hangi vergileri hesaplayabilirim?</summary>
-          <div class="sss-a"><p>2026 güncel vergi dilimleri ve oranlarına göre gelir vergisi, KDV, KDV tevkifatı ve gelir vergisi stopajı hesaplaması yapabilirsiniz.</p></div>
+          <div class="sss-a"><p>2027 güncel vergi dilimleri ve oranlarına göre gelir vergisi, KDV, KDV tevkifatı ve gelir vergisi stopajı hesaplaması yapabilirsiniz.</p></div>
         </details>
         <details class="sss-item">
           <summary>Gelir vergisi dilim dökümünü görebilir miyim?</summary>
@@ -508,7 +513,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
-  <script src="hesap-ortak.js?v=202612"></script>
+  <script src="hesap-ortak.js?v=202701"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
@@ -550,7 +555,8 @@
       toggleVergiInput();
     }
     function kademeliGelirVergisiDokum(m) {
-      const d = tarifeDokum(m, VERGI[document.getElementById('gelirTuru').value]);
+      const v = +document.getElementById('gelirYil').value === VERGI.onceki.yil ? VERGI.onceki : VERGI;
+      const d = tarifeDokum(m, v[document.getElementById('gelirTuru').value]);
       return { toplam: d.toplam, satirlar: d.satir.map(s => `<div class="result-row"><span>${fOran(s.oran)} dilimi (${fNum(s.matrah)})</span><span>${fNum(s.vergi)}</span></div>`).join('') };
     }
     function hesaplaVergi() {
@@ -560,7 +566,7 @@
         if (!(m > 0)) return hata('gelirTutar', 'Yıllık vergi matrahınızı (kârınızı) yazın, örneğin 600.000');
         const dokumGoster = document.getElementById('gelirDilimGoster').checked;
         const { toplam: v, satirlar: dilimSatirlari } = kademeliGelirVergisiDokum(m);
-        gosterSonuc('vergiSonuc', 'Gelir Vergisi', `
+        gosterSonuc('vergiSonuc', `Gelir Vergisi (${document.getElementById('gelirYil').value} geliri)`, `
           <div class="result-row"><span>Yıllık Matrah</span><span>${fNum(m)}</span></div>
           ${dokumGoster ? dilimSatirlari : ''}
           <div class="result-row"><span class="text-red text-lg">Ödenecek Vergi</span><span class="text-red text-lg">${fNum(v)}</span></div>
@@ -609,7 +615,7 @@
   <style>.ilgili-sayfa{max-width:1100px;margin:32px auto;padding:0 20px;}.ilgili-sayfa h2{font-size:1.35rem;margin:0 0 14px;color:#1a3052;}.ilgili-sayfa ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;}.ilgili-sayfa li{margin:0;padding:0;}.ilgili-sayfa a{display:flex;align-items:center;min-height:48px;padding:10px 16px;background:#fff;border:1px solid #dfe5ee;border-left:4px solid #d4af5a;border-radius:10px;color:#1a3052;font-weight:600;font-size:.95rem;line-height:1.4;text-decoration:none;}.ilgili-sayfa a:hover,.ilgili-sayfa a:focus-visible{border-color:#b8943f;background:#fdfaf1;}</style>
   <h2 id="ilgili-baslik">İlgili Sayfalar</h2>
   <ul>
-    <li><a href="kiragmsi.html">2026 gelir vergisi dilimleri</a></li>
+    <li><a href="kiragmsi.html">2026 ve 2027 gelir vergisi dilimleri</a></li>
     <li><a href="kdv-oranlari-uygulama.html">KDV oranları ve uygulamaları</a></li>
     <li><a href="vergi-tur-kodlari.html">Vergi türü kodları</a></li>
     <li><a href="sahis-mi-limited-mi.html">Şahıs mı limited mi? Karşılaştırın</a></li>
