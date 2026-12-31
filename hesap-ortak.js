@@ -2,24 +2,32 @@
    YILLIK GÜNCELLEME: yeni yılda yalnızca aşağıdaki VERGI nesnesi değiştirilir;
    maaş, gelir vergisi, kıdem, kurumlar, gecikme zammı ve şahıs/limited araçları buradan okur. */
 var VERGI = {
-  yil: 2026,
-  // GVK 103 (332 Seri No.lu GVGT, RG 31.12.2025): [dilim üst sınırı, oran]
-  tarifeUcret: [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]],
-  tarifeDiger: [[190000, .15], [400000, .20], [1000000, .27], [5300000, .35], [Infinity, .40]],
+  yil: 2027,
+  // GVK 103 (337 Seri No.lu GVGT, RG 31.12.2026): [dilim üst sınırı, oran]
+  tarifeUcret: [[240000, .15], [500000, .20], [1900000, .27], [6700000, .35], [Infinity, .40]],
+  tarifeDiger: [[240000, .15], [500000, .20], [1270000, .27], [6700000, .35], [Infinity, .40]],
+  // Önceki yılın kazancı bu yıl beyan edilir: beyan hesabı için geçen yılın değerleri
+  onceki: {
+    yil: 2026,
+    tarifeUcret: [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]],
+    tarifeDiger: [[190000, .15], [400000, .20], [1000000, .27], [5300000, .35], [Infinity, .40]],
+    kvUretim: .24
+  },
   // Asgari ücret ve SGK (tavan 7566 s. Kanunla 2026'dan itibaren asgari ücretin 9 katı)
-  asgariBrut: 33030, sgkTavan: 297270,
+  asgariBrut: 42966, sgkTavan: 386694,
   sgkIsci: .14, issizlikIsci: .01, sgkIsveren: .2175, issizlikIsveren: .02,
   tesvik: { yok: 0, diger: .02, imalat: .05 },
   damgaUcret: .00759,
+  // Ocak – Haziran 2027 tavanı ocak ayında açıklanınca listenin başına eklenecek
   kidemTavan: [
-    { ad: '1 Temmuz – 31 Aralık 2026', tutar: 73729.87 },
-    { ad: '1 Ocak – 30 Haziran 2026', tutar: 64948.77 }
+    { yil: 2026, ad: '1 Temmuz – 31 Aralık 2026', tutar: 73729.87 },
+    { yil: 2026, ad: '1 Ocak – 30 Haziran 2026', tutar: 64948.77 }
   ],
-  // KVK 32: genel %25, ihracat 5 puan indirimli, sanayi sicil belgeli üretim 1 puan indirimli
-  kvGenel: .25, kvIhracat: .20, kvUretim: .24,
+  // KVK 32: genel %25, ihracat 5 puan indirimli, sanayi sicil belgeli üretim 2027'den itibaren %12,5 (7582 s. Kanun)
+  kvGenel: .25, kvIhracat: .20, kvUretim: .125,
   // Kâr payı stopajı (9286 s. CB Kararı) ve beyan sınırı
-  karPayiStopaj: .15, karPayiBeyan: 400000,
-  gencIstisna: 400000,
+  karPayiStopaj: .15, karPayiBeyan: 500000,
+  gencIstisna: 500000,
   bagkur: { indirimli: .3075, tam: .3575, yok: 0 },
   // 6183 s. K. m.51: aylık oranların yürürlük tarihleri
   gecikmeZammi: [['2022-07-21', 2.5], ['2023-11-14', 3.5], ['2024-05-21', 4.5], ['2025-11-13', 3.7], ['2026-11-27', 3.2]]

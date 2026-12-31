@@ -6,7 +6,7 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="Adem Yılmaz">
   <title>Kurumlar Vergisi Hesaplama 2026 | SMMM Adem Yılmaz</title>
-  <meta name="description" content="Şirketinizin vergi öncesi karına göre 2026 güncel oranla kurumlar vergisi hesaplayın. İhracat (%20) ve üretim (%24) kazançlarına uygulanan indirimli oranlar dahil.">
+  <meta name="description" content="Şirketinizin vergi öncesi karına göre 2027 güncel oranla kurumlar vergisi hesaplayın. İhracat (%20) ve üretim (%12,5) kazançlarına uygulanan indirimli oranlar dahil.">
   <meta name="keywords" content="kurumlar vergisi hesaplama, 2026 kurumlar vergisi oranı, şirket vergisi hesaplama, ihracat kazancı indirimli kurumlar vergisi, üretim kazancı indirimi">
   <link rel="canonical" href="https://smmmyilmaz.com/kurumlar-vergisi-hesaplama.html">
   <meta property="og:type" content="website">
@@ -261,10 +261,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Kurumlar vergisi oranı 2026'da kaç?",
+      "name": "Kurumlar vergisi oranı 2027'de kaç?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Genel kurumlar vergisi oranı %25'tir. İhracattan elde edilen kazançlara 5 puan indirimli %20, sanayi sicil belgeli üretim (imalat) kazançlarına 1 puan indirimli %24 oranı uygulanır."
+        "text": "Genel kurumlar vergisi oranı %25'tir. İhracat kazançlarına 5 puan indirimli %20 uygulanır. Sanayi sicil belgeli üretim kazançlarının oranı 2027 kazançlarında %12,5'tir; 2026 kazançlarında %24'tü. %12,5'ten yararlanan kazanca ayrıca ihracat indirimi uygulanmaz."
       }
     },
     {
@@ -272,7 +272,7 @@
       "name": "İhracat ve üretim indirimi nasıl hesaplanıyor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; ihracat kazancına %20, üretim kazancına %24, kalan kazanca %25 oranı uygular ve toplam vergi ile net kârı gösterir."
+        "text": "Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; ihracat kazancına %20, üretim kazancına seçtiğiniz yılın oranı (2027'de %12,5, 2026'da %24), kalan kazanca %25 uygular ve toplam vergi ile net kârı gösterir."
       }
     },
     {
@@ -286,7 +286,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="hesap-ortak.css?v=202612">
+  <link rel="stylesheet" href="hesap-ortak.css?v=202701">
 <style>
   .ara-fab{display:none;}
   @media(max-width:900px){.ara-fab{position:fixed;left:16px;bottom:30px;display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:0 22px;border-radius:27px;background:#1a3052;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 1.02rem/1 'DM Sans',Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(8,18,34,.38);z-index:998;}.ara-fab svg{width:20px;height:20px;fill:currentColor;}body:has(input:focus,select:focus,textarea:focus) .ara-fab{display:none;}}
@@ -320,14 +320,14 @@
         <a href="/hesaplama.html">Hesaplama Araçları</a><span>/</span>
         <span style="color: var(--gold-light);">Kurumlar Vergisi</span>
       </nav>
-      <div class="page-badge"><i class="fas fa-calculator"></i> Ücretsiz · 2026 Güncel</div>
+      <div class="page-badge"><i class="fas fa-calculator"></i> Ücretsiz · 2027 Güncel</div>
       <h1><em>Kurumlar Vergisi</em> Hesaplama</h1>
-      <p class="page-hero-desc">2026 güncel %25 oranına, ihracat kazançları için indirimli %20, üretim kazançları için indirimli %24 orana göre kurumlar vergisi ve net karınızı hesaplayın.</p>
+      <p class="page-hero-desc">%25 genel orana, ihracat kazançlarında %20, üretim kazançlarında 2027 için %12,5 (2026 için %24) orana göre kurumlar vergisi ve net karınızı hesaplayın.</p>
     </div>
   </section>
   <div class="trust-strip">
     <div class="container trust-inner">
-      <div class="trust-item"><i class="fas fa-calculator"></i> <strong>%25</strong> 2026 Güncel Oran</div>
+      <div class="trust-item"><i class="fas fa-calculator"></i> <strong>%25</strong> 2027 Genel Oran</div>
       <div class="trust-item"><i class="fas fa-award"></i> <strong>TÜRMOB</strong> Üyesi</div>
       <div class="trust-item"><i class="fas fa-shield-alt"></i> Ücretsiz Kullanım</div>
       <div class="trust-item"><i class="fas fa-clock"></i> <strong>18+</strong> Yıl Deneyim</div>
@@ -340,6 +340,11 @@
           <div id="kurumsal" data-yil class="tab-content" style="display:block;">
             <h2 class="card-title">Kurumlar Vergisi Hesaplama</h2>
             <p class="card-description">Şirketinizin vergi öncesi karına göre, ihracat ve üretim indirimleri dahil kurumlar vergisi hesaplayın</p>
+            <label for="kvYil">Hangi Yılın Kazancı?</label>
+            <select id="kvYil">
+              <option value="2027">2027 kazancı</option>
+              <option value="2026">2026 kazancı (Nisan 2027'de beyan edilir)</option>
+            </select>
             <label for="karTutari">Toplam Vergi Öncesi Kar (₺)</label>
             <input type="text" inputmode="decimal" autocomplete="off" class="para" id="karTutari" placeholder="Örn: 1.000.000">
             <div class="input-row-2">
@@ -353,7 +358,7 @@
               </div>
             </div>
             <div class="info-box">
-              2026 Kurumlar Vergisi genel oranı <strong>%25</strong>'tir. KVK m.32/7 gereği ihracat kazançlarına <strong>5 puan indirimli (%20)</strong>, m.32/8 gereği sanayi sicil belgeli üretim faaliyeti kazançlarına <strong>1 puan indirimli (%24)</strong> oran uygulanır. İki tutarın toplamı, toplam kardan fazla olamaz.
+              Kurumlar vergisi genel oranı <strong>%25</strong>'tir. KVK m.32/7 gereği ihracat kazançlarına <strong>%20</strong> uygulanır. Sanayi sicil belgeli üretim kazançlarının oranı, 7582 sayılı Kanun'la 2027 kazançlarından itibaren <strong>%12,5</strong> oldu; 2026 kazançlarında %24'tür (KVK m.32/8). Ürettiğini ihraç eden, kazancı yalnızca üretim alanına yazar; iki indirim birlikte uygulanmaz. İki tutarın toplamı, toplam kârdan fazla olamaz.
             </div>
             <div class="btn-row">
               <button class="btn-calc" onclick="hesaplaKurumsal()"><i class="fas fa-calculator"></i> Hesapla</button>
@@ -399,12 +404,12 @@
     </div>
     <div class="sss-list">
         <details class="sss-item">
-          <summary>Kurumlar vergisi oranı 2026&#x27;da kaç?</summary>
-          <div class="sss-a"><p>Genel kurumlar vergisi oranı %25&#x27;tir. İhracattan elde edilen kazançlara 5 puan indirimli %20, sanayi sicil belgeli üretim (imalat) kazançlarına 1 puan indirimli %24 oranı uygulanır.</p></div>
+          <summary>Kurumlar vergisi oranı 2027&#x27;de kaç?</summary>
+          <div class="sss-a"><p>Genel kurumlar vergisi oranı %25&#x27;tir. İhracat kazançlarına 5 puan indirimli %20 uygulanır. Sanayi sicil belgeli üretim kazançlarının oranı 2027 kazançlarında %12,5&#x27;tir; 2026 kazançlarında %24&#x27;tü. %12,5&#x27;ten yararlanan kazanca ayrıca ihracat indirimi uygulanmaz.</p></div>
         </details>
         <details class="sss-item">
           <summary>İhracat ve üretim indirimi nasıl hesaplanıyor?</summary>
-          <div class="sss-a"><p>Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; ihracat kazancına %20, üretim kazancına %24, kalan kazanca %25 oranı uygular ve toplam vergi ile net kârı gösterir.</p></div>
+          <div class="sss-a"><p>Araç, toplam kâr içinden ihracat ve üretim kazançlarını ayırır; ihracat kazancına %20, üretim kazancına seçtiğiniz yılın oranı (2027&#x27;de %12,5, 2026&#x27;da %24), kalan kazanca %25 uygular ve toplam vergi ile net kârı gösterir.</p></div>
         </details>
         <details class="sss-item">
           <summary>Hesaplama sonucu resmî beyan yerine geçer mi?</summary>
@@ -439,7 +444,7 @@
       <div class="footer-copy">© 2026 <strong>SMMM Adem Yılmaz</strong> — Tüm hakları saklıdır.</div>
     </div>
   </footer>
-  <script src="hesap-ortak.js?v=202612"></script>
+  <script src="hesap-ortak.js?v=202701"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
@@ -480,16 +485,18 @@
       const digerKazanc = kar - ihracatKazanci - uretimKazanci;
       const vergiDiger = digerKazanc * VERGI.kvGenel;
       const vergiIhracat = ihracatKazanci * VERGI.kvIhracat;
-      const vergiUretim = uretimKazanci * VERGI.kvUretim;
+      const yil = +document.getElementById('kvYil').value;
+      const uretimOrani = (yil === VERGI.onceki.yil ? VERGI.onceki : VERGI).kvUretim;
+      const vergiUretim = uretimKazanci * uretimOrani;
       const toplamVergi = vergiDiger + vergiIhracat + vergiUretim;
       let satirlar = `<div class="result-row"><span>Toplam Vergi Öncesi Kar</span><span>${fNum(kar)}</span></div>`;
       if (ihracatKazanci > 0) satirlar += `<div class="result-row"><span>İhracat Kazancı (%20)</span><span>${fNum(vergiIhracat)}</span></div>`;
-      if (uretimKazanci > 0) satirlar += `<div class="result-row"><span>Üretim Kazancı (%24)</span><span>${fNum(vergiUretim)}</span></div>`;
+      if (uretimKazanci > 0) satirlar += `<div class="result-row"><span>Üretim Kazancı (${fOran(uretimOrani)})</span><span>${fNum(vergiUretim)}</span></div>`;
       satirlar += `
         <div class="result-row"><span>Diğer Kazançlar (%25)</span><span>${fNum(vergiDiger)}</span></div>
         <div class="result-row"><span class="text-red text-lg">Toplam Kurumlar Vergisi</span><span class="text-red text-lg">${fNum(toplamVergi)}</span></div>
         <div class="result-row"><span class="text-green text-lg">Net Kar</span><span class="text-green text-lg">${fNum(kar - toplamVergi)}</span></div>`;
-      gosterSonuc('kurumsalSonuc', 'Kurumlar Vergisi Sonucu', satirlar);
+      gosterSonuc('kurumsalSonuc', `Kurumlar Vergisi Sonucu (${yil} kazancı)`, satirlar);
     }
   </script>
 
