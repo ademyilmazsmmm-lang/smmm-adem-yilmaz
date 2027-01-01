@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2027-01-02-351";
+const SURUM = "2027-01-02-352";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -1050,7 +1050,7 @@ async function api(req, res, yol) {
     if (g.fatAy && typeof g.fatAy === "object" && /^20\d{2}-(0[1-9]|1[0-2])$/.test(String(g.fatAy.ay || ""))) {
       const k = g.fatAy, kr = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.max(-1e13, Math.min(1e13, Math.round(Number(v))))), y = {}, s = (m.son = m.son || {});
       for (const a of ["sm", "sk", "sa", "am", "ak", "aa", "zm", "zk", "zf", "okunmadi", "dvAdet", "dvYok"]) y[a] = kr(k[a]); y.surum = k.surum === 2 ? 2 : 1; /* 2: döviz faturaları TL'ye çevrilmiş */
-      y.dv = (Array.isArray(k.dv) ? k.dv : []).slice(0, 6).filter((x) => x && /^[A-Z]{3}$/.test(String(x.p)) && Number(x.k) > 0).map((x) => ({ p: String(x.p), t: kr(x.t), k: Math.min(1e6, Number(x.k)), g: x.g === true })); y.zd = ["var", "yok", "hata"].includes(k.zd) ? k.zd : ""; y.zo = k.zo === true; y.se = k.se === true; y.tam = k.tam === true; y.zaman = new Date().toISOString();
+      y.dv = (Array.isArray(k.dv) ? k.dv : []).slice(0, 6).filter((x) => x && /^[A-Z]{3}$/.test(String(x.p)) && Number(x.k) > 0).map((x) => ({ p: String(x.p), t: kr(x.t), k: Math.min(1e6, Number(x.k)), g: x.g === true })); y.zd = ["var", "yok", "hata"].includes(k.zd) ? k.zd : ""; y.zo = k.zo === true; y.se = k.se === true; y.tam = k.tam === true; y.zaman = new Date().toISOString(); if (/^20\d{2}-\d{2}-\d{2}T[\d:.]{5,12}Z$/.test(String(k.gz || ""))) y.gz = k.gz; /* gider bu tarihte okunmuş; Vergi Dairesi yanıt vermediği için yenilenememiş */
       const hepsi = Object.assign({}, s.fatAy, { [k.ay]: y }); s.fatAy = Object.fromEntries(Object.keys(hepsi).sort().slice(-14).map((a) => [a, hepsi[a]])); depo.kaydet(mid);
     }
     /* elle girilen aylık Z raporu (kuruş): m KDV hariç satış, k KDV; GİB'deki kayıt gelince istemci onu kullanır */
