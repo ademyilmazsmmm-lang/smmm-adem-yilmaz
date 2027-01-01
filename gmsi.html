@@ -42,7 +42,7 @@
         "author": { "@type": "Person", "name": "Adem Yılmaz", "jobTitle": "Serbest Muhasebeci Mali Müşavir" },
         "publisher": { "@type": "Organization", "name": "SMMM Adem Yılmaz", "url": "https://smmmyilmaz.com" },
         "datePublished": "2026-09-13",
-        "dateModified": "2026-12-31",
+        "dateModified": "2027-01-01",
         "mainEntityOfPage": "https://smmmyilmaz.com/gmsi.html"
       },
       {
@@ -62,6 +62,16 @@
             "@type": "Question",
             "name": "Götürü gider mi gerçek gider mi seçmeliyim?",
             "acceptedAnswer": { "@type": "Answer", "text": "Götürü gider yönteminde belge aranmaksızın istisna sonrası kalan hasılatın %15'i gider olarak düşülür, ancak bu yöntemi seçenler 2 yıl geçmeden gerçek gider yöntemine dönemez. Gerçek gider yönteminde ise GVK madde 74'te sayılan (kira, emlak vergisi, sigorta, tadilat, amortisman vb.) fiilen yapılmış ve belgelendirilmiş giderler düşülebilir — genellikle yüksek giderli mülklerde daha avantajlıdır." }
+          },
+          {
+            "@type": "Question",
+            "name": "Konut kredisi faizi kira gelirinden düşülür mü?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Konut kirasında hayır. 7566 sayılı Kanunla 2025 ve sonraki yılların kira gelirlerinde konut kredisi faizi gider yazılamıyor. İşyeri kirasında kredi faizi gerçek gider yönteminde düşülebilir. Konutta ise bir adet ev için alış bedelinin %5'i, alındığı yıldan itibaren beş yıl süreyle gider yazılabilir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Aylık 25.000 TL kira için ne kadar vergi ödenir?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2026'da yıllık 300.000 TL konut kirası için 58.000 TL istisna ve %15 götürü gider düşülünce vergi 31.640 TL çıkar. Mart ve Temmuz 2027'de iki taksitle ödenir. Başka geliriniz varsa sonuç değişir." }
           },
           {
             "@type": "Question",
@@ -292,6 +302,7 @@
     .timeline h3, .timeline h4{margin:0 0 6px;font-size:.98rem;color:var(--navy-900);font-family:'DM Sans',sans-serif;font-weight:700;}
     .timeline p{margin:0;font-size:.86rem;color:var(--muted);}
 
+    table.dar{min-width:0;}table.dar th,table.dar td{white-space:normal;padding:11px 8px;}
     .disclaimer{font-size:.8rem;color:var(--muted);margin-top:16px;}
 
     @media(max-width:600px){
@@ -412,6 +423,7 @@
   <a href="#giderler">Gider Yöntemleri</a>
   <a href="#deger-artisi">Değer Artış Kazancı</a>
   <a href="#dilimler">Vergi Dilimleri</a>
+  <a href="#ornekler">Örnek Hesaplar</a>
   <a href="#sss">S.S.S.</a>
 </div>
 
@@ -454,10 +466,12 @@
       </div>
     </div>
     <div class="warn">
-      <strong>Dikkat — istisna herkese uygulanmaz:</strong> Kira geliri dışında elde edilen ticari,
-      zirai, mesleki kazanç, ücret, menkul sermaye iradı gibi diğer gelirlerin gayri safi tutarları
-      toplamı, gelir vergisi tarifesinin üçüncü diliminde (ücret gelirleri için) yer alan tutarı
-      (<strong>2026 için 1.500.000 TL</strong>; 2025'te 1.200.000 TL) aşan mükellefler, konut kira istisnasından yararlanamaz.
+      <strong>Dikkat, istisna herkese uygulanmaz:</strong> Ticari, zirai veya mesleki kazancı için yıllık
+      beyanname vermek zorunda olanlar (esnaf, tüccar, serbest meslek erbabı) tutara bakılmaksızın bu istisnadan
+      yararlanamaz. Diğer kişilerde ücret, faiz, kâr payı ve kira gelirlerinin brüt toplamı, gelir vergisi
+      tarifesinin üçüncü diliminde ücretliler için yazılı tutarı (<strong>2026 için 1.500.000 TL</strong>;
+      2025'te 1.200.000 TL) aşarsa istisna uygulanmaz. Kirasını hiç beyan etmeyen veya eksik beyan eden de
+      istisna hakkını kaybeder (GVK madde 21).
     </div>
     <p>İstisnanın uygulama esasları (ortak mülkiyet, kıst dönem, home-office vb.) için
       <a href="/2025gmsi.html">Konut Kira Gelirlerine İlişkin İstisna Uygulaması</a> sayfamıza bakabilirsiniz.</p>
@@ -505,14 +519,21 @@
       <div class="method-card">
         <h3>Götürü Gider Yöntemi</h3>
         <p>Belge aranmaz. İstisna tutarı düşüldükten sonra kalan hasılatın <strong>%15'i</strong>
-        götürü olarak gider kabul edilir. Basit ve hızlıdır ama düşük giderli mülklerde dezavantajlıdır.</p>
+        götürü olarak gider kabul edilir. Basit ve hızlıdır ama gideri yüksek mülklerde dezavantajlıdır.</p>
       </div>
       <div class="method-card">
         <h3>Gerçek Gider Yöntemi</h3>
         <p>GVK madde 74'te sayılan (kiraya verilen mülkün kirası, emlak vergisi, sigorta primi, bakım/
-        tadilat, amortisman, kredi faizi vb.) fiilen yapılmış ve <strong>belgeli</strong> giderler
-        düşülür. Yüksek masraflı mülklerde genellikle daha avantajlıdır.</p>
+        tadilat, amortisman, işyerlerinde kredi faizi vb.) fiilen yapılmış ve <strong>belgeli</strong> giderler
+        düşülür. Yüksek masraflı mülklerde genellikle daha avantajlıdır. Konutta giderin istisnaya
+        düşen kısmı indirilemez (<a href="#ornekler">örnek hesap</a>).</p>
       </div>
+    </div>
+    <div class="warn">
+      <strong>Konut kredisi faizi artık gider yazılamıyor:</strong> 7566 sayılı Kanunla 2025 ve sonraki yılların
+      kira gelirlerinde, konutlar için ödenen kredi faizi gider olarak düşülemez. İşyeri kirasında faiz
+      düşülebilir. Konutta bir adet ev için alış bedelinin %5'i, alındığı yıldan itibaren beş yıl süreyle
+      gider yazılabilir (GVK madde 74).
     </div>
     <div class="warn">
       <strong>2 yıl kuralı:</strong> Götürü gider yöntemini seçen mükellefler, bu yöntemi seçtikleri
@@ -571,8 +592,76 @@
     <div class="disclaimer">
       Ücret gelirleri tarifesi, dilimlerin 2025 ile karşılaştırması ve tüm 2026 had ve tutarlar
       (yemek, ulaşım, engellilik indirimi, binek otomobil sınırları vb.) için
-      <a href="/kiragmsi.html"><strong>2026 Yılı Gelir Vergisi Dilimleri ve Hadler</strong></a> sayfamıza bakın.
+      <a href="/kiragmsi.html"><strong>2027 ve 2026 Gelir Vergisi Dilimleri ve Hadler</strong></a> sayfamıza bakın.
     </div>
+  </section>
+
+  <section id="ornekler" class="card">
+    <h2>5. Örnek Hesaplar: Mart 2027'de Ne Kadar Kira Vergisi Çıkar?</h2>
+    <p class="section-lead">2026'da aldığınız kiraların vergisini gösterir. Tabloda tek gelirin konut kirası olduğu,
+      58.000 TL istisnanın ve %15 götürü giderin uygulandığı varsayılmıştır.</p>
+    <div class="table-wrap">
+      <table class="dar">
+        <thead><tr><th>Aylık kira</th><th>Yıllık kira</th><th>Yıllık vergi</th></tr></thead>
+        <tbody>
+          <tr><td>10.000&nbsp;TL</td><td>120.000&nbsp;TL</td><td><strong>7.905&nbsp;TL</strong></td></tr>
+          <tr><td>15.000&nbsp;TL</td><td>180.000&nbsp;TL</td><td><strong>15.555&nbsp;TL</strong></td></tr>
+          <tr><td>20.000&nbsp;TL</td><td>240.000&nbsp;TL</td><td><strong>23.205&nbsp;TL</strong></td></tr>
+          <tr><td>25.000&nbsp;TL</td><td>300.000&nbsp;TL</td><td><strong>31.640&nbsp;TL</strong></td></tr>
+          <tr><td>30.000&nbsp;TL</td><td>360.000&nbsp;TL</td><td><strong>41.840&nbsp;TL</strong></td></tr>
+          <tr><td>40.000&nbsp;TL</td><td>480.000&nbsp;TL</td><td><strong>62.240&nbsp;TL</strong></td></tr>
+          <tr><td>50.000&nbsp;TL</td><td>600.000&nbsp;TL</td><td><strong>86.889&nbsp;TL</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaimer">Vergi Mart ve Temmuz aylarında iki eşit taksitle ödenir. Beyannamenin damga vergisi (2027'de 1.520,50 TL) ilk taksitle birlikte ödenir, tabloya dahil değildir.</p>
+
+    <h3>Örnek 1: Aynı kirada gerçek gider seçilirse</h3>
+    <p>Ayşe Hanım dairesini aylık 25.000 TL'ye kiraya verdi. Yıl içinde 90.000 TL belgeli gideri oldu (onarım, sigorta, emlak vergisi, amortisman).
+      Giderin istisnaya düşen kısmı indirilemez, bu yüzden 90.000 TL'nin tamamı düşülmez.</p>
+    <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Yıllık kira</td><td style="text-align:right;white-space:nowrap">300.000&nbsp;TL</td></tr>
+          <tr><td>Vergiye tabi kira (istisna sonrası)</td><td style="text-align:right;white-space:nowrap">242.000&nbsp;TL</td></tr>
+          <tr><td>İndirilebilecek gider: 90.000 × 242.000 / 300.000</td><td style="text-align:right;white-space:nowrap">72.600&nbsp;TL</td></tr>
+          <tr><td>Vergiye esas tutar</td><td style="text-align:right;white-space:nowrap">169.400&nbsp;TL</td></tr>
+          <tr><td>Gerçek giderle vergi</td><td style="text-align:right;white-space:nowrap"><strong>25.410&nbsp;TL</strong></td></tr>
+          <tr><td>Götürü giderle vergi (karşılaştırma)</td><td style="text-align:right;white-space:nowrap">31.640&nbsp;TL</td></tr>
+        </tbody></table></div>
+    <div class="note"><strong>Pratik ölçü:</strong> Belgeli gideriniz yıllık kiranızın %15'ini geçiyorsa gerçek gider, geçmiyorsa götürü gider daha az vergi çıkarır.
+      Bu örnekte eşik 45.000 TL'dir.</div>
+
+    <h3>Örnek 2: Maaşı yüksek olan ev sahibi istisnayı kaybeder</h3>
+    <p>Mehmet Bey'in 2026'da tek işverenden brüt ücreti 1.300.000 TL, konut kirası 240.000 TL. Toplam 1.540.000 TL olduğu ve
+      1.500.000 TL sınırını aştığı için 58.000 TL istisnadan yararlanamaz. Ücretini beyan etmese de bu sınırın hesabına katılır.</p>
+    <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Yıllık kira (istisna yok)</td><td style="text-align:right;white-space:nowrap">240.000&nbsp;TL</td></tr>
+          <tr><td>%15 götürü gider</td><td style="text-align:right;white-space:nowrap">36.000&nbsp;TL</td></tr>
+          <tr><td>Vergiye esas tutar</td><td style="text-align:right;white-space:nowrap">204.000&nbsp;TL</td></tr>
+          <tr><td>Ödenecek vergi</td><td style="text-align:right;white-space:nowrap"><strong>31.300&nbsp;TL</strong></td></tr>
+          <tr><td>İstisna hakkı olsaydı</td><td style="text-align:right;white-space:nowrap">23.205&nbsp;TL</td></tr>
+        </tbody></table></div>
+
+    <h3>Örnek 3: Hem ev hem dükkân kirası, stopaj iadesi çıkabilir</h3>
+    <p>Fatma Hanım'ın yıllık konut kirası 120.000 TL, şirkete kiraladığı dükkânın brüt kirası 360.000 TL. Kiracısı %20 stopaj kesti.
+      İstisna sonrası konut kirası (62.000 TL) ile dükkân kirasının toplamı 422.000 TL olur ve 400.000 TL sınırını aşar. İkisi birlikte beyan edilir.</p>
+    <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Beyan edilen toplam</td><td style="text-align:right;white-space:nowrap">422.000&nbsp;TL</td></tr>
+          <tr><td>%15 götürü gider</td><td style="text-align:right;white-space:nowrap">63.300&nbsp;TL</td></tr>
+          <tr><td>Vergiye esas tutar</td><td style="text-align:right;white-space:nowrap">358.700&nbsp;TL</td></tr>
+          <tr><td>Hesaplanan vergi</td><td style="text-align:right;white-space:nowrap">62.240&nbsp;TL</td></tr>
+          <tr><td>Kiracının kestiği stopaj (%20)</td><td style="text-align:right;white-space:nowrap">72.000&nbsp;TL</td></tr>
+          <tr><td>İade istenebilecek tutar</td><td style="text-align:right;white-space:nowrap"><strong>9.760&nbsp;TL</strong></td></tr>
+        </tbody></table></div>
+
+    <h3>Örnek 4: Ev iki kişinin üzerineyse</h3>
+    <p>Aylık 25.000 TL kira getiren ev eşlerin yarı yarıya üzerindeyse her biri 150.000 TL kira beyan eder ve 58.000 TL istisnayı ayrı ayrı kullanır.
+      Kişi başı vergi 11.730&nbsp;TL, toplam 23.460&nbsp;TL olur. Ev tek kişinin üzerindeyken bu tutar 31.640&nbsp;TL idi.</p>
+
+    <p class="disclaimer">Hesaplar 2026 gelir vergisi tarifesine göredir. Eğitim ve sağlık harcaması gibi indirimler ile başka gelirler sonucu değiştirir.
+      Kaynak: Gelir Vergisi Kanunu madde 21, 74, 86 ve 103; GİB Kira Geliri Rehberi (Şubat 2026).</p>
   </section>
 
   <section class="card">
@@ -629,7 +718,13 @@
     <p class="section-lead">Edinim tarihinden itibaren tam 5 yıl geçtikten sonra yapılan satışlarda kazanç tutarı ne olursa olsun tamamen istisnadır. 5 yıl dolmadan yapılan satışlarda 2026 için 150.000 TL'lik istisnanın üzerindeki kısım vergiye tabidir.</p>
 
     <h3>Götürü gider mi gerçek gider mi seçmeliyim?</h3>
-    <p class="section-lead">Götürü gider yönteminde belge aranmadan istisna sonrası hasılatın %15'i düşülür, ancak 2 yıl geçmeden gerçek gider yöntemine dönülemez. Gerçek gider yönteminde belgeli giderler (bakım, sigorta, emlak vergisi, kredi faizi vb.) düşülür — yüksek giderli mülklerde genellikle daha avantajlıdır.</p>
+    <p class="section-lead">Götürü gider yönteminde belge aranmadan istisna sonrası hasılatın %15'i düşülür, ancak 2 yıl geçmeden gerçek gider yöntemine dönülemez. Gerçek gider yönteminde belgeli giderler (bakım, sigorta, emlak vergisi, amortisman vb.) düşülür — yüksek giderli mülklerde genellikle daha avantajlıdır.</p>
+
+    <h3>Konut kredisi faizi kira gelirinden düşülür mü?</h3>
+    <p class="section-lead">Konut kirasında hayır. 7566 sayılı Kanunla 2025 ve sonraki yılların kira gelirlerinde konut kredisi faizi gider yazılamıyor. İşyeri kirasında kredi faizi gerçek gider yönteminde düşülebilir. Konutta ise bir adet ev için alış bedelinin %5'i, alındığı yıldan itibaren beş yıl süreyle gider yazılabilir.</p>
+
+    <h3>Aylık 25.000 TL kira için ne kadar vergi ödenir?</h3>
+    <p class="section-lead">2026'da yıllık 300.000 TL konut kirası için 58.000 TL istisna ve %15 götürü gider düşülünce vergi 31.640 TL çıkar. Mart ve Temmuz 2027'de iki taksitle ödenir. Başka geliriniz varsa sonuç değişir.</p>
 
     <h3>İşyeri kira gelirinde beyan sınırı ne kadar?</h3>
     <p class="section-lead">İşyeri kirasında konut istisnası uygulanmaz. Kiracının %20 stopaj kestiği işyerlerinde stopaja tabi brüt kira geliri toplamı 2026 için 400.000 TL'yi (tarifenin ikinci gelir dilimi) aşarsa beyanname verilir. Kiracının stopaj yapmadığı işyeri kiralarında ise 2026 beyan sınırı 22.000 TL'dir.</p>
