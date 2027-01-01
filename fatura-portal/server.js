@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2027-01-01-347";
+const SURUM = "2027-01-01-348";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -854,7 +854,7 @@ async function api(req, res, yol) {
     depo.kaydet(mid); gunluk(o, mid, "Tahsilat kaydedildi", (k.belgeNo || g.uuid) + " · " + tl(tutar) + " " + para + " · " + yontem);
     return cevap(res, 200, { kayit: k });
   }
-  if (m.earsiv === false && !yol.startsWith("/api/vd/") && !yol.startsWith("/api/sgk/") && yol !== "/api/tahsilat" && yol !== "/api/mail") return cevap(res, 400, { hata: "Bu mükellef için e-Arşiv fatura kapalı; yalnız Vergi Dairesi bölümü kullanılabilir." });
+  if (m.earsiv === false && !yol.startsWith("/api/vd/") && !yol.startsWith("/api/sgk/") && yol !== "/api/tahsilat" && yol !== "/api/mail" && yol !== "/api/son") return cevap(res, 400, { hata: "Bu mükellef için e-Arşiv fatura kapalı; yalnız Vergi Dairesi bölümü kullanılabilir." });
   if (yol.startsWith("/api/sgk/")) {
     const ne = yol.slice(9), ix = sgkIx(g.ix), k = sgkKayit(m, ix), sis = g.sistem === "ebildirge" ? "ebildirge" : g.sistem === "tescil" ? "tescil" : "isveren", an = sgkAnahtar(m.id, sis, ix);
     const birak = async () => { clearTimeout(sgkZaman.get(an)); sgkZaman.delete(an); const x0 = sgkler.get(an); sgkler.delete(an); if (x0) await x0.cikis().catch(() => {}); };
@@ -1048,8 +1048,14 @@ async function api(req, res, yol) {
     /* ay ay fatura toplamları (kuruş, KDV hariç): sm/sk kesilen matrah ve KDV, am/ak gelen, zm/zk Z raporu; son 14 ay saklanır */
     if (g.fatAy && typeof g.fatAy === "object" && /^20\d{2}-(0[1-9]|1[0-2])$/.test(String(g.fatAy.ay || ""))) {
       const k = g.fatAy, kr = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.max(-1e13, Math.min(1e13, Math.round(Number(v))))), y = {}, s = (m.son = m.son || {});
-      for (const a of ["sm", "sk", "sa", "am", "ak", "aa", "zm", "zk", "okunmadi"]) y[a] = kr(k[a]); y.tam = k.tam === true; y.zaman = new Date().toISOString();
+      for (const a of ["sm", "sk", "sa", "am", "ak", "aa", "zm", "zk", "zf", "okunmadi"]) y[a] = kr(k[a]); y.zd = ["var", "yok", "hata"].includes(k.zd) ? k.zd : ""; y.zo = k.zo === true; y.se = k.se === true; y.tam = k.tam === true; y.zaman = new Date().toISOString();
       const hepsi = Object.assign({}, s.fatAy, { [k.ay]: y }); s.fatAy = Object.fromEntries(Object.keys(hepsi).sort().slice(-14).map((a) => [a, hepsi[a]])); depo.kaydet(mid);
+    }
+    /* elle girilen aylık Z raporu (kuruş): m KDV hariç satış, k KDV; GİB'deki kayıt gelince istemci onu kullanır */
+    if (g.zEl && typeof g.zEl === "object" && /^20\d{2}-(0[1-9]|1[0-2])$/.test(String(g.zEl.ay || ""))) {
+      const s = (m.son = m.son || {}), z = Object.assign({}, s.zEl), a = Number(g.zEl.m), k = Number(g.zEl.k);
+      if (g.zEl.sil === true) delete z[g.zEl.ay]; else if (a > 0 && a < 1e13 && k >= 0 && k <= a) z[g.zEl.ay] = { m: Math.round(a), k: Math.round(k) }; else return cevap(res, 400, { hata: "Z raporu tutarı geçersiz." });
+      s.zEl = Object.fromEntries(Object.keys(z).sort().slice(-14).map((x) => [x, z[x]])); depo.kaydet(mid); gunluk(o, mid, g.zEl.sil === true ? "Elle girilen Z raporu silindi" : "Z raporu elle girildi", g.zEl.ay);
     }
     if (g.hesapOzeti && typeof g.hesapOzeti === "object") { const h = g.hesapOzeti, kr = (v) => (Number.isFinite(Number(v)) ? Math.max(-1e13, Math.min(1e13, Math.round(Number(v) * 100) / 100)) : null), tarih = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
       if (tarih(h.bas) && tarih(h.bit)) (m.son = m.son || {}).hesapOzeti = { bas: tarih(h.bas), bit: tarih(h.bit), gelir: kr(h.gelir), gider: kr(h.gider), kar: kr(h.kar), zaman: new Date().toISOString() }; depo.kaydet(mid); }
