@@ -76,6 +76,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Yurt dışındaki bir firmanın çalışanıyım, maaşım dövizle geliyor. Şirket kurmalı mıyım?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Her zaman gerekmez. Gerçekten o firmanın ücretli çalışanıysanız, firmanın Türkiye'de kanuni ve iş merkezi yoksa ve ücretiniz firmanın yurt dışı kazancından dövizle ödeniyorsa bu ücret gelir vergisinden istisna olabilir (Gelir Vergisi Kanunu md. 23/14). Kendi adınıza bağımsız çalışıp fatura kesiyorsanız mükellefiyet açılır ve %100 kazanç indirimi gündeme gelir. Hangisi olduğunu sözleşmeniz ve çalışma biçiminiz belirler."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Yurt dışına kesilen mimarlık, mühendislik veya yazılım faturalarında KDV hesaplanır mı?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -432,6 +440,36 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
     </div>
   </section>
 
+  <!-- ── ÖRNEK HESAP ── -->
+  <section class="cm-section cm-white" id="ornek-hesap">
+    <div class="container" style="max-width:960px;">
+      <div class="cm-head">
+        <span class="cm-eyebrow">2027 örneği</span>
+        <h2>Yurt Dışına Fatura Kesen Kişi <em>Ne Kadar Vergi Öder?</em></h2>
+        <p>Şahıs işletmesiyle yurt dışındaki bir firmaya ayda 120.000 TL karşılığı yazılım hizmeti veren birini düşünelim. Aynı işi Türkiye'deki bir müşteriye yapsa ne öderdi?</p>
+      </div>
+      <div class="cm-table-wrap">
+        <table class="cm-table">
+          <thead><tr><th>Yıllık</th><th>Yurt dışı müşteri</th><th>Türkiye'deki müşteri</th></tr></thead>
+          <tbody>
+            <tr><td>Kesilen fatura</td><td>1.440.000&nbsp;TL</td><td>1.440.000&nbsp;TL + KDV</td></tr>
+            <tr><td>Giderler</td><td>240.000&nbsp;TL</td><td>240.000&nbsp;TL</td></tr>
+            <tr><td>Bağ-Kur primi</td><td>158.545&nbsp;TL</td><td>158.545&nbsp;TL</td></tr>
+            <tr><td>Kalan kazanç</td><td>1.041.455&nbsp;TL</td><td>1.041.455&nbsp;TL</td></tr>
+            <tr><td>%100 indirim</td><td>1.041.455&nbsp;TL</td><td>Yok</td></tr>
+            <tr><td>Gelir vergisi</td><td><strong>0&nbsp;TL</strong></td><td><strong>234.193&nbsp;TL</strong></td></tr>
+            <tr><td>Faturadaki KDV</td><td>%0</td><td>%20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cm-foot">2027 gelir vergisi tarifesi ve düzenli ödeyenin en düşük Bağ-Kur primi (ayda 13.212,05 TL) kullanıldı; damga vergisi hariçtir. İndirim için hizmetin kapsamda olması, yurt dışında kullanılması ve kazancın yıllık beyanname süresi sonuna kadar Türkiye'ye getirilmesi gerekir. Beyanname verme zorunluluğu vergi çıkmasa da sürer.</p>
+      <div class="cm-callout cm-callout-light" style="margin-top:22px;">
+        <h3 style="color:#1a3052">Ayda bir iki fatura kesiyorsanız takibi kolaydır</h3>
+        <p>Tek müşteriye çalışan yazılımcı, tasarımcı, mühendis veya çağrı merkezi çalışanının aylık belgesi genellikle bir fatura, bir döviz dekontu ve birkaç giderdir. Belgeleri uzaktan alıyoruz, Türkiye'nin her yerinden çalışabiliriz. <a href="https://wa.me/905536194134?text=Merhaba%2C%20yurt%20d%C4%B1%C5%9F%C4%B1na%20hizmet%20veriyorum.%20%25100%20vergi%20avantaj%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" style="font-weight:700;color:#1a3052">WhatsApp'tan yazın</a> veya arayın: <a href="tel:+905536194134" style="font-weight:700;color:#1a3052">0553 619 41 34</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ── KAPSAM ── -->
   <section class="cm-section cm-white" id="kapsam">
     <div class="container">
@@ -563,7 +601,8 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
         <h2>Sıkça Sorulan Sorular</h2>
       </div>
       <div class="cm-faq">
-        <details open><summary>Yurt dışına kesilen mimarlık, mühendislik veya yazılım faturalarında KDV hesaplanır mı?</summary><p>Hayır. Yurt dışındaki firmalara verilen ve hizmetten yurt dışında yararlanılan bu faaliyetler, KDV Kanunu'nun 11/1-a maddesi gereği "Hizmet İhracatı" kapsamında KDV'den tam istisnadır. Fatura KDV'siz (0 KDV) düzenlenir.</p></details>
+        <details open><summary>Yurt dışındaki bir firmanın çalışanıyım, maaşım dövizle geliyor. Şirket kurmalı mıyım?</summary><p>Her zaman gerekmez. Gerçekten o firmanın ücretli çalışanıysanız, firmanın Türkiye'de kanuni ve iş merkezi yoksa ve ücretiniz firmanın yurt dışı kazancından dövizle ödeniyorsa bu ücret gelir vergisinden istisna olabilir (Gelir Vergisi Kanunu md. 23/14). Kendi adınıza bağımsız çalışıp fatura kesiyorsanız mükellefiyet açılır ve %100 kazanç indirimi gündeme gelir. Hangisi olduğunu sözleşmeniz ve çalışma biçiminiz belirler.</p></details>
+        <details><summary>Yurt dışına kesilen mimarlık, mühendislik veya yazılım faturalarında KDV hesaplanır mı?</summary><p>Hayır. Yurt dışındaki firmalara verilen ve hizmetten yurt dışında yararlanılan bu faaliyetler, KDV Kanunu'nun 11/1-a maddesi gereği "Hizmet İhracatı" kapsamında KDV'den tam istisnadır. Fatura KDV'siz (0 KDV) düzenlenir.</p></details>
         <details><summary>Faturamı hangi para birimiyle kesmeliyim?</summary><p>Faturalar döviz cinsinden (USD, EUR, GBP vb.) veya Türk Lirası olarak düzenlenebilir. Dövizli düzenlenen faturalarda, faturanın düzenlendiği günkü TCMB döviz alış kuru dikkate alınarak defter kayıtları oluşturulur.</p></details>
         <details><summary>Şahıs şirketi kurarak bu istisnalardan faydalanabilir miyim?</summary><p>Evet. Belirtilen faaliyetleri (tasarım, veri işleme, çağrı merkezi vb.) şahıs firması kurarak da yürütebilir ve hizmet ihracı vergi istisnalarından yararlanabilirsiniz. Şirket kurmanız şart değildir.</p></details>
         <details><summary>Hizmet ihracatı yapmak için mükellef olmak zorunda mıyım?</summary><p>Yurt dışındaki firmalara düzenli olarak hizmet verip kazanç elde ediyorsanız ve faturalandırma yapacaksanız vergi mükellefiyeti gerekir; avantajlardan da ancak mükellef olarak ve belgeli şekilde yararlanabilirsiniz. Durumunuza göre doğru yapıyı ön görüşmede belirleriz.</p></details>
