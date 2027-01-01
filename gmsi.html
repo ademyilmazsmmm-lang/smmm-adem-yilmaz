@@ -312,7 +312,21 @@
     .timeline h3, .timeline h4{margin:0 0 6px;font-size:.98rem;color:var(--navy-900);font-family:'DM Sans',sans-serif;font-weight:700;}
     .timeline p{margin:0;font-size:.86rem;color:var(--muted);}
 
+    .kira-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+    @media(max-width:700px){.kira-form{grid-template-columns:1fr;}}
+    .kf-alan label{display:block;font-weight:700;font-size:.92rem;color:var(--navy-900);margin-bottom:6px;}
+    .kf-alan input{width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;font-family:inherit;border:1px solid #c9d2e0;border-radius:10px;background:#fff;color:inherit;}
+    .kf-alan input:focus-visible,.kf-onay input:focus-visible{outline:3px solid #d4af5a;outline-offset:1px;}
+    .kf-alan small{display:block;margin-top:5px;font-size:.8rem;color:var(--muted);}
+    .kf-onay{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.92rem;padding:4px 0;cursor:pointer;}
+    .kf-onay input{width:20px;height:20px;flex-shrink:0;margin:1px 0 0;}
+    .kf-sonuc{margin-top:18px;padding:16px;border:1px solid #d9e1ee;border-radius:12px;background:#f7f9fd;font-size:.94rem;}
+    .kf-sonuc p{margin:10px 0 0;}
+    .kf-sonuc .kf-baslik{display:block;font-size:1.02rem;color:var(--navy-900);}
+    .kf-sonuc td:not(:first-child),.kf-sonuc th:not(:first-child){text-align:right;}
+    .kf-sonuc .kf-toplam td{font-weight:700;background:#eef3fc;}
     table.dar{min-width:0;}table.dar th,table.dar td{white-space:normal;padding:11px 8px;}
+    @media(max-width:480px){table.dar{font-size:.8rem;}table.dar th,table.dar td{padding:10px 6px;}.kf-sonuc{padding:14px 10px;}.kf-sonuc table.dar th,.kf-sonuc table.dar td{padding:10px 4px;}}
     .disclaimer{font-size:.8rem;color:var(--muted);margin-top:16px;}
 
     @media(max-width:600px){
@@ -406,7 +420,7 @@
     <p class="page-hero-desc">
       Konut ya da işyerinizi kiraya verdiniz veya bir gayrimenkulünüzü sattınız mı? İkisi de farklı
       vergi rejimlerine tabidir. Kira gelirinde istisna ve gider yöntemi seçimi, satışta ise 5 yıl
-      kuralı ve değer artış kazancı istisnası — 2026 güncel tutarlarla tek sayfada.
+      kuralı ve değer artış kazancı istisnası. Tutarlar, Mart 2027'de beyan edeceğiniz 2026 gelirine göredir.
     </p>
     <div class="hero-cta-row">
       <a href="https://wa.me/905536194134?text=GMSİ%2C%20kira%20geliri%20veya%20değer%20artış%20kazancı%20hakkında%20danışmanlık%20almak%20istiyorum" class="btn btn-gold" target="_blank" rel="noopener">
@@ -420,7 +434,7 @@
 </section>
 <div class="trust-strip">
   <div class="trust-inner">
-    <div class="trust-item"><i class="fas fa-sack-dollar"></i> <strong>58.000 TL</strong> 2026 Konut İstisnası</div>
+    <div class="trust-item"><i class="fas fa-sack-dollar"></i> <strong>58.000 TL</strong> 2026 Kirası İçin İstisna</div>
     <div class="trust-item"><i class="fas fa-calendar-check"></i> <strong>5 Yıl</strong> Kuralı</div>
     <div class="trust-item"><i class="fas fa-clock"></i> <strong>18+</strong> Yıl Deneyim</div>
     <div class="trust-item"><i class="fas fa-map-marker-alt"></i> Ümraniye / İstanbul</div>
@@ -428,6 +442,8 @@
 </div>
 
 <div class="anchor-links">
+  <a href="#hangi-yil">Mart 2027 Tutarları</a>
+  <a href="#hesapla">Vergimi Hesapla</a>
   <a href="#nedir">GMSİ Nedir</a>
   <a href="#kira">Kira Geliri</a>
   <a href="#giderler">Gider Yöntemleri</a>
@@ -439,6 +455,25 @@
 </div>
 
 <main>
+  <section id="hangi-yil" class="card">
+    <h2>Mart 2027'de 2026 Kira Gelirini Beyan Edeceksiniz</h2>
+    <p class="section-lead">Beyannamede kiranın alındığı yılın tutarları geçerlidir. Mart 2027 için <strong>2026 sütununa</strong> bakın.
+      2027 sütunu gelecek yılın beyanı içindir.</p>
+    <div class="table-wrap">
+      <table class="dar">
+        <thead><tr><th>Sınır</th><th>2026 geliri<br>(Mart 2027 beyanı)</th><th>2027 geliri<br>(Mart 2028 beyanı)</th></tr></thead>
+        <tbody>
+          <tr><td>Konut kira istisnası</td><td><strong>58.000&nbsp;TL</strong></td><td>74.000&nbsp;TL</td></tr>
+          <tr><td>İstisnayı kaybettiren toplam gelir</td><td><strong>1.500.000&nbsp;TL</strong></td><td>1.900.000&nbsp;TL</td></tr>
+          <tr><td>İşyeri kirası beyan sınırı (stopajlı)</td><td><strong>400.000&nbsp;TL</strong></td><td>500.000&nbsp;TL</td></tr>
+          <tr><td>İşyeri kirası beyan sınırı (stopajsız)</td><td><strong>22.000&nbsp;TL</strong></td><td>28.000&nbsp;TL</td></tr>
+          <tr><td>Gayrimenkul satış kazancı istisnası</td><td><strong>150.000&nbsp;TL</strong></td><td>190.000&nbsp;TL</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Beyan için son gün <strong>31 Mart 2027</strong>. Çıkacak vergiyi <a href="#hesapla">hesaplama aracıyla</a> görebilirsiniz.</p>
+  </section>
+
   <section id="nedir" class="card">
     <h2>GMSİ (Gayrimenkul Sermaye İradı) Nedir?</h2>
     <p class="section-lead">
@@ -617,8 +652,41 @@
     </div>
   </section>
 
+  <section id="hesapla" class="card">
+    <h2>5. Kira Vergisi Hesaplama: 2026 Kirası, Mart 2027 Beyanı</h2>
+    <p class="section-lead">2026'da aldığınız kirayı yazın, beyanname gerekip gerekmediğini ve çıkacak vergiyi görün.
+      Yazdıklarınız kaydedilmez ve hiçbir yere gönderilmez.</p>
+    <form id="kiraForm" class="kira-form" autocomplete="off">
+      <div class="kf-alan">
+        <label for="kfKonut">Konut kirası, yıllık toplam (TL)</label>
+        <input type="text" inputmode="numeric" id="kfKonut" placeholder="Örn. 300.000" aria-describedby="kfKonutNot">
+        <small id="kfKonutNot">Aylık 25.000 TL aldıysanız 300.000 yazın. Ortaksanız yalnız kendi payınızı yazın.</small>
+      </div>
+      <div class="kf-alan">
+        <label for="kfIsyeri">İşyeri kirası, yıllık brüt (TL)</label>
+        <input type="text" inputmode="numeric" id="kfIsyeri" placeholder="Yoksa boş bırakın" aria-describedby="kfIsyeriNot">
+        <small id="kfIsyeriNot">Stopajlı kirada elinize geçen tutarı 0,80'e bölün.</small>
+      </div>
+      <div class="kf-alan">
+        <label for="kfDiger">Diğer gelirleriniz, yıllık brüt (TL)</label>
+        <input type="text" inputmode="numeric" id="kfDiger" placeholder="Yoksa boş bırakın" aria-describedby="kfDigerNot">
+        <small id="kfDigerNot">Maaş, emekli aylığı ve ikramiyesi, faiz, kâr payı. İstisna hakkınızı belirler.</small>
+      </div>
+      <div class="kf-alan">
+        <label for="kfGider">Belgeli gideriniz (TL)</label>
+        <input type="text" inputmode="numeric" id="kfGider" placeholder="İsteğe bağlı" aria-describedby="kfGiderNot">
+        <small id="kfGiderNot">Yazarsanız iki gider yöntemi karşılaştırılır. Konut kredisi faizini eklemeyin.</small>
+      </div>
+      <label class="kf-onay"><input type="checkbox" id="kfStopajsiz"> İşyerindeki kiracım stopaj kesmiyor (basit usul esnaf gibi)</label>
+      <label class="kf-onay"><input type="checkbox" id="kfEsnaf"> Esnaf, tüccar veya serbest meslek erbabıyım, yıllık beyanname veriyorum</label>
+    </form>
+    <div id="kfSonuc" class="kf-sonuc" aria-live="polite">Kira tutarını yazdığınızda sonuç burada görünür.</div>
+    <p class="disclaimer">Hesap 2026 gelirlerine aittir. Aynı beyannameye giren başka gelirler (birden fazla işverenden ücret, beyan sınırını aşan faiz veya kâr payı)
+      ile eğitim, sağlık, sigorta ve bağış indirimleri hesaba katılmaz. Bilgi amaçlıdır, kesin tutar beyannamede çıkar.</p>
+  </section>
+
   <section id="ornekler" class="card">
-    <h2>5. Örnek Hesaplar: Mart 2027'de Ne Kadar Kira Vergisi Çıkar?</h2>
+    <h2>6. Örnek Hesaplar: Mart 2027'de Ne Kadar Kira Vergisi Çıkar?</h2>
     <p class="section-lead">2026'da aldığınız kiraların vergisini gösterir. Tabloda tek gelirin konut kirası olduğu,
       58.000 TL istisnanın ve %15 götürü giderin uygulandığı varsayılmıştır.</p>
     <div class="table-wrap">
@@ -686,7 +754,7 @@
   </section>
 
   <section id="durumlar" class="card">
-    <h2>6. Sık Karşılaşılan Durumlar</h2>
+    <h2>7. Sık Karşılaşılan Durumlar</h2>
     <ul>
       <li><strong>Geçmiş yılların kirasını topluca aldım:</strong> Kira, tahsil ettiğiniz yılın geliridir. 2025 kirasını
       2026'da aldıysanız Mart 2027'de beyan edersiniz.</li>
@@ -710,7 +778,7 @@
   </section>
 
   <section id="indirimler" class="card">
-    <h2>7. Beyannamede Düşülebilecek Diğer Harcamalar</h2>
+    <h2>8. Beyannamede Düşülebilecek Diğer Harcamalar</h2>
     <p class="section-lead">Bu harcamalar kira gideri değildir. Gider düşüldükten sonra kalan gelirden ayrıca indirilir, götürü gider
       seçenler de yararlanır.</p>
     <div class="table-wrap">
@@ -811,6 +879,68 @@
     <p class="section-lead">İşyeri kirasında konut istisnası uygulanmaz. Kiracının %20 stopaj kestiği işyerlerinde stopaja tabi brüt kira geliri toplamı 2026 için 400.000 TL'yi (tarifenin ikinci gelir dilimi) aşarsa beyanname verilir. Kiracının stopaj yapmadığı işyeri kiralarında ise 2026 beyan sınırı 22.000 TL'dir.</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var ISTISNA=58000, GELIR_SINIRI=1500000, STOPAJLI=400000, STOPAJSIZ=22000, DAMGA='1.520,50 TL';
+  var TARIFE=[[190000,.15],[400000,.20],[1000000,.27],[5300000,.35],[Infinity,.40]];
+  var el=function(i){return document.getElementById(i);};
+  var form=el('kiraForm'), kutu=el('kfSonuc');
+  if(!form||!kutu) return;
+  var alanlar=['kfKonut','kfIsyeri','kfDiger','kfGider'].map(el);
+  function sayi(x){return Number(x.value.replace(/,.*$/,'').replace(/\D/g,''))||0;}
+  function tl(x){return Math.abs(x).toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:2})+'\u00a0TL';}
+  function vergi(m){var v=0,a=0;for(var i=0;i<TARIFE.length&&m>a;i++){v+=(Math.min(m,TARIFE[i][0])-a)*TARIFE[i][1];a=TARIFE[i][0];}return Math.round(v*100)/100;}
+  function satir(ad,a,b,k){return '<tr'+(k?' class="kf-toplam"':'')+'><td>'+ad+'</td><td>'+a+'</td>'+(b===null?'':'<td>'+b+'</td>')+'</tr>';}
+  function hesapla(){
+    var K=sayi(alanlar[0]),W=sayi(alanlar[1]),D=sayi(alanlar[2]),G=sayi(alanlar[3]);
+    var stopajsiz=el('kfStopajsiz').checked;
+    if(!K&&!W){kutu.innerHTML='Kira tutarını yazdığınızda sonuç burada görünür.';return;}
+    if(el('kfEsnaf').checked){
+      kutu.innerHTML='<strong class="kf-baslik">Kiranız, işinizin kazancıyla aynı beyannamede toplanır</strong>'+
+        (K?'<p>58.000 TL konut istisnası size uygulanmaz. %15 götürü giderle beyannameye eklenecek konut kirası <strong>'+tl(K*.85)+'</strong> olur.</p>':'')+
+        (W?'<p>İşyeri kiranız '+(stopajsiz?'yılda 22.000':'vergiye tabi diğer gelirlerinizle birlikte 400.000')+' TL\'yi aşarsa o da eklenir.</p>':'')+
+        '<p>Çıkacak vergi toplam kazancınıza göre değiştiği için burada tutar göstermiyoruz. <a href="#site-iletisim">Birlikte hesaplayalım</a>.</p>';
+      return;
+    }
+    var hak=!(K>ISTISNA&&K+W+D>GELIR_SINIRI), ist=hak?Math.min(K,ISTISNA):0, kv=K-ist;
+    var wDahil=W&&(stopajsiz?W>STOPAJSIZ:kv+W>STOPAJLI)?W:0, taban=kv+wDahil;
+    if(!taban){
+      var n=[];
+      if(K) n.push('Konut kiranız 58.000 TL istisna sınırını aşmıyor.');
+      if(W) n.push(stopajsiz?'Stopajsız işyeri kiranız 22.000 TL sınırını aşmıyor.':'Stopajlı işyeri kiranız 400.000 TL sınırını aşmıyor, ek vergi çıkmaz.');
+      kutu.innerHTML='<strong class="kf-baslik">Bu kira için beyanname gerekmez</strong><p>'+n.join(' ')+'</p>';
+      return;
+    }
+    var top=(kv?K:0)+wDahil, istK=kv?ist:0, stopaj=stopajsiz?0:wDahil*.2;
+    function yontem(gider){var m=Math.max(0,taban-gider),v=vergi(m);return{g:Math.min(gider,taban),m:m,v:v,n:Math.round((v-stopaj)*100)/100};}
+    var a=yontem(taban*.15), b=G?yontem(Math.round(G*taban/top*100)/100):null;
+    function s(ad,f,k){return satir(ad,f(a),b?f(b):null,k);}
+    var iade=function(x){return x.n<0;}, hepsi=iade(a)&&(!b||iade(b)), netAd=hepsi?'İade istenebilecek tutar':'Ödenecek vergi';
+    var h='<strong class="kf-baslik">Mart 2027\'de beyanname vermeniz gerekir</strong>';
+    if(K&&!hak) h+='<p>Kira dahil brüt geliriniz 1.500.000 TL\'yi aştığı için 58.000 TL istisna uygulanmadı.</p>';
+    if(W&&!wDahil) h+='<p>İşyeri kiranız '+(stopajsiz?'22.000':'400.000')+' TL sınırının altında kaldığı için beyannameye yazılmaz.</p>';
+    if(K&&!kv) h+='<p>Konut kiranız istisna içinde kaldığı için beyannameye yazılmaz.</p>';
+    h+='<div class="table-wrap"><table class="dar"><thead><tr><th>Hesap</th><th>Götürü gider</th>'+(b?'<th>Gerçek gider</th>':'')+'</tr></thead><tbody>'+
+      s('Beyan edilen kira',function(){return tl(top);})+
+      (istK?s('Konut istisnası',function(){return tl(istK);}):'')+
+      s('Düşülen gider',function(x){return tl(x.g);})+
+      s('Vergiye esas tutar',function(x){return tl(x.m);})+
+      s('Hesaplanan vergi',function(x){return tl(x.v);},!stopaj)+
+      (stopaj?s('Kesilen stopaj',function(){return tl(stopaj);})+s(netAd,function(x){return tl(x.n)+(!hepsi&&iade(x)?' iade':'');},true):'')+
+      '</tbody></table></div>';
+    var y=b&&b.v<a.v?b:a;
+    if(b&&a.v!==b.v) h+='<p><strong>'+(b.v<a.v?'Gerçek gider':'Götürü gider')+'</strong> yöntemi '+tl(a.v-b.v)+' daha az vergi çıkarıyor.'+(b.v>a.v?' Götürü gideri seçen iki yıl bu yöntemde kalır.':'')+'</p>';
+    if(y.n>0) h+='<p>Taksitler: 31 Mart 2027\'ye kadar <strong>'+tl(Math.round(y.n*50)/100)+'</strong>, 2 Ağustos 2027\'ye kadar <strong>'+tl(Math.round(y.n*50)/100)+'</strong>. İlk taksitle birlikte '+DAMGA+' damga vergisi de ödenir.</p>';
+    else h+='<p>Beyannamenin '+DAMGA+' damga vergisi ayrıca ödenir.</p>';
+    kutu.innerHTML=h;
+  }
+  alanlar.forEach(function(x){x.addEventListener('input',function(){
+    var v=x.value.replace(/,.*$/,'').replace(/\D/g,'').slice(0,12); x.value=v?Number(v).toLocaleString('tr-TR'):''; hesapla();});});
+  form.addEventListener('change',hesapla);
+  form.addEventListener('submit',function(e){e.preventDefault();hesapla();});
+})();
+</script>
 
 <script>
   const navToggle = document.getElementById('navToggle');
