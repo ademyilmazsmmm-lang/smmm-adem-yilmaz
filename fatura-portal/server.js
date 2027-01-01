@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2027-01-01-348";
+const SURUM = "2027-01-01-349";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -253,10 +253,10 @@ function xlsxMetin(buf) {
 /* TCMB döviz alış kuru: fatura tarihinden bir önceki iş günü (hafta sonu / resmî tatilde son yayımlanan gün). Kaynak: tcmb.gov.tr/kurlar/YYYYAA/GGAAYYYY.xml */
 const kurOnbellek = new Map();
 async function tcmbKur(para, tarih) {
-  if (!["USD", "EUR", "GBP"].includes(para)) throw new Error("Bu para birimi için kur alınamaz.");
+  if (!/^[A-Z]{3}$/.test(para) || para === "TRY") throw new Error("Bu para birimi için kur alınamaz.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih || "")) tarih = gib.trBugunStr();
   const ak = para + "|" + tarih, o0 = kurOnbellek.get(ak); if (o0 && Date.now() - o0.zaman < 6 * 3600e3) return o0.sonuc;
-  if (gib.MOCK) { const sonuc = { para, kur: { USD: 34.5, EUR: 37.25, GBP: 43.1 }[para], tarih: "2026-11-12", kaynak: "TCMB döviz alış (deneme)" }; kurOnbellek.set(ak, { zaman: Date.now(), sonuc }); return sonuc; }
+  if (gib.MOCK) { const sonuc = { para, kur: { USD: 34.5, EUR: 37.25, GBP: 43.1 }[para] || 0, tarih: "2026-11-12", kaynak: "TCMB döviz alış (deneme)" }; kurOnbellek.set(ak, { zaman: Date.now(), sonuc }); return sonuc; }
   const g = new Date(tarih + "T12:00:00Z"); let hata = "";
   for (let i = 0; i < 10; i++) {
     g.setUTCDate(g.getUTCDate() - 1); const Y = g.getUTCFullYear(), A = String(g.getUTCMonth() + 1).padStart(2, "0"), G = String(g.getUTCDate()).padStart(2, "0");
@@ -264,9 +264,10 @@ async function tcmbKur(para, tarih) {
     try {
       const r = await fetch("https://www.tcmb.gov.tr/kurlar/" + Y + A + "/" + G + A + Y + ".xml", { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0" } });
       if (r.status === 404) continue; if (!r.ok) { hata = "TCMB HTTP " + r.status; continue; }
-      const x = await r.text(), b = new RegExp('<Currency[^>]*CurrencyCode="' + para + '"[^>]*>([\\s\\S]*?)</Currency>', "i").exec(x), f = b && /<ForexBuying>\s*([\d.,]+)\s*<\/ForexBuying>/i.exec(b[1]), kur = f ? Number(f[1].replace(",", ".")) : 0;
+      const x = await r.text(), b = new RegExp('<Currency[^>]*CurrencyCode="' + para + '"[^>]*>([\\s\\S]*?)</Currency>', "i").exec(x), f = b && /<ForexBuying>\s*([\d.,]+)\s*<\/ForexBuying>/i.exec(b[1]), birim = Number((/<Unit>\s*(\d+)/i.exec((b && b[1]) || "") || [])[1]) || 1, kur = f ? Number(f[1].replace(",", ".")) / birim : 0; /* JPY gibi 100 birim üzerinden yayımlananlar */
+      if (!b) throw Object.assign(new Error("TCMB bu para birimi için kur yayımlamıyor."), { kesin: true });
       if (kur > 0) { const sonuc = { para, kur, tarih: Y + "-" + A + "-" + G, kaynak: "TCMB döviz alış" }; kurOnbellek.set(ak, { zaman: Date.now(), sonuc }); return sonuc; }
-    } catch (e) { hata = e && e.message || "TCMB'ye ulaşılamadı"; }
+    } catch (e) { if (e && e.kesin) throw e; hata = e && e.message || "TCMB'ye ulaşılamadı"; }
   }
   throw new Error("TCMB kuru alınamadı" + (hata ? " (" + hata + ")" : "") + "; kuru elle yazın.");
 }
@@ -1048,7 +1049,8 @@ async function api(req, res, yol) {
     /* ay ay fatura toplamları (kuruş, KDV hariç): sm/sk kesilen matrah ve KDV, am/ak gelen, zm/zk Z raporu; son 14 ay saklanır */
     if (g.fatAy && typeof g.fatAy === "object" && /^20\d{2}-(0[1-9]|1[0-2])$/.test(String(g.fatAy.ay || ""))) {
       const k = g.fatAy, kr = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.max(-1e13, Math.min(1e13, Math.round(Number(v))))), y = {}, s = (m.son = m.son || {});
-      for (const a of ["sm", "sk", "sa", "am", "ak", "aa", "zm", "zk", "zf", "okunmadi"]) y[a] = kr(k[a]); y.zd = ["var", "yok", "hata"].includes(k.zd) ? k.zd : ""; y.zo = k.zo === true; y.se = k.se === true; y.tam = k.tam === true; y.zaman = new Date().toISOString();
+      for (const a of ["sm", "sk", "sa", "am", "ak", "aa", "zm", "zk", "zf", "okunmadi", "dvAdet", "dvYok"]) y[a] = kr(k[a]); y.surum = k.surum === 2 ? 2 : 1; /* 2: döviz faturaları TL'ye çevrilmiş */
+      y.dv = (Array.isArray(k.dv) ? k.dv : []).slice(0, 6).filter((x) => x && /^[A-Z]{3}$/.test(String(x.p)) && Number(x.k) > 0).map((x) => ({ p: String(x.p), t: kr(x.t), k: Math.min(1e6, Number(x.k)), g: x.g === true })); y.zd = ["var", "yok", "hata"].includes(k.zd) ? k.zd : ""; y.zo = k.zo === true; y.se = k.se === true; y.tam = k.tam === true; y.zaman = new Date().toISOString();
       const hepsi = Object.assign({}, s.fatAy, { [k.ay]: y }); s.fatAy = Object.fromEntries(Object.keys(hepsi).sort().slice(-14).map((a) => [a, hepsi[a]])); depo.kaydet(mid);
     }
     /* elle girilen aylık Z raporu (kuruş): m KDV hariç satış, k KDV; GİB'deki kayıt gelince istemci onu kullanır */

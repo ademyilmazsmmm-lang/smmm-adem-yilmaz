@@ -257,7 +257,7 @@ function taslakFormu(v) {
 /* XML yoksa: GİB’in HTML görünümünden satır tablosu (başlıklarına göre) ve alıcı VKN’si; en iyi çaba */
 function htmlCoz(html) {
   const metin = (h) => xmlDecode(String(h).replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " "));
-  const kalemler = [];
+  const kalemler = []; let para = "";
   for (const tablo of html.match(/<table[\s\S]*?<\/table>/gi) || []) {
     const satirlar = tablo.match(/<tr[\s\S]*?<\/tr>/gi) || [];
     const hi = satirlar.findIndex((r) => /Mal\s*Hizmet/i.test(r) && /Miktar/i.test(r));
@@ -270,13 +270,14 @@ function htmlCoz(html) {
       const h = (r.match(/<t[hd][\s\S]*?<\/t[hd]>/gi) || []).map(metin);
       if (!h[iAd] || /^\d+$/.test(h[iAd]) && h.length < 4) continue;
       const mk = iMik >= 0 ? /([\d.,]+)\s*(\S*)/.exec(h[iMik] || "") : null;
+      if (!para) { const t = h.filter((_, i) => i !== iAd).join(" "), p = /\b(USD|EUR|GBP)\b|([$€£])/.exec(t); if (p) para = p[1] || { "$": "USD", "€": "EUR", "£": "GBP" }[p[2]]; } /* tutar hücrelerindeki para birimi */
       kalemler.push({ ad: h[iAd], miktar: mk ? sayiOku(mk[1].replace(/\./g, "")) || 1 : 1, birim: "C62", fiyat: iFiy >= 0 ? sayiOku((h[iFiy] || "").replace(/\./g, "")) : 0, kdv: iKdv >= 0 ? sayiOku((h[iKdv] || "").replace("%", "").replace(",", ".")) : 20, tev: 0, kod: "", istisna: "" });
     }
     if (kalemler.length) break;
   }
   if (!kalemler.length) throw new Error("HTML’de fatura satırı bulunamadı");
   const v = /(?:VKN|TCKN|VKN\/TCKN)[^\d]{0,12}(\d{10,11})/i.exec(metin(html));
-  return { kaynak: "html", alici: { unvan: "", vkn: v ? v[1] : "", vd: "", adres: "" }, kalemler };
+  return { kaynak: "html", alici: { unvan: "", vkn: v ? v[1] : "", vd: "", adres: "" }, kalemler, para: para || "TRY", kur: 0, tarih: "" };
 }
 function faturaVeriCikar(b) {
   let xml = "", html = "";
