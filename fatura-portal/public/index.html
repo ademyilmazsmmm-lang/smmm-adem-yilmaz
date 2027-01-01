@@ -1427,7 +1427,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function onayBaslat(x){
     var t = (x.tarih || "").split("-").reverse().join("-");
     son = { uuid: x.ettn, oid: null, hesap: null, imzali: false, tarih: t, kayit: null, mid: mSec };
-    $("onayBilgi").textContent = (x.belgeNo || "") + (x.tutar ? " · " + fmt(x.tutar) + " ₺" : ""); $("kodGir").value = ""; $("kodAlan").hidden = true;
+    $("onayBilgi").textContent = (x.belgeNo || "") + (x.tutar ? " · " + fmt(x.tutar) + " " + (PARASEM[x.para] || x.para || "₺") : ""); $("kodGir").value = ""; $("kodAlan").hidden = true;
     var od = $("onayDurum"); od.className = "durum"; od.textContent = "";
     $("onayPanel").hidden = false; $("onayPanel").scrollIntoView({ block: "start" }); /* anında: kaydırma animasyonu sürerken dokunuşlar kutuya ulaşmaz */
     var gu = gecUyariMetni(tarihIso(x.tarih));
@@ -1716,7 +1716,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       $("ozTaslak").textContent = taslaklar.length ? taslaklar.length + " bekliyor" : "yok"; tYuklendi = true;
       $("tRozet").hidden = !taslaklar.length; $("tRozet").textContent = taslaklar.length;
       $("tListe").innerHTML = taslaklar.map(function(x, i){
-        return '<div class="kayit' + (x.ettn === vurgula ? " yeni" : "") + '"><div class="ust2"><span>' + esc(x.alici) + " — " + esc(x.vkn) + '<br><small>' + esc(x.tarih) + " · " + esc(x.belgeNo) + (x.tutar ? " · " + fmt(x.tutar) + " ₺" : "") + '</small></span></div>' +
+        return '<div class="kayit' + (x.ettn === vurgula ? " yeni" : "") + '"><div class="ust2"><span>' + esc(x.alici) + " — " + esc(x.vkn) + '<br><small>' + esc(x.tarih) + " · " + esc(x.belgeNo) + (x.tutar ? " · " + fmt(x.tutar) + " " + (PARASEM[x.para] || x.para || "₺") : "") + '</small></span></div>' +
           '<div class="satir3"><button class="k" type="button" data-tg="' + i + '">Görüntüle</button><button class="k" type="button" data-td="' + i + '">Düzenle</button><button class="k" type="button" data-tp="' + i + '">Paylaş</button></div>' +
           '<div class="satir"><button class="btn" type="button" data-to="' + i + '" style="min-height:42px;padding:6px">Onayla</button><button class="btn tehlike" type="button" data-ts="' + i + '" style="min-height:42px;padding:6px">Taslağı sil</button></div></div>';
       }).join("");
@@ -3103,8 +3103,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     asilBorc: "Asıl borç", toplam: "Toplam", digerKurumOkunmamisTebligatSayisi: "Okunmamış tebligat", digerKurumOkunmusTebligatSayisi: "Okunmuş tebligat", digerKurumArsivlenmisTebligatSayisi: "Arşivlenmiş tebligat" };
   var TEKNIK = /^_|^(id|oid|dizin|uuid|ettn)$|(^|\.)(oid|id)$|Oid$|Id$|secure|key$|hash/i;
   function insanAd(k){ if (ETIKET[k]) return ETIKET[k]; var son = String(k).split(".").pop(); if (ETIKET[son]) return ETIKET[son]; var t = son.replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ])/g, "$1 $2").replace(/[_-]+/g, " ").toLocaleLowerCase("tr-TR"); return t.charAt(0).toLocaleUpperCase("tr-TR") + t.slice(1); }
-  function degerYaz(k, v){
-    if (typeof v === "number" && /tutar|borc|zam|toplam|odenecek|bedel|vergiler/i.test(k)) return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺";
+  function degerYaz(k, v, para){
+    if (typeof v === "number" && /tutar|borc|zam|toplam|odenecek|bedel|vergiler/i.test(k)) return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + (dovizMi(para) || "₺");
     var t = String(v), m = /^(\d{4})-(\d{2})-(\d{2})([T ]00:00:00(\.0+)?)?$/.exec(t); if (m) return m[3] + "." + m[2] + "." + m[1];
     m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(t); if (m) return m[3] + "." + m[2] + "." + m[1] + " " + m[4] + ":" + m[5];
     return t;
@@ -3113,9 +3113,9 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var an = Object.keys(r).filter(function(k){ return r[k] !== "" && !/^-+$/.test(String(r[k])) && !TEKNIK.test(k) && String(r[k]).length < 160; });
     var bas = an.filter(function(k){ return /^(unvan|belgeTuru|konu|baslik|vergiTuru|saticiUnvan|aciklama|tur)/i.test(k); })[0] || an[0];
     if (!bas) return "";
-    var h = '<div class="kayit"' + (r._gecmis ? ' style="border-left:4px solid #c0392b"' : "") + '><b>' + esc(degerYaz(bas, r[bas])) + '</b>';
+    var h = '<div class="kayit"' + (r._gecmis ? ' style="border-left:4px solid #c0392b"' : "") + '><b>' + esc(degerYaz(bas, r[bas], r.paraBirimi)) + '</b>';
     h += '<div class="not" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0">';
-    an.filter(function(k){ return k !== bas; }).slice(0, 14).forEach(function(k){ h += '<span>' + esc(insanAd(k)) + '</span><span style="color:var(--fg);overflow-wrap:anywhere">' + esc(degerYaz(k, r[k])) + '</span>'; });
+    an.filter(function(k){ return k !== bas; }).slice(0, 14).forEach(function(k){ h += '<span>' + esc(insanAd(k)) + '</span><span style="color:var(--fg);overflow-wrap:anywhere">' + esc(degerYaz(k, r[k], r.paraBirimi)) + '</span>'; });
     return h + '</div></div>';
   }
   /* ---- tebligat: önemli / diğer, kısa kartlar ---- */
@@ -4442,7 +4442,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   /* Bir ayın faturaları: kullanılabilir mi, ay kapanmadan mı okunmuş (kadar: o güne kadarki faturalar) */
   function fatAyBul(son, ay){
     var f = (son.fatAy || {})[ay], z = zBul(son, ay); if (!f || f.sm == null || f.am == null || (f.se && !z)) return null;
-    return { gelir: f.sm + (z ? z.m : 0), gider: f.am, sk: (f.sk || 0) + (z ? z.k : 0), ak: f.ak || 0, adet: (f.sa || 0) + (f.aa || 0) + (z ? 1 : 0), z: z, zEksik: zEksik(son, ay), okunmadi: f.okunmadi || 0, dv: dvMetin(f), dvYok: f.dvYok || 0, zaman: f.zaman, kadar: new Date(f.zaman) <= new Date(aySonu(ay) + "T23:59:59") };
+    return { gelir: f.sm + (z ? z.m : 0), gider: f.am, sk: (f.sk || 0) + (z ? z.k : 0), ak: f.ak || 0, adet: (f.sa || 0) + (f.aa || 0) + (z ? 1 : 0), z: z, zEksik: zEksik(son, ay), okunmadi: f.okunmadi || 0, dv: dvMetin(f), dvYok: f.dvYok || 0, eski: f.surum !== 2, zaman: f.zaman, kadar: new Date(f.zaman) <= new Date(aySonu(ay) + "T23:59:59") };
   }
   function dvMetin(f){ var l = f.dv || [], n = f.dvAdet || l.length; if (!l.length) return ""; return "Döviz TL’ye çevrildi: " + l.slice(0, 3).map(function(x){ return (x.g ? "gelen " : "kesilen ") + fmt(x.t) + " " + esc(x.p) + " (kur " + Number(x.k).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ")"; }).join(", ") + (n > 3 ? " ve " + (n - 3) + " fatura daha" : ""); }
   /* ---- Z raporu (yazar kasa): GİB'e düşmüşse oradan, düşmemişse elle girilen tutar. GİB kaydı gelince elle girilen kullanılmaz ---- */
@@ -4450,7 +4450,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function zKullanir(son){ var f = son.fatAy || {}; return Object.keys(son.zEl || {}).length > 0 || Object.keys(f).some(function(a){ return f[a].zd === "var" || f[a].zm || f[a].zo; }); }
   /* Ayın Z raporu beklenir mi: ay kapanmış ya da son günleri */
   function zBeklenir(ay){ var c = simdikiAy(); return ay < c || (ay === c && +bugunStr().slice(8) >= 28); }
-  function zYokMu(er){ return !er.girisGerek && /kay[ıi]t\s+(bulunama|yok)|bulunamam[ıi][şs]t[ıi]r|bildirim\s+(bulunama|yok)/i.test(er.message || ""); }
+  function zYokMu(er){ return !er.girisGerek && /kay[ıi]t\s+(bulunama|yok)|bulunamam[ıi][şs]t[ıi]r|bulunmamaktad[ıi]r|bildirim\s+(bulunama|yok)/i.test(er.message || ""); }
   function zEksik(son, ay){ var f = (son.fatAy || {})[ay]; return !!f && !zBul(son, ay) && zBeklenir(ay) && zKullanir(son); }
   var ZFORM = "";
   function zForm(son, ay){
@@ -4511,7 +4511,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     if (f) {
       var ay = function(x){ return (x.z ? msKv("Z raporundan gelir" + (x.z.el ? " (elle girildi)" : ""), kr2(x.z.m)) + (x.z.f ? msNot("Z raporunun " + kr2(x.z.f) + " kadarı faturalı satış; iki kez sayılmış olabilir.") : "") : "") + (x.dv ? msNot(x.dv) : "") + (x.okunmadi ? msNot(x.okunmadi + " fatura okunamadı, hesaba katılmadı.") : ""); };
       var ic = ay(f) + (f.z && f.z.el && ZFORM !== a ? '<div class="ms-dug">' + zDugme(a, "Z raporunu düzelt") + '</div>' : "") + (g ? msKv(ayAdi(c) + " gelir", kr2(g.gelir), "top") + msKv(ayAdi(c) + " gider", kr2(g.gider)) + ay(g) : "") + zs + msNot("KDV hariç · " + anaZaman(f.zaman) + " alındı. Kesilen ve gelen e-Arşiv faturalar" + (f.z ? " ile Z raporu" : "") + " toplamıdır.") + elle;
-      return msSat("fat", ayAdi(a) + (f.z ? " fatura ve Z raporu" : " faturaları"), f.kadar ? gunKisa(f.zaman) + " itibarıyla" : "", [kr2(f.gelir), kr2(f.gider)], "iki", ic, [f.dvYok ? f.dvYok + " döviz faturasının kuru bulunamadı, hesaba katılmadı" : "", ek ? "Z raporu eksik" : ""].filter(Boolean).join(" · "));
+      return msSat("fat", ayAdi(a) + (f.z ? " fatura ve Z raporu" : " faturaları"), f.kadar ? gunKisa(f.zaman) + " itibarıyla" : "", [kr2(f.gelir), kr2(f.gider)], "iki", ic, [f.dvYok ? f.dvYok + " döviz faturasının kuru bulunamadı, hesaba katılmadı" : "", ek ? "Z raporu eksik" : "", f.eski ? "Eski hesap; döviz faturası varsa “Güncelle”ye basın" : ""].filter(Boolean).join(" · "));
     }
     if (m && m.earsiv === false) return zs ? msSat("fat", "Z raporu", "", "—", "yok", zs, ek ? "Henüz eklenmedi" : "") : elle ? msSat("fat", "Z raporu", "Yazar kasa varsa", "—", "yok", elle) : "";
     var kd = son.kdv || {}, d = kd.onceki || kd.cari, kt = function(x){ return x == null ? "—" : kr2(x); };

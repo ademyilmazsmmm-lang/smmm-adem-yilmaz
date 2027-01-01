@@ -243,7 +243,9 @@ function ublCoz(xml) {
     };
   }).filter((k) => k.ad);
   if (!kalemler.length) throw new Error("XML’de fatura satırı yok");
-  const para = ublMetin(xml, "DocumentCurrencyCode"), tarih = ublMetin(xml, "IssueDate"), kur = sayiOku(ublMetin(ublBlok(xml, "PricingExchangeRate")[0] || "", "CalculationRate"));
+  /* para birimi: belge başlığı; başlık TRY ise satır tutarlarındaki currencyID (GİB görünümü bunu yazar). Kur: belgedeki kur alanlarından ilk dolu olan */
+  const bas = ublMetin(xml, "DocumentCurrencyCode"), sat = (/<(?:\w+:)?PriceAmount[^>]*currencyID="([A-Z]{3})"/.exec(xml) || [])[1] || "", para = sat && (!/^[A-Z]{3}$/.test(bas) || bas === "TRY") ? sat : bas, tarih = ublMetin(xml, "IssueDate");
+  const kur = ["PricingExchangeRate", "TaxExchangeRate", "PaymentExchangeRate"].map((a) => sayiOku(ublMetin(ublBlok(xml, a)[0] || "", "CalculationRate"))).find((k) => k > 0) || 0;
   return { kaynak: "xml", alici: { unvan, vkn, vd, adres }, kalemler, para: /^[A-Z]{3}$/.test(para) ? para : "TRY", kur: kur > 0 ? kur : 0, tarih: /^\d{4}-\d{2}-\d{2}$/.test(tarih) ? tarih : "" };
 }
 /* GİB'den okunan taslak verisini (faturaVerisi çıktısı) Yeni fatura formunun biçimine çevirir: programdan açılmamış taslağın düzenlenmesi için.
@@ -253,6 +255,12 @@ function taslakFormu(v) {
   const tip = kalemler.some((k) => k.ozelNeden) ? "OZELMATRAH" : kalemler.some((k) => k.istisna) ? "ISTISNA" : kalemler.some((k) => k.tev > 0) ? "TEVKIFAT" : "SATIS";
   const a = v.alici || {}, para = /^[A-Z]{3}$/.test(v.para || "") ? v.para : "TRY";
   return { alici: { unvan: a.unvan || "", vkn: a.vkn || "", vd: a.vd || "", adres: a.adres || "", ulke: "", eposta: "" }, tip, para, kur: para === "TRY" ? 0 : (v.kur || 0), dahil: false, kalemler, notEk: "", notIrsaliye: true };
+}
+/* Dövizli faturanın HTML görünümünde TL toplamı da yazar: kur = TL toplam / döviz toplam */
+function htmlKur(t, para) {
+  if (!para) return 0; const n = (x) => sayiOku(String(x || "").replace(/\./g, "")), S = "\\s*:?\\s*([\\d.]+,\\d{2})\\s*";
+  const tl = new RegExp("Mal\\s*Hizmet\\s*Toplam\\s*Tutar[ıi]\\s*\\(TL\\)" + S + "TL", "i").exec(t), dv = new RegExp("Mal\\s*Hizmet\\s*Toplam\\s*Tutar[ıi]" + S + para, "i").exec(t);
+  return tl && dv && n(dv[1]) > 0 ? Math.round(n(tl[1]) / n(dv[1]) * 1e6) / 1e6 : 0;
 }
 /* XML yoksa: GİB’in HTML görünümünden satır tablosu (başlıklarına göre) ve alıcı VKN’si; en iyi çaba */
 function htmlCoz(html) {
@@ -277,7 +285,7 @@ function htmlCoz(html) {
   }
   if (!kalemler.length) throw new Error("HTML’de fatura satırı bulunamadı");
   const v = /(?:VKN|TCKN|VKN\/TCKN)[^\d]{0,12}(\d{10,11})/i.exec(metin(html));
-  return { kaynak: "html", alici: { unvan: "", vkn: v ? v[1] : "", vd: "", adres: "" }, kalemler, para: para || "TRY", kur: 0, tarih: "" };
+  return { kaynak: "html", alici: { unvan: "", vkn: v ? v[1] : "", vd: "", adres: "" }, kalemler, para: para || "TRY", kur: htmlKur(metin(html), para), tarih: "" };
 }
 function faturaVeriCikar(b) {
   let xml = "", html = "";

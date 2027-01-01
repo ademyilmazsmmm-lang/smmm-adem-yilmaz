@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2027-01-01-350";
+const SURUM = "2027-01-02-351";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -1205,7 +1205,7 @@ async function api(req, res, yol) {
       let degisti = false; for (const [u, k] of Object.entries(m.taslaklar || {})) { if (!k || k.tarih < g.bas || k.tarih > g.bit || Date.now() - new Date(k.zaman).getTime() < 36e5) continue; const b = liste.find((x) => x.ettn === u); if (!b || b.durum !== "Onaylanmadı") degisti = taslakBirak(m, u) || degisti; }
       if (degisti) depo.kaydet(mid);
     }
-    for (const b of liste) { const k = taslakOku(m, b.ettn) || (m.gecmis || []).filter((x) => x.id === b.ettn)[0]; if (k && k.hesap && k.mukellefId === m.id) b.tutar = k.hesap.odenecek; } // tutar GİB listesinde yok; bu programdan açılanlar için bilinir
+    for (const b of liste) { const k = taslakOku(m, b.ettn) || (m.gecmis || []).filter((x) => x.id === b.ettn)[0]; if (k && k.hesap && k.mukellefId === m.id) { b.tutar = k.hesap.odenecek; b.para = k.para || "TRY"; } } // tutar GİB listesinde yok; bu programdan açılanlar için bilinir
     return cevap(res, 200, { belgeler: liste });
   }
   if (yol === "/api/taslak-duzenle") { /* taslağı Yeni fatura formunda düzenlemek için içeriği: bu programdan açıldıysa kayıtlı form, değilse GİB'in XML'i */
