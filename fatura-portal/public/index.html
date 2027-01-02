@@ -662,7 +662,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <h2 class="sbas" id="vdBaslik" tabindex="-1">Vergi Dairesi</h2>
     <div id="vdBaglan" style="display:grid;gap:10px">
       <div class="vdbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/></svg><span><b>Bağlı değilsiniz</b><small>Kod bir kez yazılır, bütün bölümler açılır.</small></span><button class="btn" type="button" id="vdKodIste">Kod al</button></div>
-      <div id="vdKodKutu" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><small class="not" style="flex:1 1 100%">Resimdeki kodu küçük harfle yazın.</small><img id="vdKodResim" alt="Doğrulama kodu" style="height:50px;border:1px solid var(--line2);border-radius:6px;background:#fff"><input id="vdKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:auto;min-width:0;flex:1 1 4.5em;max-width:9em"><button class="btn" type="button" id="vdGiris" style="flex:1 1 5em">Bağlan</button></div>
+      <div id="vdKodKutu" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><img id="vdKodResim" alt="Doğrulama kodu" style="height:50px;border:1px solid var(--line2);border-radius:6px;background:#fff"><input id="vdKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:auto;min-width:0;flex:1 1 4.5em;max-width:9em"><button class="btn" type="button" id="vdGiris" style="flex:1 1 5em">Bağlan</button></div>
     </div>
     <div id="vdBagli" style="display:none;justify-content:space-between;align-items:center;gap:8px"><span class="not" style="margin:0">✓ Dijital Vergi Dairesi’ne bağlı</span><button class="k" type="button" id="vdKapat">Kapat</button></div>
     <div id="vdSeg">
@@ -809,7 +809,6 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <div class="card" id="anaGunc" hidden style="gap:10px">
       <div class="gkod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></svg><span><b id="gBaslik">Bilgileri yenile</b><small id="gSon"></small></span><button class="btn" type="button" id="gKodAl">Kod al</button><button type="button" id="gSimdiDegil" aria-label="Şimdi değil, gizle">✕</button></div>
       <div id="gKodlar" style="display:none;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-        <p class="not" style="margin:0;grid-column:1/-1">Vergi Dairesi kodunu küçük harfle, SGK kodunu resimdeki gibi yazın.</p>
         <div id="gVdKutu" style="display:grid;gap:6px"><b style="font-size:.85rem">Dijital Vergi Dairesi</b><img id="gVdResim" alt="Vergi dairesi doğrulama kodu" style="max-width:100%;height:50px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px"><input id="gVdKod" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" style="text-transform:lowercase" placeholder="Resimdeki kod"></div>
         <div id="gSgkKutu" style="display:grid;gap:6px"><b style="font-size:.85rem">SGK</b><img id="gSgkResim" alt="SGK güvenlik kodu" style="max-width:100%;height:50px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px"><input id="gSgkKod" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Resimdeki kod"></div>
       </div>
@@ -839,7 +838,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <div id="bankaBolum" hidden style="display:grid;gap:10px">
       <p class="not" style="margin:0">Bankaların istediği evraklar: e-Vergi levhası, faaliyet belgesi, imza sirküleri; geçmiş yılların kurumlar / gelir vergisi beyannamesi, bu yılın son geçici vergi beyannamesi ve (bilanço esaslı mükellefte) mizanlar. İşaretleyip <b>toplu paylaşın</b> (WhatsApp vb.) ya da <b>tek e-postayla</b> gönderin.</p>
       <div id="bkBaglan" hidden style="display:grid;gap:8px;padding:12px;border:1px dashed var(--line2);border-radius:var(--r2)">
-        <span class="not" style="margin:0">Levha ve beyannameler Dijital Vergi Dairesi’nden alınır; doğrulama kodu gerekir. Resimdeki kodu küçük harfle yazın.</span>
+        <span class="not" style="margin:0">Levha ve beyannameler Dijital Vergi Dairesi’nden alınır; doğrulama kodu gerekir.</span>
         <button class="btn ikincil" type="button" id="bkKodIste">Doğrulama kodu al</button>
         <div id="bkKodKutu" style="display:none;gap:8px;align-items:center"><img id="bkKodResim" alt="Doğrulama kodu" style="height:50px;min-width:120px;border:1px solid var(--line2);border-radius:6px;background:#fff"><input id="bkKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:7em"><button class="btn" type="button" id="bkGiris">Bağlan</button></div>
       </div>
