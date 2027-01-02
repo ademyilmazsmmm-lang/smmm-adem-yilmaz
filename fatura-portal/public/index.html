@@ -386,15 +386,22 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
 #gorunum .not{padding:8px 12px}
 
 /* giriş */
-#giris{max-width:400px;margin:0 auto;padding:12vh 16px 40px;display:flex;flex-direction:column;gap:16px}
-#giris .marka{flex-direction:column;align-items:flex-start;gap:12px;margin:0}
-#giris .logo{width:52px;height:52px;border-radius:14px}
-#giris .logo svg{width:28px;height:28px}
-#giris .gbas{font-size:1.65rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
-#giris .gaciklama{margin:0 0 10px;font-size:1.02rem;color:var(--fg);line-height:1.35}
-#giris .gozel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--muted)}
-#giris .gozel li{display:flex;gap:8px;align-items:flex-start;line-height:1.3}
-#giris .gozel li::before{content:"✓";color:var(--accent);font-weight:700;flex:none}
+#giris{max-width:420px;margin:0 auto;padding:max(28px,7vh) 16px 32px;display:flex;flex-direction:column;gap:20px}#giris[hidden]{display:none}
+#giris .marka{align-items:center;gap:14px;margin:0}
+#giris .logo{width:56px;height:56px;border-radius:15px}
+#giris .gbas{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;margin:0}
+#giris .gaciklama{margin:3px 0 0;font-size:.92rem;color:var(--muted);line-height:1.35}
+#giris .gozel{display:none}
+#giris .gsag{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#girisForm{gap:14px;padding:18px 16px}#girisForm h2{margin:0;font-size:1.25rem;letter-spacing:-.01em}#girisForm .not{margin:0}#girisYazi:empty,#girisDurum:empty,#girisAnaEkran:empty{display:none}#girisForm label[for]{margin-bottom:5px}#girisForm>div:has(>input[hidden]){display:none}#girisForm .btn{min-height:50px}
+#htAc::after{transition:transform .15s}#htAc[aria-expanded=true]::after{transform:rotate(135deg)}#htForm{padding:12px 14px 16px;display:grid;gap:10px;border-bottom:1px solid var(--line);position:relative}#htForm .not{margin:0}
+#giris .vdg:not(:has(>div>button:not([hidden]))){display:none}#girisSurum{margin:8px 0 0;font-size:.75rem;color:var(--muted)}
+@media (min-width:960px){
+  #giris{max-width:940px;min-height:100vh;padding:40px 24px;display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:72px;row-gap:28px;align-content:center;align-items:center}
+  #giris .marka{flex-direction:column;align-items:flex-start;gap:20px}#giris .logo{width:72px;height:72px;border-radius:19px}#giris .gbas{font-size:2.2rem}#giris .gaciklama{font-size:1.1rem;margin-top:8px}
+  #giris .gozel{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px;font-size:1rem}#giris .gozel li{display:flex;gap:12px;align-items:center}#giris .gozel svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #giris .imza{grid-column:1/-1}
+}
 
 @media (min-width:960px){
   .sayfa{padding-bottom:40px}
@@ -435,15 +442,14 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
 </head>
 <body>
 <main id="giris" hidden>
-  <div class="marka"><div class="logo"><img alt="" src="/ikon.svg"></div><div><h1 class="gbas">Mükellef Portalı</h1><p class="gaciklama">Fatura, vergi dairesi ve SGK işlemleriniz <b>tek ekranda</b>.</p><ul class="gozel"><li>e-Arşiv fatura kesin, tahsilatı takip edin</li><li>Vergi borcu, tebligat ve e-Vergi levhası</li><li>SGK bildirge ve hizmet dökümü</li></ul></div></div>
-  <button class="btn ikincil" type="button" id="tanitimBtn" style="margin:0 0 12px">▶ Tanıtım videosunu izle (2 dk)</button>
-  <div id="girisAnaEkran" style="margin:0 0 12px"></div>
+  <div class="marka"><div class="logo"><img alt="" src="/ikon.svg"></div><div><h1 class="gbas">Mükellef Portalı</h1><p class="gaciklama">Fatura, vergi dairesi ve SGK tek ekranda</p><ul class="gozel"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6zM15 2v5h4M9 14h6M12 11v6"/></svg>e-Arşiv fatura kesin</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>Vergi borcu, tebligat ve e-Vergi levhası</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>SGK borcu, bildirge ve hizmet dökümü</li></ul></div></div>
+  <div class="gsag">
   <form class="card" id="girisForm">
+    <h2 id="girisBaslik">Giriş yap</h2>
     <p class="not" id="girisYazi"></p>
-    <p class="not" id="girisSurum" style="font-size:.75rem"></p>
-    <input id="k1" placeholder="Kullanıcı adı" aria-label="Kullanıcı adı" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <input type="password" id="s1" placeholder="Şifre" aria-label="Şifre" autocomplete="new-password">
-    <input type="password" id="s2" placeholder="Şifre (tekrar)" aria-label="Şifre tekrar" autocomplete="new-password" hidden>
+    <div><label for="k1">Kullanıcı adı</label><input id="k1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    <div><label for="s1">Şifre</label><input type="password" id="s1" autocomplete="new-password"></div>
+    <div><label for="s2">Şifre (tekrar)</label><input type="password" id="s2" autocomplete="new-password" hidden></div>
     <button class="btn" type="submit" id="girisBtn">Aç</button>
     <div class="durum" id="girisDurum" role="status"></div>
     <div id="yedekSecenek" hidden style="display:flex;flex-direction:column;gap:8px">
@@ -451,9 +457,10 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       <label class="k" style="margin:0;cursor:pointer;text-align:center">Yedek dosyasından geri yükle<input type="file" id="yedekDosya" accept="application/json,.json" hidden></label>
     </div>
   </form>
-  <button class="k" type="button" id="htAc" hidden style="margin:12px 0 0;width:100%">Kullanıcı adı ve şifre talep et</button>
-  <form class="card" id="htForm" hidden style="position:relative;margin-top:10px">
-    <p class="not" style="margin:0">Mükellefimizseniz giriş bilgilerinizi ofisimizden talep edebilirsiniz. Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
+  <section class="vdg"><h3>Yardım</h3><div>
+  <button type="button" id="htAc" aria-expanded="false" aria-controls="htForm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span><b>Kullanıcı adı ve şifre iste</b><small>Mükellefimizseniz ofisten talep edin</small></span></button>
+  <form id="htForm" hidden>
+    <p class="not">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
     <input id="htAd" placeholder="Ad soyad / firma unvanı" aria-label="Ad soyad ya da firma unvanı" maxlength="100" autocomplete="name">
     <input id="htTel" type="tel" inputmode="tel" placeholder="Cep telefonu (05XX XXX XX XX)" aria-label="Cep telefonu" maxlength="20" autocomplete="tel">
     <input id="htVkn" inputmode="numeric" placeholder="VKN / TC kimlik no (isteğe bağlı)" aria-label="VKN ya da TC kimlik no" maxlength="11" autocomplete="off">
@@ -462,7 +469,11 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <button class="btn" type="submit" id="htGonder">Talebi ofise gönder</button>
     <div class="durum" id="htDurum" role="status"></div>
   </form>
-  <div class="imza"><b data-ofis="ad">Adem Yılmaz</b><span data-ofis="unvan-ay"> · Serbest Muhasebeci Mali Müşavir</span><br><a data-ofis="web" href="https://smmmyilmaz.com" target="_blank" rel="noopener">smmmyilmaz.com</a></div>
+  <button type="button" id="tanitimBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM10 8.5v7l5.5-3.5z"/></svg><span><b>Tanıtım videosu</b><small>2 dakikada portalı tanıyın</small></span></button>
+  </div></section>
+  <div id="girisAnaEkran"></div>
+  </div>
+  <div class="imza"><b data-ofis="ad">Adem Yılmaz</b><span data-ofis="unvan-ay"> · Serbest Muhasebeci Mali Müşavir</span><br><a data-ofis="web" href="https://smmmyilmaz.com" target="_blank" rel="noopener">smmmyilmaz.com</a><p id="girisSurum"></p></div>
 </main>
 
 <div id="tanitimPerde" hidden role="dialog" aria-modal="true" aria-label="Mükellef Portalı tanıtım videosu">
@@ -1040,13 +1051,13 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   /* Giriş ekranı sunucu durumuna göre: giriş / ilk kurulum (ofis hesabı) / eski tek kullanıcılı kayıttan taşıma */
   function girisKipi(){
     $("yedekSecenek").hidden = kurulu; $("yeniKurulum").hidden = true; $("k1").hidden = false;
-    $("htAc").hidden = !kurulu; if (!kurulu) $("htForm").hidden = true;
-    if (kurulu) { $("girisYazi").textContent = "Devam etmek için kullanıcı adı ve şifrenizi girin."; $("s2").hidden = true; $("girisBtn").textContent = "Giriş yap"; }
-    else if (eskiKayit) { $("girisYazi").textContent = "Eski tek kullanıcılı kayıt bulundu. Ofis hesabınız için yeni bir kullanıcı adı belirleyin ve eski uygulama şifrenizi yazın; kayıtlarınız mükellef başına ayrılarak yeni yapıya taşınır (eski dosya yedek olarak saklanır)."; $("s2").hidden = true; $("girisBtn").textContent = "Taşı ve gir"; }
-    else { $("girisYazi").textContent = "İlk kurulum — ofis hesabı: bir kullanıcı adı ve şifre belirleyin (şifre en az " + sifreMin + " karakter). Mükellef hesaplarını sonra Ayarlar’dan açarsınız."; $("s2").hidden = false; $("girisBtn").textContent = "Kur"; }
+    $("htAc").hidden = !kurulu; if (!kurulu) { $("htForm").hidden = true; $("htAc").setAttribute("aria-expanded", "false"); }
+    if (kurulu) { $("girisBaslik").textContent = "Giriş yap"; $("girisYazi").textContent = ""; $("s2").hidden = true; $("girisBtn").textContent = "Giriş yap"; }
+    else if (eskiKayit) { $("girisBaslik").textContent = "Yeni yapıya geçiş"; $("girisYazi").textContent = "Eski tek kullanıcılı kayıt bulundu. Ofis hesabınız için yeni bir kullanıcı adı belirleyin ve eski uygulama şifrenizi yazın; kayıtlarınız mükellef başına ayrılarak yeni yapıya taşınır (eski dosya yedek olarak saklanır)."; $("s2").hidden = true; $("girisBtn").textContent = "Taşı ve gir"; }
+    else { $("girisBaslik").textContent = "İlk kurulum"; $("girisYazi").textContent = "Ofis hesabı için bir kullanıcı adı ve şifre belirleyin (şifre en az " + sifreMin + " karakter). Mükellef hesaplarını sonra Ayarlar’dan açarsınız."; $("s2").hidden = false; $("girisBtn").textContent = "Kur"; }
   }
   function yedekKipi(y){
-    yedek = y; $("s2").hidden = true; $("girisBtn").textContent = "Yedekten aç"; $("yeniKurulum").hidden = false;
+    yedek = y; $("s2").hidden = true; $("girisBaslik").textContent = "Yedekten aç"; $("girisBtn").textContent = "Yedekten aç"; $("yeniKurulum").hidden = false;
     $("girisYazi").textContent = "Sunucuda kayıt bulunamadı (sunucu sıfırlanmış olabilir), ama " + (y.zaman && y.zaman !== "dosya" ? new Date(y.zaman).toLocaleString("tr-TR") + " tarihli " : "") + "şifreli yedek var. " +
       (y.paket ? "Ofis kullanıcı adınızı ve şifrenizi yazıp “Yedekten aç”a basın." : "Bu eski tek kullanıcılı bir yedek: ofis hesabınız için yeni bir kullanıcı adı belirleyin, eski uygulama şifrenizi yazıp “Yedekten aç”a basın.");
   }
@@ -2862,7 +2873,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     $("ayarIc").innerHTML = h; aySimge(); mAyAraUygula(); sifreleriHazirla($("ayarIc")); yedekYazi(); yansiYazi(); if (ROL === "ofis" && !PERSONEL) { personelYukle(); girisKayitYukle(); }
   }
   /* Giriş ekranından kullanıcı adı / şifre talebi (giriş yapmamış mükellef ofise ad + telefon bırakır) */
-  $("htAc").addEventListener("click", function(){ var f = $("htForm"); f.hidden = !f.hidden; if (!f.hidden) { $("htDurum").textContent = ""; f.scrollIntoView({ behavior: "smooth", block: "center" }); odakla($("htAd")); } });
+  $("htAc").addEventListener("click", function(){ var f = $("htForm"); f.hidden = !f.hidden; this.setAttribute("aria-expanded", f.hidden ? "false" : "true"); if (!f.hidden) { $("htDurum").textContent = ""; f.scrollIntoView({ behavior: "smooth", block: "center" }); odakla($("htAd")); } });
   $("htForm").addEventListener("submit", function(e){
     e.preventDefault(); var d = $("htDurum"), b = $("htGonder"); d.className = "durum"; d.textContent = "Gönderiliyor…"; b.disabled = true;
     api("/api/hesap-talep", "POST", { ad: $("htAd").value, tel: $("htTel").value, vkn: $("htVkn").value, not: $("htNot").value, web: $("htWeb").value }).then(function(){
