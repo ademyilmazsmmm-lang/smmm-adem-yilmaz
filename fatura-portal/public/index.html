@@ -17,17 +17,17 @@
 <style>
 :root{
   --bg:#f2f4f3;--surface:#f7f9f8;--surface2:#eef2f0;--field:#fff;--open:#e6edea;--fg:#0f1d19;--muted:#5d6b66;--line:#dfe5e2;--line2:#cfd8d4;
-  --accent:#0d6b55;--accent2:#0a5544;--accent-fg:#fff;--accent-soft:#e2f1eb;--danger:#b3261e;--danger-soft:#fbe9e7;--warn:#8a5200;--warn-soft:#fdf0d8;
+  --accent:#0d6b55;--accent2:#0a5544;--accent-fg:#fff;--accent-soft:#e2f1eb;--gk:#0d6b55;--gk-fg:#fff;--danger:#b3261e;--danger-soft:#fbe9e7;--warn:#8a5200;--warn-soft:#fdf0d8;
   --shadow:0 1px 2px rgba(16,30,25,.05),0 4px 14px rgba(16,30,25,.05);--r:14px;--r2:10px;
   --nav-h:64px;--safe:env(safe-area-inset-bottom,0px)
 }
 @media (prefers-color-scheme:dark){:root:not([data-tema="acik"]){
   --bg:#0b1210;--surface:#111a17;--surface2:#0d1512;--field:#16211d;--open:#0a110e;--fg:#e6eeea;--muted:#97a8a1;--line:#24312c;--line2:#2f3f39;
-  --accent:#56c6a6;--accent2:#7ad6bb;--accent-fg:#06110d;--accent-soft:#163029;--danger:#f19389;--danger-soft:#3a1c19;--warn:#eab866;--warn-soft:#33270f;
+  --accent:#56c6a6;--accent2:#7ad6bb;--accent-fg:#06110d;--accent-soft:#163029;--gk:#16463a;--gk-fg:#e6eeea;--danger:#f19389;--danger-soft:#3a1c19;--warn:#eab866;--warn-soft:#33270f;
   --shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
 :root[data-tema="koyu"]{
   --bg:#0b1210;--surface:#111a17;--surface2:#0d1512;--field:#16211d;--open:#0a110e;--fg:#e6eeea;--muted:#97a8a1;--line:#24312c;--line2:#2f3f39;
-  --accent:#56c6a6;--accent2:#7ad6bb;--accent-fg:#06110d;--accent-soft:#163029;--danger:#f19389;--danger-soft:#3a1c19;--warn:#eab866;--warn-soft:#33270f;
+  --accent:#56c6a6;--accent2:#7ad6bb;--accent-fg:#06110d;--accent-soft:#163029;--gk:#16463a;--gk-fg:#e6eeea;--danger:#f19389;--danger-soft:#3a1c19;--warn:#eab866;--warn-soft:#33270f;
   --shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
 :root[data-tema="acik"]{color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -157,6 +157,17 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 #bkKodKutu{flex-wrap:wrap}#bkKodKutu{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px}#bkKodKutu[style*="display: none"],#bkKodKutu[style*="display:none"]{display:none!important}#bkKodKutu img{width:100%;height:auto;max-height:50px;min-width:0!important;object-fit:contain}#bkKodKutu input{width:100%!important;min-width:0}#bkKodKutu .btn{padding-left:12px;padding-right:12px}
 #bkYillar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}#bkYillar .chip{justify-content:center;padding:4px!important;font-size:.9rem;min-height:44px!important;height:44px;border-radius:12px!important;gap:5px!important}#bkYillar .chip input{width:18px;height:18px;margin:0;flex:none}
 #bkListe,#bkListe .a2-kart{min-width:0}#bkListe .a2-sat>div{min-width:0;overflow-wrap:anywhere}
+#vdHizli{display:flex;gap:6px;flex-wrap:wrap}#vdHizli svg,#geTb{display:none}
+.liste>#vdKart.ge{background:none;border:0;box-shadow:none;padding:0 0 64px;gap:12px;position:relative}#vdKart.ge>#vdBagli{display:none!important}#vdKart.ge>#vdNot{order:8;margin:0 2px}#vdKart.ge>#vdTani{order:9}
+#gePaylas{position:absolute;right:0;top:30px;width:46px;height:46px;border:0;background:none;color:var(--accent);cursor:pointer;display:grid;place-items:center}#gePaylas[hidden]{display:none}#gePaylas svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#vdKart.ge #vdTarih:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:0!important;border-radius:18px;background:none}
+#vdKart.ge #vdHizli{flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}#vdKart.ge #vdHizli::-webkit-scrollbar{display:none}#vdKart.ge #vdHizli .chip{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border-radius:12px;background:var(--field);white-space:nowrap}#vdKart.ge #vdHizli .chip[aria-pressed=true]{background:var(--accent-soft)}#vdKart.ge #vdHizli svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+#vdKart.ge #geTb{display:block;background:var(--gk);color:var(--gk-fg);padding:14px 16px 4px;border-radius:18px 18px 0 0;font-weight:600}#vdKart.ge #vdTarih .satir{background:var(--gk);padding:6px 16px 16px;border-radius:0 0 18px 18px;margin:0}#vdKart.ge #vdTarih label{color:var(--gk-fg);opacity:.9}#vdKart.ge #vdTarih input{background:color-mix(in srgb,#000 24%,var(--gk));color:var(--gk-fg);border-color:transparent;font-weight:600;color-scheme:dark}
+#vdKart.ge #vdSorgula{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);border-radius:18px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px}#vdKart.ge #vdSorgula[hidden]{display:none}#vdSorgula svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media(min-width:760px){#vdKart.ge #vdHizli{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0}}
+#geAlt{background:var(--gk);color:var(--gk-fg)}@media(min-width:960px){body .galtbar{bottom:0;padding-left:max(16px,calc((100vw - 1120px)/2 + 16px))}}
+#geTop{font-size:1.02rem;font-weight:700;font-variant-numeric:tabular-nums}
+.gf{background:var(--field);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 3px rgba(16,30,25,.14)}.gf>summary{list-style:none;cursor:pointer;display:grid;gap:3px;padding:15px 16px;color:var(--muted);font-size:.95rem;font-weight:400;line-height:1.3}.gf>summary::-webkit-details-marker{display:none}.gf>summary::after{content:none!important}.gf-ad{color:var(--fg);font-size:1.05rem;letter-spacing:.01em;overflow-wrap:anywhere}.gf-alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:.92em}@media(max-width:380px){.gf-alt{font-size:.85em}}.gf-alt b{margin-left:auto;font-weight:700;white-space:nowrap}.gf-dr{font-weight:600;color:var(--warn)}.gf-dr.kotu{color:var(--danger)}.gf-ic{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;padding:11px 16px 15px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}.gf-ic b{font-weight:500;color:var(--fg);text-align:right;overflow-wrap:anywhere}
 /* ---- v355: Ana, e-Arşiv, SGK, Belge ve Ayarlar aynı satır düzeninde ---- */
 .vdg .yokyazi{padding:14px;margin:0}.vdg .sdic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 14px 14px 48px}.vdg .sdic .btn{min-height:44px;text-decoration:none}.vdg .sdic [data-pshare-d]:empty{display:none}
 .liste>.card.duz1{background:none;border:0;box-shadow:none;padding:0;gap:14px}.liste>.card.beyaz{background:var(--surface);border-color:var(--line)}
@@ -660,6 +671,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   <div class="card" id="vdKart">
     <button type="button" class="geri" id="vdGeri" hidden><i aria-hidden="true"></i>Vergi Dairesi</button>
     <h2 class="sbas" id="vdBaslik" tabindex="-1">Vergi Dairesi</h2>
+    <button type="button" id="gePaylas" hidden aria-label="Gelen faturaları paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 3a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM6 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM18 16a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg></button>
     <div id="vdBaglan" style="display:grid;gap:10px">
       <div class="vdbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/></svg><span><b>Bağlı değilsiniz</b><small>Kod bir kez yazılır, bütün bölümler açılır.</small></span><button class="btn" type="button" id="vdKodIste">Kod al</button></div>
       <div id="vdKodKutu" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><img id="vdKodResim" alt="Doğrulama kodu" style="height:50px;border:1px solid var(--line2);border-radius:6px;background:#fff"><input id="vdKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:auto;min-width:0;flex:1 1 4.5em;max-width:9em"><button class="btn" type="button" id="vdGiris" style="flex:1 1 5em">Bağlan</button></div>
@@ -735,12 +747,13 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
         <div><label for="vdMEposta">Cevabın bildirileceği e-posta</label><input id="vdMEposta" type="email" inputmode="email" autocapitalize="off" autocomplete="off" maxlength="60" placeholder="ornek@eposta.com"></div>
         <button class="btn ikincil" type="button" id="vdMIste">Mükellefiyet yazısı talep et</button></div>
     </div>
-    <div id="vdTarih" hidden style="display:grid;gap:8px"><div id="vdHizli" style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" type="button" data-gun="7">Son 7 gün</button><button class="chip" type="button" data-gun="30">Son 30 gün</button><button class="chip" type="button" data-gun="ay">Bu ay</button><button class="chip" type="button" data-gun="gecen">Geçen ay</button><button class="chip" type="button" data-gun="60">Son 2 ay</button></div><div class="satir"><div><label for="vdBas">Başlangıç</label><input id="vdBas" type="date"></div><div><label for="vdBit">Bitiş</label><input id="vdBit" type="date"></div></div></div>
+    <div id="vdTarih" hidden style="display:grid;gap:8px"><div id="vdHizli" role="group" aria-label="Hazır tarih aralıkları"><button class="chip" type="button" aria-pressed="false" data-gun="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bugün</button><button class="chip" type="button" aria-pressed="false" data-gun="hafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ghafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu ay</button><button class="chip" type="button" aria-pressed="false" data-gun="gecen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen ay</button><button class="chip" type="button" aria-pressed="false" data-gun="30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Son 30 gün</button><button class="chip" type="button" aria-pressed="false" data-gun="60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Son 2 ay</button></div><b id="geTb">Başlangıç ve bitiş tarihi</b><div class="satir"><div><label for="vdBas">Başlangıç</label><input id="vdBas" type="date"></div><div><label for="vdBit">Bitiş</label><input id="vdBit" type="date"></div></div></div>
     <button class="btn ikincil" type="button" id="vdSorgula">Sorgula</button>
     <div class="durum" id="vdDurum" role="status"></div>
     <div id="vdListe" class="liste" style="gap:8px"></div>
     <details class="alt2" id="vdTani" hidden><summary>Tanı (yanıtın yapısı, değerler maskeli)</summary><div class="icerik"><pre id="vdTaniMetin" style="white-space:pre-wrap;font-size:.72rem;margin:0;max-height:260px;overflow:auto"></pre><button class="k" type="button" id="vdTaniKopya">Kopyala</button></div></details>
   </div>
+  <div class="galtbar" id="geAlt" hidden><div id="geTop"></div><small id="geTopAlt"></small></div>
   </section>
   <section data-sayfa="sgk" class="liste" hidden>
   <div class="card" id="sgkKart">
@@ -3201,7 +3214,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     zrapor: "Yeni nesil ÖKC aylık satış raporu bildirimi: seçtiğiniz ayda bildirilen satışlar, KDV, belge ve ödeme türleri (İnternet VD · ÖKC Bildirim Görüntüleme).",
     telefon: "Fatura onayında gelen SMS kodunun gideceği telefonu kendi numaranız yapın.",
     kdv: "Seçtiğiniz ayın tahmini KDV durumu: kestiğiniz faturalardaki KDV ile gelen faturalardan indirilecek KDV.",
-    gelen: "Adınıza düzenlenmiş e-Arşiv faturalar (e-Arşiv Faturalarım ekranı). Portal en çok son 2–3 ayı ve 7’şer günlük dilimleri gösterir; uygulama dilimleri birleştirir."
+    gelen: "Adınıza kesilen e-Arşiv faturalar. GİB yalnız son 2–3 ayı gösterir."
   };
   var ETIKET = { duzenlenmeTarihi: "Düzenlenme tarihi", faturaNo: "Fatura no", gonderimSekli: "Gönderim şekli", tcknVkn: "TCKN / VKN", unvan: "Unvan", toplamTutar: "Toplam tutar", odenecekTutar: "Ödenecek tutar", vergilerTutari: "Vergiler", paraBirimi: "Para birimi", iptalItirazDurum: "İptal/itiraz durumu", iptalItirazTarih: "İptal/itiraz tarihi", tesisatNumarasi: "Tesisat no", belgeNo: "Belge no", belgeTuru: "Belge türü", altKurum: "Kurum", vdAdi: "Vergi dairesi", vergiTuru: "Vergi türü", donem: "Dönem", vadeTarihi: "Vade tarihi", borcTutari: "Borç tutarı", gecikmeZammi: "Gecikme zammı", durum: "Durum", tebligTarihi: "Tebliğ tarihi", gonderen: "Gönderen",
     asilBorc: "Asıl borç", toplam: "Toplam", digerKurumOkunmamisTebligatSayisi: "Okunmamış tebligat", digerKurumOkunmusTebligatSayisi: "Okunmuş tebligat", digerKurumArsivlenmisTebligatSayisi: "Arşivlenmiş tebligat" };
@@ -3221,6 +3234,27 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     h += '<div class="not" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0">';
     an.filter(function(k){ return k !== bas; }).slice(0, 14).forEach(function(k){ h += '<span>' + esc(insanAd(k)) + '</span><span style="color:var(--fg);overflow-wrap:anywhere">' + esc(degerYaz(k, r[k], r.paraBirimi)) + '</span>'; });
     return h + '</div></div>';
+  }
+  /* Gelen faturalar: alttaki toplam çubuğu (para birimi başına; iptal edilenler hariç) ve listeyi yazı olarak paylaşma */
+  function gelenTutar(r){ return r.toplamTutar != null && r.toplamTutar !== "" ? r.toplamTutar : r.odenecekTutar; }
+  function gelenIptal(r){ var x = String(r.iptalItirazDurum || "").toLocaleLowerCase("tr-TR"); return /iptal/.test(x) && !/redd|edilmedi|edilmemiş|yok/.test(x); } /* "İptal" büyük İ ile gelirse /iptal/i yakalamaz */
+  function gelenToplam(l){ var t = {}, n = 0; l.forEach(function(r){ if (gelenIptal(r)) return; var p = dovizMi(r.paraBirimi) || "TRY"; t[p] = (t[p] || 0) + Math.round(tutarKurus(gelenTutar(r)) * 100); n++; }); return { adet: n, iptal: l.length - n, yazi: Object.keys(t).sort(function(a, b){ return a === "TRY" ? -1 : b === "TRY" ? 1 : a < b ? -1 : 1; }).map(function(p){ return p + ": " + fmt(t[p]); }).join(" · ") }; }
+  function gelenAlt(){
+    var s = VD.sonuc.gelen, v = VD.acik && VD.sek === "gelen" && s && s.kayitlar && s.kayitlar.length; $("geAlt").hidden = $("gePaylas").hidden = !v; if (!v) return;
+    var t = gelenToplam(s.kayitlar); $("geTop").textContent = "Toplam " + t.adet + " adet : " + (t.yazi || "—"); $("geTopAlt").textContent = [s.aralik ? s.aralik.replace(/\//g, ".") : "", t.iptal ? t.iptal + " iptal hariç" : ""].filter(Boolean).join(" · ");
+  }
+  $("gePaylas").addEventListener("click", function(){
+    var s = VD.sonuc.gelen, m = mBul(VD.mid) || {}, d = $("vdDurum"); if (!s) return; var t = gelenToplam(s.kayitlar);
+    var y = "Gelen faturalar" + (m.ad ? " · " + m.ad : "") + (s.aralik ? "\n" + s.aralik.replace(/\//g, ".") : "") + "\n\n" + s.kayitlar.map(function(r){ return (r.unvan || "") + "\n" + (r.faturaNo || "") + " · " + (tarihYaz(r.duzenlenmeTarihi) || r.duzenlenmeTarihi || "") + " · " + fmt(Math.round(tutarKurus(gelenTutar(r)) * 100)) + " " + (dovizMi(r.paraBirimi) || "TRY") + (gelenIptal(r) ? " (iptal)" : ""); }).join("\n\n") + "\n\nToplam " + t.adet + " adet : " + t.yazi;
+    var kopya = function(){ if (!navigator.clipboard) { d.className = "durum hata"; d.textContent = "Bu tarayıcıda paylaşma yok."; return; } navigator.clipboard.writeText(y).then(function(){ d.className = "durum ok"; d.textContent = "Liste kopyalandı; istediğiniz yere yapıştırın."; }, function(){ d.className = "durum hata"; d.textContent = "Liste kopyalanamadı."; }); };
+    if (navigator.share) navigator.share({ title: "Gelen faturalar", text: y }).catch(function(er){ if (!er || er.name !== "AbortError") kopya(); }); else kopya();
+  });
+  /* Gelen fatura: satıcı, fatura no, tarih ve tutar; gerisi dokununca açılır */
+  function gelenKart(r){
+    var d = tarihAl(r.duzenlenmeTarihi), z = d ? d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + (/\d:\d/.test(r.duzenlenmeTarihi) ? " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) : "") : String(r.duzenlenmeTarihi || "");
+    var tt = gelenTutar(r), du = String(r.iptalItirazDurum || ""), dv = du && !/^-+$/.test(du), gor = { unvan: 1, faturaNo: 1, duzenlenmeTarihi: 1, paraBirimi: 1, toplamTutar: 1 };
+    var kalan = Object.keys(r).filter(function(k){ return !gor[k] && r[k] !== "" && !/^-+$/.test(String(r[k])) && !TEKNIK.test(k) && String(r[k]).length < 160; }).slice(0, 14);
+    return '<details class="gf"><summary><span class="gf-ad">' + esc(r.unvan || "Satıcı adı yok") + '</span><span>' + esc(r.faturaNo || "") + '</span>' + (dv ? '<span class="gf-dr' + (gelenIptal(r) ? " kotu" : "") + '">' + esc(du) + '</span>' : "") + '<span class="gf-alt"><span>' + esc(z) + '</span>' + (tt == null || tt === "" ? "" : '<b>Tutar: ' + fmt(Math.round(tutarKurus(tt) * 100)) + " " + esc(dovizMi(r.paraBirimi) || "TRY") + '</b>') + '</span></summary><div class="gf-ic">' + (kalan.length ? kalan.map(function(k){ return '<span>' + esc(insanAd(k)) + '</span><b>' + esc(degerYaz(k, r[k], r.paraBirimi)) + '</b>'; }).join("") : '<span>Başka bilgi yok.</span>') + '</div></details>';
   }
   /* ---- tebligat: önemli / diğer, kısa kartlar ---- */
   var TEBSOZ = { VDK: "VDK", "KEYS-YAZI": "KEYS-Yazı", ODEME: "Ödeme", EMRI: "Emri", IHTARNAME: "İhtarname", IHBARNAME: "İhbarname", ISTEME: "İsteme", YAZISI: "Yazısı", INCELEME: "İnceleme", UZLASMA: "Uzlaşma", TAKDIR: "Takdir", KOMISYONU: "Komisyonu", DAVETI: "Daveti", BILDIRIMI: "Bildirimi", BILGI: "Bilgi", BELGE: "Belge", VERGI: "Vergi", CEZA: "Ceza", TAHAKKUK: "Tahakkuk", DAIRESI: "Dairesi", MUDURLUGU: "Müdürlüğü", BASKANLIGI: "Başkanlığı", HACIZ: "Haciz", VARAKASI: "Varakası", YOKLAMA: "Yoklama", FISI: "Fişi", MUKELLEFIYET: "Mükellefiyet", BORC: "Borç", TARHIYAT: "Tarhiyat", ITIRAZ: "İtiraz", KARARI: "Kararı", HESAP: "Hesap", ODENMEYEN: "Ödenmeyen", TEBLIGAT: "Tebligat", TEBLIG: "Tebliğ", MAL: "Mal", BEYAN: "Beyan", EKSIK: "Eksik" };
@@ -3562,7 +3596,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     return api("/api/vd/gelen", "POST", { mukellefId: m.id, bas: dn.bas, bit: dn.bit }).then(function(r){
       var t = { adet: 0, toplam: 0, kdv: 0, yabanci: 0, uyari: r.uyari || "", dv: [], dvYok: 0 }, dovizli = [];
       (r.kayitlar || []).forEach(function(k){
-        if (/iptal/i.test(String(k.iptalItirazDurum || "")) && !/^-+$/.test(String(k.iptalItirazDurum))) return;
+        if (gelenIptal(k)) return;
         if (dovizMi(k.paraBirimi)) { t.yabanci++; dovizli.push(k); return; }
         t.adet++; t.toplam += Math.round(tutarKurus(k.toplamTutar) * 100); t.kdv += Math.round(tutarKurus(k.vergilerTutari) * 100);
       });
@@ -3911,11 +3945,12 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     if (VD.sek === "yazi") { liste.innerHTML = '<p class="not" style="margin:0">' + esc(s.zaman) + "</p>" + vdYaziHtml(s); $("vdTaniMetin").textContent = JSON.stringify(s.sekil, null, 1); tani.hidden = false; return; }
     if (VD.sek === "trafik") { liste.innerHTML = '<p class="not" style="margin:0">' + esc(s.zaman) + "</p>" + vdTebHtml(s, "trafik"); tani.hidden = true; return; }
     if (VD.sek === "tebligat") { liste.innerHTML = '<p class="not" style="margin:0">' + esc(s.zaman) + "</p>" + vdTebHtml(s); $("vdTaniMetin").textContent = JSON.stringify(s.sekil, null, 1); tani.hidden = false; return; }
-    var h = s.kayitlar.length ? "" : '<p class="not">Kayıt bulunamadı.</p>';
+    var h = s.kayitlar.length ? "" : '<p class="not">' + (VD.sek === "gelen" ? "Bu tarihlerde gelen fatura yok." : "Kayıt bulunamadı.") + '</p>';
     if (s.ozetKart) { h += vdBorcKart(s.ozetKart) + s.kayitlar.map(borcKalem).join(""); liste.innerHTML = h; $("vdTaniMetin").textContent = JSON.stringify(s.sekil, null, 1); tani.hidden = false; return; }
     if (s.say) h += '<p class="not" style="margin:0"><b>' + Object.keys(s.say).filter(function(k){ return typeof s.say[k] === "number"; }).map(function(k){ return esc(insanAd(k)) + ": " + esc(String(s.say[k])); }).join(" · ") + '</b></p>';
     if (s.uyari) h += '<p class="not" style="margin:0">' + esc(s.uyari) + '</p>';
-    h += s.kayitlar.map(vdKayitHtml).join("");
+    h += s.kayitlar.map(VD.sek === "gelen" ? gelenKart : vdKayitHtml).join("");
+    if (VD.sek === "gelen") { liste.innerHTML = h; gelenAlt(); $("vdTaniMetin").textContent = JSON.stringify(s.sekil, null, 1); tani.hidden = ROL !== "ofis"; return; }
     liste.innerHTML = '<p class="not" style="margin:0">' + s.kayitlar.length + (s.toplam && s.toplam > s.kayitlar.length ? " / " + s.toplam : "") + " kayıt" + (s.aralik ? " · " + esc(s.aralik) : "") + " · " + esc(s.zaman) + "</p>" + h;
     $("vdTaniMetin").textContent = JSON.stringify(s.sekil, null, 1); tani.hidden = false;
   }
@@ -3969,6 +4004,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     /* iki hâl: bölüm listesi (VD.acik = false) ya da tek bölüm + geri düğmesi */
     $("vdKart").classList.toggle("vd-l", !VD.acik); $("vdGeri").hidden = !VD.acik; var vdb = $("vdSeg").querySelector('[data-vd="' + VD.sek + '"] b'); $("vdBaslik").textContent = !VD.acik ? "Vergi Dairesi" : vdb ? vdb.textContent : VD.sek === "telefon" ? "Fatura onay telefonu" : "Evraklar";
     $("vdSeg").querySelectorAll(".vdg").forEach(function(g){ g.hidden = !g.querySelector("[data-vd]:not([hidden])"); }); vdListeOzet();
+    var ge = VD.acik && VD.sek === "gelen"; $("vdKart").classList.toggle("ge", ge); if (ge) $("vdBaslik").textContent = "Gelen faturalar"; $("vdSorgula").innerHTML = ge ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.5L21 21"/></svg>Ara' : "Sorgula"; gelenAlt();
     $("vdNot").textContent = VDNOT[VD.sek]; $("vdTarih").hidden = VD.sek !== "gelen" && VD.sek !== "dilekce"; $("vdDilYaz").hidden = VD.sek !== "dilekce" || !VD.bagli; $("vdTebIlet").hidden = VD.sek !== "tebligat" || !VD.bagli; $("vdYazi").hidden = VD.sek !== "yazi" || !VD.bagli; if (VD.sek === "yazi" && VD.bagli) vdYaziAlan(); $("vdYil").hidden = VD.sek !== "levha" || !VD.bagli; if (VD.sek === "levha") vdYilCiz();
     $("vdTahakkuk").hidden = VD.sek !== "bt" || !VD.bagli; $("vdArac").hidden = VD.sek !== "arac" || !VD.bagli; $("vdPos").hidden = (VD.sek !== "pos" && VD.sek !== "zrapor") || !VD.bagli; $("vdTel").hidden = VD.sek !== "telefon" || !VD.bagli; $("vdKdv").hidden = VD.sek !== "kdv"; $("vdHesap").hidden = VD.sek !== "hesapozeti"; $("vdHaciz").hidden = VD.sek !== "haciz" || !VD.bagli; $("vdHacizDerin").hidden = ROL !== "ofis"; if (VD.sek === "kdv") kdvEtiket(); if (VD.sek === "hesapozeti") vdHoAlan(); if (VD.sek === "bt") vdTahakkukAlan(); if (VD.sek === "pos" || VD.sek === "zrapor") vdPosAlan(); if (VD.sek === "telefon" && VD.bagli) vdTelAc(); $("vdTani").hidden = true; $("vdDurum").textContent = ""; $("vdDurum").className = "durum"; vdBagDurum(); vdCiz();
   }
@@ -4366,8 +4402,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var govde = { mukellefId: VD.mid, bas: $("vdBas").value, bit: $("vdBit").value, yil: VD.yil };
     if (sek === "tahakkuk" || sek === "beyanname") { govde.tbas = $("vdTBas").value; govde.tbit = $("vdTBit").value; } else if (sek === "arac") govde.gecmis = !!VD.aracGecmis; else if (sek === "pos" || sek === "zrapor") { govde.yil = $("vdPosYil").value; govde.ay = $("vdPosAy").value; }
     api("/api/vd/" + (sek === "yazi" ? "yazilar" : sek === "trafik" ? "tebligat" : sek), "POST", govde).then(function(r){
-      r.zaman = new Date().toLocaleString("tr-TR"); VD.sonuc[sek] = r; d.textContent = ""; if (sek === "tebligat" || sek === "trafik") tebOzetGonder(VD.mid, r); vdRozet(); if (VD.sek === sek) { vdCiz(); sonucaGit("vdListe"); }
-    }, function(er){ VD.sonuc[sek] = null; if (VD.sek === sek) vdCiz(); vdHata(er, d); }).then(function(){ b.disabled = false; });
+      r.zaman = new Date().toLocaleString("tr-TR"); VD.sonuc[sek] = r; d.textContent = ""; if (sek === "tebligat" || sek === "trafik") tebOzetGonder(VD.mid, r); vdRozet(); if (VD.sek === sek) { vdCiz(); if (sek !== "gelen") sonucaGit("vdListe"); }
+    }, function(er){ VD.sonuc[sek] = null; if (VD.sek === sek) { vdCiz(); gelenAlt(); } vdHata(er, d); }).then(function(){ b.disabled = false; });
   }
   $("vdSeg").addEventListener("click", function(e){ var b = e.target.closest("[data-vd]"); if (!b) return; VD.listeY = window.scrollY; vdBolum(b.getAttribute("data-vd")); vdSekmeCiz(); window.scrollTo(0, 0); $("vdBaslik").focus({ preventScroll: true }); if (VD.bagli && !VD.sonuc[VD.sek]) vdSorgula(); });
   $("vdGeri").addEventListener("click", function(){ VD.acik = false; vdSekmeCiz(); window.scrollTo(0, VD.listeY || 0); var b = $("vdSeg").querySelector('[data-vd="' + VD.sek + '"]'); if (b) b.focus({ preventScroll: true }); });
@@ -4386,9 +4422,13 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var b = e.target.closest("[data-gun]"); if (!b) return; var k = b.getAttribute("data-gun"), bit = new Date(), bas = new Date();
     if (k === "ay") bas = new Date(bit.getFullYear(), bit.getMonth(), 1);
     else if (k === "gecen") { bas = new Date(bit.getFullYear(), bit.getMonth() - 1, 1); bit = new Date(bit.getFullYear(), bit.getMonth(), 0); }
+    else if (k === "hafta") bas.setDate(bas.getDate() - (bas.getDay() + 6) % 7);
+    else if (k === "ghafta") { bas.setDate(bas.getDate() - (bas.getDay() + 6) % 7 - 7); bit = new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + 6); }
     else bas.setDate(bas.getDate() - (+k - 1));
-    $("vdBas").value = tStr(bas); $("vdBit").value = tStr(bit); vdSorgula();
+    $("vdBas").value = tStr(bas); $("vdBit").value = tStr(bit); hizliIsaret(k); vdSorgula();
   });
+  function hizliIsaret(k){ $("vdHizli").querySelectorAll("[data-gun]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-gun") === k ? "true" : "false"); }); }
+  ["vdBas", "vdBit"].forEach(function(i){ $(i).addEventListener("change", function(){ hizliIsaret(""); }); });
   $("vdKodIste").addEventListener("click", function(){
     var b = this, d = $("vdDurum"); if (!VD.mid) return; b.disabled = true; d.className = "durum"; d.textContent = "Doğrulama kodu isteniyor…";
     $("vdKodResim").removeAttribute("src"); $("vdKodResim").style.minWidth = "120px"; $("vdKod").value = ""; $("vdKodKutu").style.display = "flex"; odakla($("vdKod"));
@@ -4854,7 +4894,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   /* ---------- Belge sekmesi: belgelerim (ofis yükler) ve ofise talep ---------- */
   var BS = "belgeler", BELGE_TUR = [], TALEP_TUR = [], BELGE_EK = false, TALEP_ON = ""; /* TALEP_ON: yazı ekranı açılınca seçili gelecek konu */
   function boyutYaz(n){ return n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB"; }
-  function tarihYaz(z){ var d = new Date(z); return isNaN(d) ? "" : p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + d.getFullYear(); }
+  function gunYaz(z){ var d = new Date(z); return isNaN(d) ? "" : p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + d.getFullYear(); }
   function belgeAc(){
     /* ilk ekran (BS = "belgeler"): talepler ve belgeler tek sayfada; "talepler" ve "banka" geri düğmeli ayrı ekran */
     var m = mk(), ofis = ROL === "ofis", gzB = gizliMi("belge", "belgeler", m), gzT = gizliMi("belge", "talepler", m), gzK = gizliMi("belge", "banka", m);
@@ -4879,7 +4919,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       $("belgeYilKutu").hidden = s.value !== "Mizan";
       $("belgeListe").innerHTML = r.belgeler.length ? r.belgeler.map(function(b){
         var uz = (/\.([a-z0-9]{2,4})$/i.exec(b.ad) || [])[1] || "belge";
-        return '<details><summary>' + ikn("bel") + '<span><b>' + esc(b.tur) + '</b><small>' + esc(uz.toUpperCase()) + ' · ' + boyutYaz(b.boyut) + ' · ' + tarihYaz(b.zaman) + '</small></span></summary><div class="sdic"><small class="not" style="flex:1 1 100%;overflow-wrap:anywhere">' + esc(b.ad) + '</small>' +
+        return '<details><summary>' + ikn("bel") + '<span><b>' + esc(b.tur) + '</b><small>' + esc(uz.toUpperCase()) + ' · ' + boyutYaz(b.boyut) + ' · ' + gunYaz(b.zaman) + '</small></span></summary><div class="sdic"><small class="not" style="flex:1 1 100%;overflow-wrap:anywhere">' + esc(b.ad) + '</small>' +
           '<a class="btn" href="/api/belge-indir?mid=' + encodeURIComponent(m.id) + '&id=' + encodeURIComponent(b.id) + '">Aç / indir</a>' + (navigator.share ? '<button class="btn ikincil" type="button" data-pshare="bel" data-pn="' + esc(b.id) + '">Paylaş</button><span class="not" data-pshare-d role="status"></span>' : "") + (ROL === "ofis" ? '<button class="btn tehlike" type="button" data-bsil="' + esc(b.id) + '">Sil</button>' : "") + '</div></details>';
       }).join("") : '<p class="not yokyazi">' + (ROL === "ofis" ? "Bu mükellef için henüz belge yüklenmedi." : "Henüz belge yok. Ofisiniz yükleyince burada görünür.") + '</p>';
     }, function(er){ if (oturumDustu(er)) return; d.className = "durum hata"; d.textContent = er.message; });
@@ -4954,7 +4994,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var belT = function(t){ return (BK.bel || []).filter(function(b){ return b.tur === t; }); }, ofis = ROL === "ofis";
     /* Belgelerim'de yoksa: mükellef ofisten ister, ofis yükler */
     var eksik = function(tur, metin, yil, etiket){ return '<div class="a2-sat" style="align-items:center"><div><span style="color:var(--muted)">' + esc(etiket) + ' yüklenmemiş</span></div>' + (ofis ? '<button type="button" class="a2-lnk" data-bk-yukle="' + esc(tur) + '" data-yil="' + (yil || "") + '">Yükle ›</button>' : '<button type="button" class="a2-lnk" data-bk-iste="' + esc(metin) + '">Ofisten iste ›</button>') + '</div>'; };
-    var belSatir = function(b, baslik, onEk){ return satir({ tur: "bel", id: b.id, ad: dosyaAd(new RegExp(onEk.split(" ")[0], "i").test(b.ad) ? b.ad : onEk + " " + b.ad), baslik: baslik, alt: b.ad + " · " + tarihYaz(b.zaman), url: belgeUrl("bel", b.id, 0) }); };
+    var belSatir = function(b, baslik, onEk){ return satir({ tur: "bel", id: b.id, ad: dosyaAd(new RegExp(onEk.split(" ")[0], "i").test(b.ad) ? b.ad : onEk + " " + b.ad), baslik: baslik, alt: b.ad + " · " + gunYaz(b.zaman), url: belgeUrl("bel", b.id, 0) }); };
     var fb = belT("Faaliyet belgesi"), imza = belT("İmza sirküleri");
     h += kart("Faaliyet belgesi", fb.length ? fb.map(function(b){ return belSatir(b, "Faaliyet belgesi", "faaliyet"); }).join("") : eksik("Faaliyet belgesi", "Banka evrakı için güncel faaliyet belgesi", "", "Faaliyet belgesi"));
     h += kart("İmza sirküleri / beyannamesi", imza.length ? imza.map(function(b){ return belSatir(b, "İmza sirküleri", "imza sirkuleri"); }).join("") : eksik("İmza sirküleri", "Banka evrakı için imza sirküleri / imza beyannamesi", "", "İmza sirküleri"));
@@ -4965,7 +5005,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       if (!e || ((tb && te) ? (tb > te ? 1 : tb < te ? -1 : 0) : (!!b.aciklama - !!e.aciklama || String(b.sira || "").localeCompare(String(e.sira || ""), "tr", { numeric: true }) || b.n - e.n)) > 0) g[k] = b; }); return Object.keys(g).map(function(k){ return g[k]; }); };
     var verilis = function(b){ var z = trh[b.n]; if (!z) return ""; var q = /^(\d{4})-(\d{2})-(\d{2})/.exec(z); return q ? " · verildi " + q[3] + "." + q[2] + "." + q[1] : ""; };
     var cift = function(b, etiket){ var r = satir({ tur: "byn", n: b.n, ad: dosyaAd(etiket + " beyannamesi " + bynDonem(b)), baslik: etiket + " beyannamesi (" + bynDonem(b) + ")", alt: bynAd(b.tur) + verilis(b) + (b.aciklama ? " · " + b.aciklama : ""), url: belgeUrl("byn", b.n, 0) });
-      if (thkEkle) { var tl = btThkTek(b, tumT); tl.forEach(function(x){ r += satir({ tur: "thk", n: x.n, ad: dosyaAd(etiket + " tahakkuk " + bynDonem(b)), baslik: etiket + " tahakkuk fişi (" + bynDonem(b) + ")", alt: x.kabulTarihi ? "kabul " + tarihYaz(x.kabulTarihi) : "", url: belgeUrl("thk", x.n, 0) }); }); if (!tl.length) { var yy = +String(b.bas || "").slice(0, 4), kk = BK.yillar[yy]; r += kk && !kk.thkTamam ? '<p class="not" style="margin:4px 0 8px;font-size:.76rem;color:var(--warn)">Tahakkuk fişleri henüz alınamadı (GİB istek sınırı); biraz sonra “Evrakları getir”e tekrar basın.</p>' : '<p class="not" style="margin:4px 0 8px;font-size:.76rem">Bu beyanname için tahakkuk fişi bulunamadı.</p>'; } }
+      if (thkEkle) { var tl = btThkTek(b, tumT); tl.forEach(function(x){ r += satir({ tur: "thk", n: x.n, ad: dosyaAd(etiket + " tahakkuk " + bynDonem(b)), baslik: etiket + " tahakkuk fişi (" + bynDonem(b) + ")", alt: x.kabulTarihi ? "kabul " + gunYaz(x.kabulTarihi) : "", url: belgeUrl("thk", x.n, 0) }); }); if (!tl.length) { var yy = +String(b.bas || "").slice(0, 4), kk = BK.yillar[yy]; r += kk && !kk.thkTamam ? '<p class="not" style="margin:4px 0 8px;font-size:.76rem;color:var(--warn)">Tahakkuk fişleri henüz alınamadı (GİB istek sınırı); biraz sonra “Evrakları getir”e tekrar basın.</p>' : '<p class="not" style="margin:4px 0 8px;font-size:.76rem">Bu beyanname için tahakkuk fişi bulunamadı.</p>'; } }
       return r; };
     /* mizan: kurumlar vergisi mükellefinde her zaman; gelir vergisinde yalnız bilanço esaslıda (gelir tablosu olan, Defter-Beyan / işletme hesabı olmayan) */
     var mm = mk() || {}, kurum = tumB.some(function(b){ return /^(KURUMLAR|KGECICI)/i.test(b.tur); }), ekler = BK.ek || {}, yedekMizan = !mm.defterBeyan;
@@ -5081,11 +5121,11 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       var ofis = ROL === "ofis"; if (ofis) talepRozet(r.talepler.filter(function(t){ return t.durum === "Bekliyor"; }).length);
       /* ilk ekranda yalnız son üç talep (ofiste bekleyenler); dokununca tam liste */
       var oz = ofis ? r.talepler.filter(function(t){ return t.durum === "Bekliyor"; }) : r.talepler.slice().sort(function(a, b){ return String(b.zaman).localeCompare(String(a.zaman)); });
-      $("talepOzet").innerHTML = oz.length ? oz.slice(0, 3).map(function(t){ var bek = t.durum === "Bekliyor"; return '<button type="button">' + ikn("yaz") + '<span><b style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden">' + esc(ofis || COKLU ? t.firma : t.metin) + '</b><small>' + esc(ofis || COKLU ? t.tur + " · " : "") + tarihYaz(t.zaman) + (t.yanit ? " · yanıtlandı" : "") + '</small></span><em class="' + (bek ? "sol2" : "iyi") + '">' + esc(t.durum) + '</em></button>'; }).join("") + (oz.length > 3 ? '<button type="button"><span><b>Tümünü göster</b></span><em class="sol2">' + oz.length + '</em></button>' : "") : '<p class="not yokyazi">' + (ofis ? "Bekleyen talep yok." : "Henüz talebiniz yok.") + '</p>';
+      $("talepOzet").innerHTML = oz.length ? oz.slice(0, 3).map(function(t){ var bek = t.durum === "Bekliyor"; return '<button type="button">' + ikn("yaz") + '<span><b style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden">' + esc(ofis || COKLU ? t.firma : t.metin) + '</b><small>' + esc(ofis || COKLU ? t.tur + " · " : "") + gunYaz(t.zaman) + (t.yanit ? " · yanıtlandı" : "") + '</small></span><em class="' + (bek ? "sol2" : "iyi") + '">' + esc(t.durum) + '</em></button>'; }).join("") + (oz.length > 3 ? '<button type="button"><span><b>Tümünü göster</b></span><em class="sol2">' + oz.length + '</em></button>' : "") : '<p class="not yokyazi">' + (ofis ? "Bekleyen talep yok." : "Henüz talebiniz yok.") + '</p>';
       $("talepListe").innerHTML = r.talepler.length ? r.talepler.map(function(t){
         var bek = t.durum === "Bekliyor";
         return '<div class="kayit" style="display:grid;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + (ofis || COKLU ? esc(t.firma) + ' · ' : "") + esc(t.tur) + '</b><span class="durum ' + (bek ? "" : "ok") + '" style="padding:2px 10px;min-height:0;border-radius:99px;font-size:.78rem;white-space:nowrap">' + esc(t.durum) + '</span></div>' +
-          '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(t.metin) + '</div><small class="not">' + tarihYaz(t.zaman) + (t.yanit ? ' · Yanıt: ' + esc(t.yanit) : "") + '</small>' +
+          '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(t.metin) + '</div><small class="not">' + gunYaz(t.zaman) + (t.yanit ? ' · Yanıt: ' + esc(t.yanit) : "") + '</small>' +
           (ofis ? (bek ? '<input type="text" maxlength="400" placeholder="Yanıt (isteğe bağlı)" data-ty="' + esc(t.id) + '"><button class="btn" type="button" style="min-height:42px" data-tt="' + esc(t.id) + '" data-tm="' + esc(t.mid) + '">Yapıldı</button>' : '<button class="k" type="button" data-tb="' + esc(t.id) + '" data-tm="' + esc(t.mid) + '" style="justify-self:start">Yeniden aç</button>') : "") + '</div>';
       }).join("") : '<p class="not" style="margin:0">' + (ofis ? "Bekleyen talep yok." : "Henüz talebiniz yok.") + '</p>';
     }, function(er){ if (oturumDustu(er)) return; var d = $("talepDurum"); d.className = "durum hata"; d.textContent = er.message; });
