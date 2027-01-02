@@ -157,6 +157,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 #bkKodKutu{flex-wrap:wrap}#bkKodKutu{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px}#bkKodKutu[style*="display: none"],#bkKodKutu[style*="display:none"]{display:none!important}#bkKodKutu img{width:100%;height:auto;max-height:50px;min-width:0!important;object-fit:contain}#bkKodKutu input{width:100%!important;min-width:0}#bkKodKutu .btn{padding-left:12px;padding-right:12px}
 #bkYillar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}#bkYillar .chip{justify-content:center;padding:4px!important;font-size:.9rem;min-height:44px!important;height:44px;border-radius:12px!important;gap:5px!important}#bkYillar .chip input{width:18px;height:18px;margin:0;flex:none}
 #bkListe,#bkListe .a2-kart{min-width:0}#bkListe .a2-sat>div{min-width:0;overflow-wrap:anywhere}
+.tchip{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.tchip::-webkit-scrollbar{display:none}.tchip .chip{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border-radius:12px;background:var(--field);white-space:nowrap}.tchip .chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}.tchip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.75}#gHizli{margin:0 -12px;padding:2px 12px}@media(min-width:760px){#gHizli,.tchip{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
 #vdHizli{display:flex;gap:6px;flex-wrap:wrap}#vdHizli svg,#geTb{display:none}
 .liste>#vdKart.ge{background:none;border:0;box-shadow:none;padding:0 0 64px;gap:12px;position:relative}#vdKart.ge>#vdBagli{display:none!important}#vdKart.ge>#vdNot{order:8;margin:0 2px}#vdKart.ge>#vdTani{order:9}
 #gePaylas{position:absolute;right:0;top:30px;width:46px;height:46px;border:0;background:none;color:var(--accent);cursor:pointer;display:grid;place-items:center}#gePaylas[hidden]{display:none}#gePaylas svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -641,16 +642,14 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <div class="kartbas"><h2>Geçmiş faturalar</h2><small id="ozGecmis"></small></div>
     <div class="alt" id="gFiltre">
       <div style="display:flex;gap:8px;align-items:stretch"><input id="gAra" type="search" placeholder="Ara: alıcı / VKN / no" aria-label="Geçmişte ara: alıcı, VKN, fatura no" autocomplete="off" style="flex:1;min-width:0"><button class="k" type="button" id="gFiltreAc" aria-expanded="false" aria-controls="gFiltreKutu" style="flex:none;min-width:84px">Filtre ▾</button></div>
+      <div class="tchip" id="gHizli" role="group" aria-label="Geçmiş faturalar: tarih"><button class="chip" type="button" aria-pressed="true" data-gun=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Tüm tarihler</button><button class="chip" type="button" aria-pressed="false" data-gun="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bugün</button><button class="chip" type="button" aria-pressed="false" data-gun="hafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ghafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu ay</button><button class="chip" type="button" aria-pressed="false" data-gun="gecen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen ay</button><button class="chip" type="button" aria-pressed="false" data-gun="30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Son 30 gün</button><button class="chip" type="button" aria-pressed="false" data-gun="ozel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Özel</button></div><input id="gTarihF" type="hidden" value="">
+      <div class="satir" id="gOzel" hidden><div><label for="gF1">Başlangıç</label><input id="gF1" type="date"></div><div><label for="gF2">Bitiş</label><input id="gF2" type="date"></div></div>
       <div id="gFiltreKutu" hidden style="display:none;gap:8px">
       <div class="satir">
         <select id="gDurumF" aria-label="Durum"><option value="">Durum</option><option value="onayli">Onaylı</option><option value="iptal">İptal talebi</option></select>
         <select id="gTipF" aria-label="Fatura tipi"><option value="">Tip</option><option value="SATIS">Satış</option><option value="TEVKIFAT">Tevkifat</option><option value="ISTISNA">İstisna</option><option value="OZELMATRAH">Özel matrah</option><option value="IADE">İade</option></select>
       </div>
-      <div class="satir">
-        <select id="gTarihF" aria-label="Tarih"><option value="">Tarih</option><option value="bu">Bu ay</option><option value="gecen">Geçen ay</option><option value="30">Son 30 gün</option><option value="ozel">Tarih aralığı…</option></select>
-        <select id="gMukF" aria-label="Mükellef" hidden></select>
-      </div>
-      <div class="satir" id="gOzel" hidden><div><label for="gF1">Başlangıç</label><input id="gF1" type="date"></div><div><label for="gF2">Bitiş</label><input id="gF2" type="date"></div></div>
+      <select id="gMukF" aria-label="Mükellef" hidden></select>
       </div>
       <div id="gTah" style="display:grid;gap:8px"></div>
     </div>
@@ -661,7 +660,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   <div class="galtbar" id="gAltBar" hidden><div id="gOzetF"></div><small id="gOzetT"></small></div>
   <div class="card">
     <div class="kartbas"><h2>GİB’deki belgeler</h2></div>
-    <div class="satir"><div><label for="gBas">Başlangıç</label><input id="gBas" type="date"></div><div><label for="gBit">Bitiş</label><input id="gBit" type="date"></div></div>
+    <div class="tchip" id="gbHizli" role="group" aria-label="GİB’deki belgeler: tarih"><button class="chip" type="button" aria-pressed="false" data-gun="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bugün</button><button class="chip" type="button" aria-pressed="false" data-gun="hafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ghafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu ay</button><button class="chip" type="button" aria-pressed="false" data-gun="gecen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen ay</button><button class="chip" type="button" aria-pressed="true" data-gun="30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Son 30 gün</button><button class="chip" type="button" aria-pressed="false" data-gun="ozel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Özel</button></div>
+    <div class="satir" id="gbOzel" hidden><div><label for="gBas">Başlangıç</label><input id="gBas" type="date"></div><div><label for="gBit">Bitiş</label><input id="gBit" type="date"></div></div>
     <button class="btn ikincil" type="button" id="gListele">Listele</button>
     <div id="gibListe"></div>
   </div>
@@ -1107,7 +1107,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       /* ayarlar bölümleri kapalı açılır (düzenli görünsün) */
       hepsi(); gecmisYukle(); markaYukle(mSec); postaDurumu();
       sekme("ana");
-      if (!$("gBit").value) { var d0 = new Date(); $("gBit").value = bugunStr(); d0.setDate(d0.getDate() - 30); $("gBas").value = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0") + "-" + String(d0.getDate()).padStart(2, "0"); }
+      if (!$("gBit").value) { var ga = gunAralik("30"); $("gBas").value = ga[0]; $("gBit").value = ga[1]; }
     });
   }
   /* Kaydetme: tüm listeyi değil yalnız DEĞİŞENi gönderir (sunucuda güncel durumun üstüne uygulanır); iki kişi aynı anda çalışınca biri diğerini ezmez */
@@ -1550,7 +1550,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       onayKapat(); son = { uuid: uuid, oid: null, hesap: null, imzali: true, kayit: kayit, mid: mid };
       /* Onaylanan fatura açılmaz: Geçmiş sekmesine geçilir, süzgeçler sıfırlanır, fatura listede işaretlenip ekrana getirilir */
       tYuklendi = false; taslakGetir();
-      ["gAra", "gDurumF", "gTipF", "gTarihF"].forEach(function(i){ $(i).value = ""; }); $("gOzel").hidden = true; gTahF = "hepsi"; gSayfa = 30;
+      ["gAra", "gDurumF", "gTipF"].forEach(function(i){ $(i).value = ""; }); gTarihSec(""); gTahF = "hepsi"; gSayfa = 30;
       sekme("gecmis"); window.scrollTo(0, 0);
       var d = $("gDurum"); d.className = "durum ok"; d.textContent = (r.mesaj || "Fatura onaylandı.") + " Onaylanan fatura aşağıda işaretli; görüntülemek ya da paylaşmak için satırdaki düğmeleri kullanın.";
       gecmisYukle(function(){ gecmisVurgula(uuid); });
@@ -2060,7 +2060,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   }
   /* Filtre düğmesi: açık süzgeç sayısını gösterir */
   function gFiltreSay(){
-    var n = 0; ["gDurumF", "gTipF", "gTarihF", "gMukF"].forEach(function(i){ if ($(i) && $(i).value) n++; });
+    var n = 0; ["gDurumF", "gTipF", "gMukF"].forEach(function(i){ if ($(i) && $(i).value) n++; });
     $("gFiltreAc").textContent = "Filtre" + (n ? " (" + n + ")" : "") + ($("gFiltreKutu").hidden ? " ▾" : " ▴");
   }
   $("gFiltreAc").addEventListener("click", function(){
@@ -2078,13 +2078,30 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       '<div class="gs-ic">' + (ep ? '<small style="color:var(--muted);overflow-wrap:anywhere">✉ ' + esc(epYazi) + '</small>' : "") + (uzun ? '<small style="color:var(--muted);overflow-wrap:anywhere">' + esc(k.aliciUnvan) + '</small>' : "") + '<div class="gs-dugme"><button class="k" type="button" data-gk="' + i + '">Görüntüle</button><button class="k" type="button" data-gs="' + i + '">Paylaş</button><button class="k" type="button" data-gz="' + i + '">XML+HTML</button><button class="k" type="button" data-gt="' + i + '">Tekrarla</button>' +
       (x.iptal ? '<small class="iptalyazi" style="font-size:.68rem;margin:0">TALEP GÖNDERİLDİ</small>' : '<button class="k" type="button" data-gp="' + i + '">İptal</button>') + '</div>' + tahBlok(k, i, true) + '</div></details>';
   }
+  /* Hazır tarih düğmeleri (Geçmiş, GİB’deki belgeler, Gelen faturalar): seçilen aralığın ilk ve son günü */
+  function gunAralik(k){
+    var bit = new Date(), bas = new Date();
+    if (k === "ay") bas = new Date(bit.getFullYear(), bit.getMonth(), 1);
+    else if (k === "gecen") { bas = new Date(bit.getFullYear(), bit.getMonth() - 1, 1); bit = new Date(bit.getFullYear(), bit.getMonth(), 0); }
+    else if (k === "hafta") bas.setDate(bas.getDate() - (bas.getDay() + 6) % 7);
+    else if (k === "ghafta") { bas.setDate(bas.getDate() - (bas.getDay() + 6) % 7 - 7); bit = new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + 6); }
+    else bas.setDate(bas.getDate() - (+k - 1));
+    return [tStr(bas), tStr(bit)];
+  }
+  function gunIsaret(kutu, k){ $(kutu).querySelectorAll("[data-gun]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-gun") === k ? "true" : "false"); }); }
+  function gTarihSec(k){
+    $("gTarihF").value = k; gunIsaret("gHizli", k); $("gOzel").hidden = k !== "ozel";
+    if (k === "ozel" && !$("gF1").value && !$("gF2").value) { var a = gunAralik("30"); $("gF1").value = a[0]; $("gF2").value = a[1]; }
+  }
+  $("gHizli").addEventListener("click", function(e){ var b = e.target.closest("[data-gun]"); if (!b) return; gTarihSec(b.getAttribute("data-gun")); gSayfa = 30; gecmisCiz(); });
+  $("gbHizli").addEventListener("click", function(e){
+    var b = e.target.closest("[data-gun]"); if (!b) return; var k = b.getAttribute("data-gun"); gunIsaret("gbHizli", k); $("gbOzel").hidden = k !== "ozel"; if (k === "ozel") return;
+    var a = gunAralik(k); $("gBas").value = a[0]; $("gBit").value = a[1]; $("gListele").click();
+  });
   function gTarihAraligi(){
-    var v = $("gTarihF").value, d = new Date(), y = d.getFullYear(), a = d.getMonth(), p2 = function(n){ return String(n).padStart(2, "0"); }, f = function(x){ return x.getFullYear() + "-" + p2(x.getMonth() + 1) + "-" + p2(x.getDate()); };
-    if (v === "bu") return [f(new Date(y, a, 1)), f(new Date(y, a + 1, 0))];
-    if (v === "gecen") return [f(new Date(y, a - 1, 1)), f(new Date(y, a, 0))];
-    if (v === "30") { var b = new Date(); b.setDate(b.getDate() - 30); return [f(b), f(d)]; }
+    var v = $("gTarihF").value; if (!v) return null;
     if (v === "ozel") return [$("gF1").value || "0000-00-00", $("gF2").value || "9999-99-99"];
-    return null;
+    return gunAralik(v);
   }
   /* Geçmiş listesi: arama, durum, tip, tarih ve mükellef filtresi; özet satırında adet ve para birimine göre toplam */
   /* Alacak takibi: tahsil edilmemiş faturalar alıcı bazında; 30 günü geçenler "gecikmiş" sayılır. Hatırlatma metni WhatsApp / e-posta ile gönderilir (banka bilgisi profilden eklenir). */
@@ -2145,7 +2162,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     }).join("") : '<p class="not">' + (gecmis.length ? "Filtreye uyan fatura yok." : "Bu programdan kesilen fatura henüz yok.") + '</p>';
     $("gDaha").hidden = liste.length <= gSayfa; $("gDaha").textContent = "Daha fazla göster (" + Math.max(0, liste.length - gSayfa) + " fatura daha)";
   }
-  ["gAra", "gDurumF", "gTipF", "gTarihF", "gMukF", "gF1", "gF2"].forEach(function(i){ $(i).addEventListener("input", function(){ gSayfa = 30; if (i === "gTarihF") $("gOzel").hidden = $("gTarihF").value !== "ozel"; gecmisCiz(); }); $(i).addEventListener("change", function(){ gSayfa = 30; if (i === "gTarihF") $("gOzel").hidden = $("gTarihF").value !== "ozel"; gecmisCiz(); }); });
+  ["gAra", "gDurumF", "gTipF", "gMukF", "gF1", "gF2"].forEach(function(i){ ["input", "change"].forEach(function(o){ $(i).addEventListener(o, function(){ gSayfa = 30; gecmisCiz(); }); }); });
   $("gDaha").addEventListener("click", function(){ gSayfa += 30; gecmisCiz(); });
   $("gecmisListe").addEventListener("toggle", function(e){ var d = e.target; if (!d.classList || !d.classList.contains("gsatir")) return; var id = d.getAttribute("data-gid"); if (d.open) gAcik[id] = true; else delete gAcik[id]; }, true);
   /* Onaylanan faturayı Geçmiş listesinde işaretler ve ekrana getirir (süzgeç/sayfa dışında kalırsa sessizce geçer) */
@@ -4419,16 +4436,10 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   });
   function tStr(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   $("vdHizli").addEventListener("click", function(e){
-    var b = e.target.closest("[data-gun]"); if (!b) return; var k = b.getAttribute("data-gun"), bit = new Date(), bas = new Date();
-    if (k === "ay") bas = new Date(bit.getFullYear(), bit.getMonth(), 1);
-    else if (k === "gecen") { bas = new Date(bit.getFullYear(), bit.getMonth() - 1, 1); bit = new Date(bit.getFullYear(), bit.getMonth(), 0); }
-    else if (k === "hafta") bas.setDate(bas.getDate() - (bas.getDay() + 6) % 7);
-    else if (k === "ghafta") { bas.setDate(bas.getDate() - (bas.getDay() + 6) % 7 - 7); bit = new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + 6); }
-    else bas.setDate(bas.getDate() - (+k - 1));
-    $("vdBas").value = tStr(bas); $("vdBit").value = tStr(bit); hizliIsaret(k); vdSorgula();
+    var b = e.target.closest("[data-gun]"); if (!b) return; var k = b.getAttribute("data-gun"), a = gunAralik(k);
+    $("vdBas").value = a[0]; $("vdBit").value = a[1]; gunIsaret("vdHizli", k); vdSorgula();
   });
-  function hizliIsaret(k){ $("vdHizli").querySelectorAll("[data-gun]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-gun") === k ? "true" : "false"); }); }
-  ["vdBas", "vdBit"].forEach(function(i){ $(i).addEventListener("change", function(){ hizliIsaret(""); }); });
+  ["vdBas", "vdBit"].forEach(function(i){ $(i).addEventListener("change", function(){ gunIsaret("vdHizli", ""); }); });
   $("vdKodIste").addEventListener("click", function(){
     var b = this, d = $("vdDurum"); if (!VD.mid) return; b.disabled = true; d.className = "durum"; d.textContent = "Doğrulama kodu isteniyor…";
     $("vdKodResim").removeAttribute("src"); $("vdKodResim").style.minWidth = "120px"; $("vdKod").value = ""; $("vdKodKutu").style.display = "flex"; odakla($("vdKod"));
