@@ -166,6 +166,25 @@
     .video-dialog .vd-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--navy); color: #fff; font-size: .95rem; }
     .video-dialog .vd-close { font: inherit; background: transparent; color: #fff; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
     .video-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    html { scroll-padding-top: 84px; }
+    #mukellef-portali { margin-top: 34px; }
+    .mp-ust { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: start; }
+    .mp-ust > div { min-width: 0; }
+    .mp-ust video { height: auto; aspect-ratio: 16 / 9; }
+    .mp-ust .video-not { margin: 8px 0 0; }
+    .mp-giris { margin: 0 0 .6rem; }
+    .mp-ust .aksiyon { margin-top: 16px; }
+    .mp-ekranlar { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+    .mp-ekranlar img { width: 100%; height: auto; display: block; border: 1px solid #dfe5ee; border-radius: 16px; box-shadow: 0 6px 18px rgba(8,18,34,.10); margin-bottom: 10px; }
+    .mp-ekranlar b { display: block; color: var(--navy-mid); font-size: .95rem; }
+    .mp-ekranlar span { display: block; color: #455a64; font-size: .86rem; line-height: 1.5; }
+    @media (max-width: 600px) { html { scroll-padding-top: 142px; } }
+    @media (max-width: 900px) {
+      .mp-ust { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .urun-ic { padding: 18px 18px 22px; }
+      .mp-ekranlar { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 24px -18px 0; padding: 0 18px 8px; scroll-padding-left: 18px; }
+      .mp-ekranlar li { flex: 0 0 200px; scroll-snap-align: start; }
+    }
     .yakinda { margin-top: 26px; color: #6b7c8f; font-size: .9rem; }
     footer { background: var(--navy); color: #aeb9c9; text-align: center; padding: 22px 16px; font-size: .88rem; }
     footer a { color: var(--gold); text-decoration: none; }
@@ -208,7 +227,7 @@
   @keyframes sitePulseRing{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.5);opacity:0;}}
   </style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoObject","name":"Mükellef Portalı tanıtım videosu","description":"Adem Yılmaz Mali Müşavirlik Mükellef Portalı: e-Arşiv fatura, vergi dairesi, beyanname ve tahakkuk, bankaya verilecek evraklar, SGK, KDV raporu ve belge işlemleri.","thumbnailUrl":"https://smmmyilmaz.com/programlar/mukellef-portali-tanitim-poster.jpg","uploadDate":"2026-11-15T09:00:00+03:00","duration":"PT2M26S","contentUrl":"https://smmmyilmaz.com/programlar/mukellef-portali-tanitim.mp4","inLanguage":"tr"}
+  {"@context":"https://schema.org","@type":"VideoObject","name":"Mükellef Portalı tanıtım videosu","description":"Adem Yılmaz Mali Müşavirlik Mükellef Portalı: e-Arşiv fatura, vergi dairesi, beyanname ve tahakkuk, bankaya verilecek evraklar, SGK, KDV raporu ve belge işlemleri.","thumbnailUrl":"https://smmmyilmaz.com/programlar/mukellef-portali-tanitim-poster.jpg","uploadDate":"2027-01-02T16:00:00+03:00","duration":"PT2M","contentUrl":"https://smmmyilmaz.com/programlar/mukellef-portali-tanitim.mp4","inLanguage":"tr"}
   </script>
 <style>
   .ara-fab{display:none;}
@@ -274,7 +293,7 @@
           <div class="aksiyon"><a class="incele incele-link" href="musavir-otomasyon.html">İncele ve indir →</a><button type="button" class="video-btn" aria-label="Tanıtım videosunu izle" data-video="programlar/musavir-otomasyon-tanitim.mp4" data-poster="programlar/musavir-otomasyon-poster.jpg" data-title="Müşavir Otomasyon tanıtım videosu"><span aria-hidden="true">▶</span> Video izle</button></div>
         </div>
       </div>
-      <div class="program-karti" id="mukellef-portali">
+      <div class="program-karti">
         <div class="program-ust">
           <img src="programlar/e-arsiv-fatura-logo.png" alt="Mükellef Portalı logosu" width="56" height="56">
           <div>
@@ -282,20 +301,16 @@
             <p>Web uygulaması · Telefon ve bilgisayar</p>
           </div>
         </div>
-        <video id="mukellef-video" class="program-gorsel" controls preload="none" playsinline poster="programlar/mukellef-portali-tanitim-poster.jpg" width="1280" height="720" style="aspect-ratio:16/9;max-width:none;box-shadow:none;border-radius:0;margin:0" aria-label="Mükellef Portalı tanıtım videosu">
-          <source src="programlar/mukellef-portali-tanitim.mp4" type="video/mp4">
-          Tarayıcınız video oynatmayı desteklemiyor.
-        </video>
-        <p class="video-not" style="margin:8px 0 0">Mükellef Portalı tanıtım videosu (2 dk 26 sn) · Seslendirme yapay zekâ ile hazırlanmıştır.</p>
+        <img class="program-gorsel" src="programlar/mukellef-portali-tanitim-poster.jpg" alt="Mükellef Portalı ana ekranı ve gelen faturalar ekranı" width="1280" height="720" loading="lazy">
         <div class="program-ic">
           <div class="etiketler">
             <span class="etiket ozel">Ücretsiz</span><span class="etiket ozel">Sadece mükelleflerime özel</span>
           </div>
-          <p>Mükelleflerimin telefonlarından kullandığı tek ekranlı portal: e-Arşiv faturayı hazırlar (KDV oranı listeden seçilir, yurtdışı alıcıya fatura kesilirken kur Merkez Bankası'ndan gelir), GİB'e taslak açar, SMS onayıyla keser; PDF'yi WhatsApp veya e-postayla gönderir, tahsilatı takip eder. Vergi dairesi bölümünde borç durumu, tebligatlar, gelen faturalar, borcu yoktur yazısı, e-Vergi levhası, beyanname ve tahakkuk fişleri (PDF, her dönem yan yana), araç ve POS bilgileri ile aylık tahmini KDV raporu yer alır. SGK bölümünde borç sorgulama, E-Borcu Yoktur belgesi, hizmet/tahakkuk dökümleri, işe giriş bildirgesi görüntüleme ve rapor sorgulama bulunur. Banka evrak istediğinde yılları seçip levha, faaliyet belgesi, imza sirküleri, beyanname, tahakkuk fişi ve mizanı tek seferde WhatsApp ile paylaşabilir ya da e-postayla gönderebilirsiniz. Ana ekranda yaklaşan vergi ve SGK tarihleri, Belge bölümünde imza sirküleri, gazete ve faaliyet belgesi, ayrıca ofise tek dokunuşla talep gönderme vardır. Kurulum gerekmez; giriş bilgileri mükelleflerime özeldir.</p>
+          <p>Mükelleflerim faturasını keser, vergi ve SGK borcunu görür, belgelerini telefonundan paylaşır. Kurulum gerekmez.</p>
           <div class="etiketler">
-            <span class="etiket">e-Arşiv fatura</span><span class="etiket">Vergi dairesi</span><span class="etiket">Borç / Tebligat</span><span class="etiket">Beyanname · Tahakkuk</span><span class="etiket">Banka evrakı</span><span class="etiket">KDV raporu</span><span class="etiket">SGK borç</span><span class="etiket">E-Borcu Yoktur</span><span class="etiket">Belgelerim</span><span class="etiket">Vergi takvimi</span><span class="etiket">Mobil</span>
+            <span class="etiket">e-Arşiv</span><span class="etiket">Vergi dairesi</span><span class="etiket">SGK</span><span class="etiket">KDV</span><span class="etiket">Banka evrakı</span>
           </div>
-          <div class="aksiyon"><a class="incele" href="https://portal.smmmyilmaz.com/" rel="noopener">Giriş yap →</a><button type="button" class="video-btn" aria-label="Tanıtım videosunu izle" data-inline="mukellef-video"><span aria-hidden="true">▶</span> Video izle</button></div>
+          <div class="aksiyon"><a class="incele incele-link" href="#mukellef-portali">İncele ↓</a><button type="button" class="video-btn" aria-label="Mükellef Portalı tanıtım videosunu izle" data-inline="mukellef-video"><span aria-hidden="true">▶</span> Video izle</button></div>
         </div>
       </div>
       <a class="program-karti" href="e-defter-goruntuleyici.html">
@@ -340,6 +355,47 @@
       </a>
     </div>
 
+
+    <section class="urun" id="mukellef-portali" aria-labelledby="mpBaslik">
+      <div class="urun-ust">
+        <img src="programlar/e-arsiv-fatura-logo.png" alt="" width="72" height="72">
+        <div>
+          <h2 id="mpBaslik">Mükellef Portalı</h2>
+          <p>Mükelleflerime özel ve ücretsiz · Telefon ve bilgisayar</p>
+        </div>
+      </div>
+      <div class="urun-ic">
+        <div class="mp-ust">
+          <div>
+            <video id="mukellef-video" controls preload="none" playsinline poster="programlar/mukellef-portali-tanitim-poster.jpg" width="1280" height="720" aria-label="Mükellef Portalı tanıtım videosu">
+              <source src="programlar/mukellef-portali-tanitim.mp4" type="video/mp4">
+              <track kind="captions" src="programlar/mukellef-portali-tanitim.vtt" srclang="tr" label="Türkçe">
+              Tarayıcınız video oynatmayı desteklemiyor.
+            </video>
+            <p class="video-not">Tanıtım videosu (2 dk) · Seslendirme yapay zekâ ile, görüntüler örnek verilerle hazırlanmıştır.</p>
+          </div>
+          <div>
+            <p class="mp-giris">Faturanız, vergi dairesi ve SGK işlemleriniz tek ekranda. Program kurmanız gerekmez; ofisimizin verdiği kullanıcı adı ve şifreyle girersiniz.</p>
+            <ul class="ozellik">
+              <li>e-Arşiv fatura kesme, paylaşma ve tahsilat takibi</li>
+              <li>Yabancı para faturada Merkez Bankası kuru</li>
+              <li>Tahmini kâr ya da zarar ve aylık KDV durumu</li>
+              <li>Vergi ve SGK borcu, tebligat, borcu yoktur belgeleri</li>
+              <li>Ofisin yüklediği belgeler ve ofise istek gönderme</li>
+            </ul>
+            <div class="aksiyon"><a class="incele" style="text-decoration:none" href="https://portal.smmmyilmaz.com/" rel="noopener">Portala giriş yap →</a></div>
+          </div>
+        </div>
+        <ul class="mp-ekranlar" aria-label="Mükellef Portalı ekran görüntüleri" tabindex="0">
+          <li><img src="programlar/mukellef-portali-ana.webp" alt="Mükellef Portalı ana ekranı: vergi ve SGK borcu, tahmini kâr, devreden KDV" width="468" height="960" loading="lazy"><b>Ana ekran</b><span>Borcunuz, mali özetiniz ve yaklaşan beyan tarihleri ilk ekranda.</span></li>
+          <li><img src="programlar/mukellef-portali-fatura.webp" alt="e-Arşiv fatura kesmenin son adımı: kontrol ekranı" width="468" height="960" loading="lazy"><b>e-Arşiv fatura</b><span>Alıcıyı seçin, tutarı yazın, kontrol edin; SMS koduyla kesin.</span></li>
+          <li><img src="programlar/mukellef-portali-gelen.webp" alt="Gelen faturalar listesi ve alttaki toplam" width="468" height="960" loading="lazy"><b>Gelen faturalar</b><span>Size kesilen e-Arşiv faturaları satıcı, tarih ve tutarıyla, toplamı altta.</span></li>
+          <li><img src="programlar/mukellef-portali-vergi.webp" alt="Vergi Dairesi bölüm listesi" width="468" height="960" loading="lazy"><b>Vergi Dairesi</b><span>Borç, tebligat, vergi levhası, beyanname ve tahakkuk fişleri.</span></li>
+          <li><img src="programlar/mukellef-portali-banka.webp" alt="Bankaya verilecek evrakların işaretlendiği liste" width="468" height="960" loading="lazy"><b>Banka evrakı</b><span>Levha, faaliyet belgesi, imza sirküleri ve beyannameler tek listede; birlikte gönderin.</span></li>
+          <li><img src="programlar/mukellef-portali-sgk.webp" alt="SGK bölüm listesi" width="468" height="960" loading="lazy"><b>SGK</b><span>Prim borcu, borcu yoktur belgesi ve çalışan kayıtları.</span></li>
+        </ul>
+      </div>
+    </section>
 
     <section id="sss" style="margin-top:44px;">
       <h2>Sıkça Sorulan Sorular</h2>
