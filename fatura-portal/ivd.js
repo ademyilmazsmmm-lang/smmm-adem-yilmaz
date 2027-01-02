@@ -81,6 +81,8 @@ function bynVerilis(metin) {
   return { zaman: "", kaynak: "" };
 }
 const LIMIT = (e) => /istek\s*limit|limiti\s*a[şs]/i.test(String((e && e.message) || e || ""));
+/* GİB girişi kabul edip servislere izin vermeyebilir ("Servis isteği atmak için yetkiniz bulunmamaktadır"): bu "kayıt yok" DEĞİLDİR, sonuç boş sayılmaz */
+const YETKISIZ = /yetki(niz|si|li)?\s+(bulunm|yok|de[ğg]il)/i;
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 class Ivd {
   /* GİB "Servis İstek Limiti": yalnız çok istekli liste sorgularında (tahakkuk) art arda hızlı istekleri seyrelt */
@@ -98,6 +100,10 @@ class Ivd {
     catch (e) { throw new Error(e && (e.name === "TimeoutError" || e.name === "AbortError") ? "Dijital Vergi Dairesi 25 saniyede yanıt vermedi (zaman aşımı)." : "Dijital Vergi Dairesi'ne ulaşılamadı: " + e.message); }
     const t = await r.text(); let y = null; try { y = JSON.parse(t); } catch (e) { /* JSON değil */ }
     if (r.status === 401 || r.status === 403) { this.token = null; const e = new Error("Dijital Vergi Dairesi oturumu kapandı; doğrulama koduyla yeniden bağlanın."); e.oturum = true; throw e; }
+    if (y && YETKISIZ.test(this.mesajMetni(y))) {
+      if (!this.yetkiYazildi) { this.yetkiYazildi = true; console.log("Dijital VD yetki reddi: " + new URL(url).pathname + " · giriş yanıtı alanları: " + (this.girisAlan || "-")); }
+      const e = new Error("GİB girişi kabul etti ama bu kullanıcıya bilgi vermedi: “" + String(this.mesajMetni(y)).slice(0, 120) + "” Aynı kullanıcı kodu ve şifreyle dijital.gib.gov.tr’ye girip kontrol edin; orada uyarı, onay ya da şifre değiştirme isteği olabilir."); e.yetki = true; throw e;
+    }
     if (!r.ok || y === null) {
       const msj = y ? this.mesajMetni(y) : "";
       if (/hesaplan/i.test(msj)) { const e = new Error(msj); e.hesap = true; throw e; }
@@ -127,7 +133,8 @@ class Ivd {
       const e = new Error("Dijital Vergi Dairesi girişi başarısız" + (m ? ": " + String(m).slice(0, 200) : " (kod/şifre kabul edilmedi ya da ek doğrulama istendi)") + ".");
       e.giris = true; e.anahtarlar = y && typeof y === "object" ? Object.keys(y).slice(0, 15) : []; throw e;
     }
-    this.token = y.token;
+    this.token = y.token; this.yetkiYazildi = false;
+    this.girisAlan = Object.keys(y).slice(0, 25).map((k) => k + (typeof y[k] === "boolean" ? "=" + y[k] : y[k] == null ? "=boş" : "")).join(", "); /* yalnız alan adları ve evet/hayır değerleri; kimlik, şifre, jeton yazılmaz */
   }
   async cikis() {
     const t = this.token; this.token = null; this.cid = null; if (!t) return;
@@ -245,7 +252,7 @@ class Ivd {
    * PDF: /intvrg_server/goruntuleme?cmd=IMAJ&subcmd=BEYANNAMEGORUNTULE&beyannameOid=…&USERID=&inline=true&goruntuTip=1&token=… */
   async intvrgOturum() {
     const o = this.intvrgOt; if (o && Date.now() - o.zaman < 4 * 60e3) return o;
-    let gr; try { gr = await this.sideGiris("intvrg"); } catch (e) { if (e.oturum) throw e; throw new Error("İnternet Vergi Dairesi bağlantısı kurulamadı: " + String(e.message).slice(0, 120)); }
+    let gr; try { gr = await this.sideGiris("intvrg"); } catch (e) { if (e.oturum || e.yetki) throw e; throw new Error("İnternet Vergi Dairesi bağlantısı kurulamadı: " + String(e.message).slice(0, 120)); }
     const hedef = gr.y.redirectUrl, u = new URL(hedef), token = u.searchParams.get("token") || ""; if (!token) throw new Error("İnternet Vergi Dairesi oturum anahtarı vermedi.");
     await this.gibGit(hedef);
     return (this.intvrgOt = { hedef, origin: u.origin, token, zaman: Date.now() });
@@ -421,7 +428,7 @@ class Ivd {
           const dizi = (y && (y.resultListDenormalized || (y.data && y.data.resultListDenormalized))) || null;
           const mj = y && this.mesajMetni(y); if (!dizi && mj && /bulunmamaktad[ıi]r/i.test(mj)) { sonuc[i + j] = []; return; }
           sonuc[i + j] = dizi ? kayitlar(dizi) : [];
-        } catch (er) { if (er.bos) { sonuc[i + j] = []; return; } if (er.oturum) throw er; sonuc[i + j] = []; hatalar.push(yaz(b) + ": " + er.message); }
+        } catch (er) { if (er.bos) { sonuc[i + j] = []; return; } if (er.oturum || er.yetki) throw er; sonuc[i + j] = []; hatalar.push(yaz(b) + ": " + er.message); }
       }));
     }
     if (hatalar.length === dilimler.length) throw new Error(hatalar[0].replace(/^[\d\/]+: /, ""));
@@ -603,7 +610,7 @@ class Ivd {
   async hacizListe(tur) {
     const secim = tur === "arac" ? "2" : tur === "banka" ? "1" : ""; if (!secim) throw new Error("Haciz türü seçin.");
     const sayfa = secim === "2" ? "P_INTVRG_INTVD_EHACIZ_ARAC_SRG" : "P_INTVRG_INTVD_EHACIZ_BANKA_SRG";
-    let gr; try { gr = await this.sideGiris("ivd"); } catch (e) { if (e.oturum) throw e; throw new Error("İnteraktif Vergi Dairesi bağlantısı kurulamadı: " + String(e.message).slice(0, 120)); }
+    let gr; try { gr = await this.sideGiris("ivd"); } catch (e) { if (e.oturum || e.yetki) throw e; throw new Error("İnteraktif Vergi Dairesi bağlantısı kurulamadı: " + String(e.message).slice(0, 120)); }
     const hedef = gr.y.redirectUrl, u = new URL(hedef), token = u.searchParams.get("token") || "";
     await this.gibGit(hedef);
     const hataMetni = (j) => ((j && j.messages) || []).map((x) => x && x.text).filter(Boolean).join(" ").slice(0, 200);
@@ -685,7 +692,7 @@ class Ivd {
   async zRapor(yil, ay, vknIpucu) {
     yil = String(yil || ""); ay = String(ay || "").padStart(2, "0");
     if (!/^20\d{2}$/.test(yil) || !/^(0[1-9]|1[0-2])$/.test(ay)) throw new Error("Yıl ve ay seçin.");
-    let gr; try { gr = await this.sideGiris("okc"); } catch (e) { if (e.oturum) throw e; throw new Error("Z raporu için İnternet Vergi Dairesi bağlantısı kurulamadı: " + String(e.message).slice(0, 120)); }
+    let gr; try { gr = await this.sideGiris("okc"); } catch (e) { if (e.oturum || e.yetki) throw e; throw new Error("Z raporu için İnternet Vergi Dairesi bağlantısı kurulamadı: " + String(e.message).slice(0, 120)); }
     const hedef = gr.y.redirectUrl, u = new URL(hedef), token = u.searchParams.get("token") || "", m = (v) => (v === undefined || v === null ? "" : String(v)), sayi = (v) => Number(String(v || "0").replace(",", ".")) || 0, adet = (v) => parseInt(v, 10) || 0;
     await this.gibGit(hedef);
     const hataMetni = (j) => ((j && j.messages) || []).map((x) => x && x.text).filter(Boolean).join(" ").slice(0, 200);

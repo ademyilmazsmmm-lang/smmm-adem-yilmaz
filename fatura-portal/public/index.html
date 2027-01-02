@@ -3544,7 +3544,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var m = mk(); if (!m || KR.calisiyor) return Promise.resolve(""); var zKul = zKullanir((OZET && OZET.mid === m.id && OZET.son) || {}), zSor = false, hata = "", alNot = VD.bagli ? "" : "-", eski = ((OZET && OZET.mid === m.id && OZET.son) || {}).fatAy || {}; KR.calisiyor = true; KR.dur = false;
     return tahminAylari(m).reduce(function(p, ay){ return p.then(function(){
       var e = eski[ay], kapanis = new Date(aySonu(ay) + "T00:00:00"); kapanis.setDate(kapanis.getDate() + 21); /* Z raporu bildirimi ve geç düşen faturalar için izleyen ayın 20’sine kadar yeniden okunur */
-      if (KR.dur || VD.mid !== m.id || (e && e.tam && e.surum === 2 && new Date(e.zaman) > kapanis)) return;
+      if (KR.dur || VD.mid !== m.id || (e && e.tam && e.surum === 2 && e.aa && new Date(e.zaman) > kapanis) /* hiç gelen faturası görünmeyen ay yeniden okunur: yetki reddi eskiden 0 sayılıyordu */) return;
       var bit = aySonu(ay) < bugunStr() ? aySonu(ay) : bugunStr(), dn = { ad: ayAdi(ay), bas: ay + "-01", bit: bit, bitti: bit < bugunStr() }, s = { ad: dn.ad, bitti: dn.bitti }, yaz = function(t){ ilerle(ayAdi(ay) + " · " + t); };
       yaz("kesilen faturalar"); return (m.earsiv === false ? Promise.resolve({ adet: 0, matrah: 0, kdv: 0, tev: 0, iade: 0, hata: 0, yok: true }) : kdvSatis(m, dn, yaz)).then(function(x){ s.satis = x; if (alNot) return null; yaz("gelen faturalar");
         return kdvAlis(m, dn).catch(function(er){ if (oturumDustu(er)) throw er; if (er.girisGerek) { VD.bagli = false; vdBagDurum(); } alNot = er.message || "okunamadı"; if (!hata) hata = ayAdi(ay) + " gelen faturalar: " + alNot; return null; }); }).then(function(x){ s.alis = x; if (!x) { if (s.satis.yok) { KR.dur = true; return null; } return giderEskiden(s, e); } yaz("Z raporu"); return VD.bagli ? kdvZ(m, dn).catch(function(er){ if (oturumDustu(er)) throw er; s.zNot = zYokMu(er) ? "" : er.message || "okunamadı"; return null; }) : null; })
@@ -4486,7 +4486,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function zKullanir(son){ var f = son.fatAy || {}; return Object.keys(son.zEl || {}).length > 0 || Object.keys(f).some(function(a){ return f[a].zd === "var" || f[a].zm || f[a].zo; }); }
   /* Ayın Z raporu beklenir mi: ay kapanmış ya da son günleri */
   function zBeklenir(ay){ var c = simdikiAy(); return ay < c || (ay === c && +bugunStr().slice(8) >= 28); }
-  function zYokMu(er){ return !er.girisGerek && /kay[ıi]t\s+(bulunama|yok)|bulunamam[ıi][şs]t[ıi]r|bulunmamaktad[ıi]r|bildirim\s+(bulunama|yok)/i.test(er.message || ""); }
+  function zYokMu(er){ return !er.girisGerek && !/yetki/i.test(er.message || "") && /kay[ıi]t\s+(bulunama|yok)|bulunamam[ıi][şs]t[ıi]r|bulunmamaktad[ıi]r|bildirim\s+(bulunama|yok)/i.test(er.message || ""); }
   function zEksik(son, ay){ var f = (son.fatAy || {})[ay]; return !!f && !zBul(son, ay) && zBeklenir(ay) && zKullanir(son); }
   var ZFORM = "";
   function zForm(son, ay){
@@ -4546,7 +4546,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     if (!f && g) { a = c; f = g; g = null; } if (g && !g.adet) g = null;
     if (f) {
       var ay = function(x){ return (x.z ? msKv("Z raporundan gelir" + (x.z.el ? " (elle girildi)" : ""), kr2(x.z.m)) + (x.z.f ? msNot("Z raporunun " + kr2(x.z.f) + " kadarı faturalı satış; iki kez sayılmış olabilir.") : "") : "") + (x.dv ? msNot(x.dv) : "") + (x.okunmadi ? msNot(x.okunmadi + " fatura okunamadı, hesaba katılmadı.") : ""); };
-      var ic = ay(f) + (f.z && f.z.el && ZFORM !== a ? '<div class="ms-dug">' + zDugme(a, "Z raporunu düzelt") + '</div>' : "") + (g ? msKv(ayAdi(c) + " gelir", kr2(g.gelir), "top") + msKv(ayAdi(c) + " gider", kr2(g.gider)) + ay(g) : "") + zs + msNot("KDV hariç · " + anaZaman(f.zaman) + " alındı. Kesilen ve gelen e-Arşiv faturalar" + (f.z ? " ile Z raporu" : "") + " toplamıdır." + (f.gz ? " Gider " + anaZaman(f.gz) + " tarihli; Vergi Dairesi yanıt vermediği için yenilenemedi." : "")) + elle;
+      var ic = ay(f) + (f.z && f.z.el && ZFORM !== a ? '<div class="ms-dug">' + zDugme(a, "Z raporunu düzelt") + '</div>' : "") + (g ? msKv(ayAdi(c) + " gelir", kr2(g.gelir), "top") + msKv(ayAdi(c) + " gider", kr2(g.gider)) + ay(g) : "") + zs + msNot("KDV hariç · " + anaZaman(f.zaman) + " alındı. Kesilen ve gelen e-Arşiv faturalar" + (f.z ? " ile Z raporu" : "") + " toplamıdır." + (f.gz ? " Gider " + anaZaman(f.gz) + " tarihli; Vergi Dairesi’nden yenilenemedi." + (f.aa ? "" : " Gelen fatura okunamadığı için gider eksik olabilir.") : "")) + elle;
       return msSat("fat", ayAdi(a) + (f.z ? " fatura ve Z raporu" : " faturaları"), f.kadar ? gunKisa(f.zaman) + " itibarıyla" : "", [kr2(f.gelir), kr2(f.gider)], "iki", ic, [f.dvYok ? f.dvYok + " döviz faturasının kuru bulunamadı, hesaba katılmadı" : "", ek ? "Z raporu eksik" : "", f.eski ? "Eski hesap; döviz faturası varsa “Güncelle”ye basın" : ""].filter(Boolean).join(" · "));
     }
     if (m && m.earsiv === false) return zs ? msSat("fat", "Z raporu", "", "—", "yok", zs, ek ? "Henüz eklenmedi" : "") : elle ? msSat("fat", "Z raporu", "Yazar kasa varsa", "—", "yok", elle) : "";
