@@ -157,7 +157,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 #bkKodKutu{flex-wrap:wrap}#bkKodKutu{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px}#bkKodKutu[style*="display: none"],#bkKodKutu[style*="display:none"]{display:none!important}#bkKodKutu img{width:100%;height:auto;max-height:50px;min-width:0!important;object-fit:contain}#bkKodKutu input{width:100%!important;min-width:0}#bkKodKutu .btn{padding-left:12px;padding-right:12px}
 #bkYillar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}#bkYillar .chip{justify-content:center;padding:4px!important;font-size:.9rem;min-height:44px!important;height:44px;border-radius:12px!important;gap:5px!important}#bkYillar .chip input{width:18px;height:18px;margin:0;flex:none}
 #bkListe,#bkListe .a2-kart{min-width:0}#bkListe .a2-sat>div{min-width:0;overflow-wrap:anywhere}
-.tchip{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.tchip::-webkit-scrollbar{display:none}.tchip .chip{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border-radius:12px;background:var(--field);white-space:nowrap}.tchip .chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}.tchip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.75}#gHizli{margin:0 -12px;padding:2px 12px}@media(min-width:760px){#gHizli,.tchip{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
+.tchip{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.tchip::-webkit-scrollbar{display:none}.tchip .chip{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 13px;border-radius:12px;background:var(--field);white-space:nowrap}.tchip .chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}.tchip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.75}#gFiltreAc.dolu{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}#gHizli{margin:0 -12px;padding:2px 12px}@media(min-width:760px){#gHizli,.tchip{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
 #vdHizli{display:flex;gap:6px;flex-wrap:wrap}#vdHizli svg,#geTb{display:none}
 .liste>#vdKart.ge{background:none;border:0;box-shadow:none;padding:0 0 64px;gap:12px;position:relative}#vdKart.ge>#vdBagli{display:none!important}#vdKart.ge>#vdNot{order:8;margin:0 2px}#vdKart.ge>#vdTani{order:9}
 #gePaylas{position:absolute;right:0;top:30px;width:46px;height:46px;border:0;background:none;color:var(--accent);cursor:pointer;display:grid;place-items:center}#gePaylas[hidden]{display:none}#gePaylas svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -643,16 +643,16 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <div class="kartbas"><h2>Geçmiş faturalar</h2><small id="ozGecmis"></small></div>
     <div class="alt" id="gFiltre">
       <div style="display:flex;gap:8px;align-items:stretch"><input id="gAra" type="search" placeholder="Ara: alıcı / VKN / no" aria-label="Geçmişte ara: alıcı, VKN, fatura no" autocomplete="off" style="flex:1;min-width:0"><button class="k" type="button" id="gFiltreAc" aria-expanded="false" aria-controls="gFiltreKutu" style="flex:none;min-width:84px">Filtre ▾</button></div>
+      <div id="gFiltreKutu" hidden style="display:none;gap:10px;grid-template-columns:minmax(0,1fr)">
       <div class="tchip" id="gHizli" role="group" aria-label="Geçmiş faturalar: tarih"><button class="chip" type="button" aria-pressed="true" data-gun=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Tüm tarihler</button><button class="chip" type="button" aria-pressed="false" data-gun="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bugün</button><button class="chip" type="button" aria-pressed="false" data-gun="hafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ghafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen hafta</button><button class="chip" type="button" aria-pressed="false" data-gun="ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Bu ay</button><button class="chip" type="button" aria-pressed="false" data-gun="gecen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Geçen ay</button><button class="chip" type="button" aria-pressed="false" data-gun="30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Son 30 gün</button><button class="chip" type="button" aria-pressed="false" data-gun="ozel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg>Özel</button></div><input id="gTarihF" type="hidden" value="">
       <div class="satir" id="gOzel" hidden><div><label for="gF1">Başlangıç</label><input id="gF1" type="date"></div><div><label for="gF2">Bitiş</label><input id="gF2" type="date"></div></div>
-      <div id="gFiltreKutu" hidden style="display:none;gap:8px">
       <div class="satir">
         <select id="gDurumF" aria-label="Durum"><option value="">Durum</option><option value="onayli">Onaylı</option><option value="iptal">İptal talebi</option></select>
         <select id="gTipF" aria-label="Fatura tipi"><option value="">Tip</option><option value="SATIS">Satış</option><option value="TEVKIFAT">Tevkifat</option><option value="ISTISNA">İstisna</option><option value="OZELMATRAH">Özel matrah</option><option value="IADE">İade</option></select>
       </div>
       <select id="gMukF" aria-label="Mükellef" hidden></select>
-      </div>
       <div id="gTah" style="display:grid;gap:8px"></div>
+      </div>
     </div>
     <div id="gecmisListe"><p class="not">Bu programdan kesilen faturalar burada listelenir.</p></div>
     <button class="btn ikincil" type="button" id="gDaha" hidden>Daha fazla göster</button>
@@ -2061,8 +2061,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   }
   /* Filtre düğmesi: açık süzgeç sayısını gösterir */
   function gFiltreSay(){
-    var n = 0; ["gDurumF", "gTipF", "gMukF"].forEach(function(i){ if ($(i) && $(i).value) n++; });
-    $("gFiltreAc").textContent = "Filtre" + (n ? " (" + n + ")" : "") + ($("gFiltreKutu").hidden ? " ▾" : " ▴");
+    var n = 0; ["gDurumF", "gTipF", "gTarihF", "gMukF"].forEach(function(i){ if ($(i) && $(i).value) n++; }); if (gTahF !== "hepsi") n++;
+    $("gFiltreAc").textContent = "Filtre" + (n ? " (" + n + ")" : "") + ($("gFiltreKutu").hidden ? " ▾" : " ▴"); $("gFiltreAc").classList.toggle("dolu", n > 0);
   }
   $("gFiltreAc").addEventListener("click", function(){
     var kutu = $("gFiltreKutu"), ac = kutu.hidden; kutu.hidden = !ac; kutu.style.display = ac ? "grid" : "none"; this.setAttribute("aria-expanded", ac ? "true" : "false"); gFiltreSay();
