@@ -20,7 +20,7 @@ const DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const GUVENLI = process.env.GUVENLI === "1"; // internete açık (sunucu) kipi
 const PROXY = process.env.TRUST_PROXY === "1"; // önünde HTTPS vekil sunucu (Caddy, Render vb.) var
 const ITER = 250000;
-const SURUM = "2027-01-02-354";
+const SURUM = "2027-01-02-355";
 
 const oturumlar = new Map(); // çerez -> { rol, mid, K, M, kullanici, bitis } (anahtarlar yalnız bellekte)
 const gibler = new Map(); // mükellef id -> istemci (taslak/sms/imza aynı oturumda)
@@ -1212,7 +1212,8 @@ async function api(req, res, yol) {
     const uuid = String(g.uuid || ""); if (!/^[A-Za-z0-9:_=.-]{8,4000}$/.test(uuid)) return cevap(res, 400, { hata: "Taslak seçilmedi." });
     const k = taslakOku(m, uuid);
     if (k && k.form) return cevap(res, 200, { kaynak: "program", form: k.form, tarih: k.tarih || "", belgeNo: k.belgeNo || "", epostaGonder: !!k.epostaGonder });
-    const v = await istemci(m).faturaVerisi(uuid, "Onaylanmadı");
+    const v = await istemci(m).faturaVerisi(uuid, g.onayli ? "Onaylandı" : "Onaylanmadı"); // onayli: GİB listesindeki kesilmiş faturayı tekrarlamak için
+    if (g.onayli && !(v.kalemler || []).length) return cevap(res, 400, { hata: "Faturanın satırları GİB’den okunamadı; Yeni fatura ekranından elle girin." });
     return cevap(res, 200, { kaynak: "gib", form: gib.taslakFormu(v), tarih: v.tarih || "", uyari: "Taslak GİB’den okundu (bu programdan açılmamış ya da sunucu yeniden başlamış). Açıklama, not, alıcı e-postası ve özel matrah gibi alanları kontrol edin." });
   }
   if (yol === "/api/fatura-veri") {
