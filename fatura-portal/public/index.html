@@ -49,7 +49,7 @@ input{max-width:100%}
 input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;height:48px;min-height:48px;line-height:1.2;text-align:left;padding-top:0;padding-bottom:0}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:0;line-height:1.2}
 input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
-.satir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.satir{display:grid;grid-template-columns:1fr 1fr;gap:10px}#hoKart{padding:0;border:0;background:none;box-shadow:none}
 .satir3{display:grid;grid-template-columns:.9fr 1.1fr 1.4fr;gap:8px}
 
 /* düğmeler */
@@ -154,15 +154,26 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 #mSonlar{display:grid;gap:6px}#mSonlar small{color:var(--muted);font-size:.76rem;font-weight:600}#mSonlar div{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mSonlar .chip{min-height:44px;justify-content:flex-start;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .a2-alt{display:flex;justify-content:center;padding:4px 0 2px}
 #bankaBolum{grid-template-columns:minmax(0,1fr)!important}#bankaBolum>*{min-width:0;max-width:100%}
-#bkKodKutu{flex-wrap:wrap}#bkKodKutu{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px}#bkKodKutu[style*="display: none"]{display:none!important}#bkKodKutu img{width:100%;height:auto;max-height:50px;min-width:0!important;object-fit:contain}#bkKodKutu input{width:100%!important;min-width:0}#bkKodKutu .btn{padding-left:12px;padding-right:12px}
+#bkKodKutu{flex-wrap:wrap}#bkKodKutu{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px}#bkKodKutu[style*="display: none"],#bkKodKutu[style*="display:none"]{display:none!important}#bkKodKutu img{width:100%;height:auto;max-height:50px;min-width:0!important;object-fit:contain}#bkKodKutu input{width:100%!important;min-width:0}#bkKodKutu .btn{padding-left:12px;padding-right:12px}
 #bkYillar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}#bkYillar .chip{justify-content:center;padding:4px!important;font-size:.9rem;min-height:44px!important;height:44px;border-radius:12px!important;gap:5px!important}#bkYillar .chip input{width:18px;height:18px;margin:0;flex:none}
 #bkListe,#bkListe .a2-kart{min-width:0}#bkListe .a2-sat>div{min-width:0;overflow-wrap:anywhere}
 #belgeSeg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#belgeSeg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;padding:8px 6px;min-width:0}#belgeSeg .chip:last-child{grid-column:auto!important}#belgeSeg .chip span{font-size:.88rem;white-space:nowrap}#belgeSeg .chip small{font-size:.68rem;line-height:1.2}
 .tk.orta{border-left-color:var(--warn)}.tk.orta .gun{color:var(--warn);background:var(--warn-soft)}
 .tk.yakin{border-left-color:var(--danger);background:var(--danger-soft);border-top-color:transparent;border-right-color:transparent;border-bottom-color:transparent}.tk.yakin .gun{color:#fff;background:var(--danger)}
-#vdSeg{grid-template-columns:repeat(3,minmax(0,1fr))}
-#vdSeg .chip{font-size:.85rem;padding:8px 4px;min-height:44px;text-align:center;line-height:1.15}
-#vdSeg .chip:last-child:nth-child(odd){grid-column:auto}
+.liste>#vdKart{background:var(--surface);border-color:var(--line)}.liste>#vdKart.vd-l{background:none;border:0;box-shadow:none;padding:0}
+#vdKart.vd-l>*{display:none!important}#vdKart.vd-l>#vdBaslik,#vdKart.vd-l>#vdSeg,#vdKart.vd-l>#vdBaglan:not([style*="none"]),#vdKart.vd-l>#vdDurum:not(:empty){display:grid!important}#vdKart.vd-l>#vdBagli:not([style*="none"]){display:flex!important}
+#vdKart.vd-l>#vdDurum{order:1}#vdKart.vd-l>#vdSeg{order:2}#vdKart:not(.vd-l)>#vdSeg{display:none}
+#vdBaslik{margin:0;font-size:1.45rem;letter-spacing:-.02em;outline:none}
+#vdGeri{font:inherit;font-size:.95rem;font-weight:600;color:var(--accent);background:none;border:0;padding:0 8px 0 2px;min-height:40px;margin:-8px 0 -10px;display:flex;align-items:center;gap:8px;justify-self:start;align-self:flex-start;cursor:pointer}#vdGeri i{width:9px;height:9px;border:solid currentColor;border-width:0 0 2.4px 2.4px;transform:rotate(45deg);margin-left:3px}
+.vdbag{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--accent-soft)}.vdbag>span{flex:1;min-width:0;display:grid}.vdbag small{color:var(--muted);font-size:.84rem;line-height:1.3}.vdbag .btn{min-height:44px;flex:none}
+.vdbag>svg,#vdSeg svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#vdSeg{gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}.vdg{display:grid;gap:6px}.vdg h3{margin:0 2px;font-size:.86rem;font-weight:600;color:var(--muted)}
+.vdg>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.vdg button{font:inherit;color:inherit;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 14px;min-height:52px;display:flex;align-items:center;gap:13px;cursor:pointer}.vdg button:last-child{border-bottom:0}.vdg button:active{background:var(--surface2)}.vdg button:focus-visible{outline-offset:-3px}
+.vdg button::after{content:"";width:7px;height:7px;flex:none;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:2px;opacity:.7}
+.vdg button>span{flex:1;min-width:0;display:grid}.vdg button b{font-weight:600}.vdg small{font-size:.8rem;color:var(--muted)}.vdg small:empty{display:none}.vdg em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.95rem}.vdg em.kotu{color:var(--danger)}.vdg em.iyi{color:var(--accent)}
+@media (hover:hover){.vdg button:hover{background:var(--surface2)}}
+@media (min-width:760px){#vdSeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sgkSis .chip{flex-direction:column;gap:2px;line-height:1.2;text-align:center;min-height:54px;font-size:.92rem}
 #sgkSis .chip small{font-size:.74rem;font-weight:500;opacity:.85}
 @media (min-width:640px){.vdsek{grid-template-columns:repeat(5,1fr)}.vdsek .chip:last-child:nth-child(odd){grid-column:auto}}
@@ -184,11 +195,11 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .marka{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
 .logo{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;flex:none}
 .bar .k{white-space:nowrap;flex:none}
-.bar h1{white-space:nowrap;font-size:1.1rem}
+.bar h1{font-size:1.12rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .marka>div:last-child{min-width:0}
 #tema .tl{display:inline}
 @media (max-width:559px){#tema .tl{display:none}#tema{min-width:40px;padding:6px 10px}}
-.marka small{display:block;font-size:.7rem;color:var(--muted);font-weight:400;line-height:1.2}
+.marka small{display:block;font-size:.8rem;margin-top:1px;color:var(--muted);font-weight:400;line-height:1.2}
 .sayfa{max-width:1120px;margin:0 auto;padding:16px 16px calc(var(--nav-h) + var(--safe) + 24px)}
 .izgara{display:grid;gap:14px;align-items:start}
 .sol,.sag{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -292,7 +303,7 @@ details.alt2{border-left:3px solid var(--accent-soft);padding-left:10px}
 .sekmeler button{font:inherit;font-size:.72rem;font-weight:600;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;cursor:pointer;position:relative}
 .sekmeler button svg{width:22px;height:22px}
 .sekmeler button[aria-current=page]{color:var(--accent)}
-.sekmeler button[aria-current=page] svg{background:var(--accent-soft);border-radius:99px;padding:2px 14px;width:52px;box-sizing:content-box;margin:0 -14px}
+.sekmeler button[aria-current=page] svg{background:var(--accent-soft);border-radius:99px;padding:2px 14px;width:22px;box-sizing:content-box;margin:0 -14px}
 .rozet{position:absolute;top:4px;left:calc(50% + 8px);background:var(--danger);color:#fff;font-size:.65rem;border-radius:99px;padding:0 6px;min-width:18px;line-height:18px}
 
 /* alt tutar çubuğu (telefon) */
@@ -365,6 +376,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   .sekmeler button[aria-current=page] svg{background:none;padding:0;width:18px;margin:0}
   .rozet{position:static}
   .bar-ic{padding:12px 24px}
+  .bar .sekmeler{flex:none}.bar .sekmeler button{white-space:nowrap}
   .bar{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 }
 .logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;background:#fff}
@@ -432,7 +444,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
 
 <div id="uyg" hidden>
   <header class="bar"><div class="bar-ic">
-    <div class="marka"><div class="logo" id="logoKutu"><img alt="" src="/ikon.svg"></div><div><h1>Mükellef Portalı</h1><small id="surum"></small><small id="kimlik" style="display:block;font-weight:600;color:var(--fg)"></small></div></div>
+    <div class="marka"><div class="logo" id="logoKutu"><img alt="" src="/ikon.svg"></div><div><h1 id="barAd">Mükellef Portalı</h1><small id="kimlik"></small></div></div>
     <nav class="sekmeler" id="sekmeler" aria-label="Bölümler">
       <button type="button" data-sekme="ana" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Ana</button>
       <button type="button" data-sekme="earsiv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>e-Arşiv<span class="rozet" id="eRozet" hidden></span></button>
@@ -517,8 +529,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     </div>
     <div class="satir">
       <div><label for="para">Para birimi</label>
-        <select id="para"><option value="TRY">Türk Lirası (₺)</option><option value="USD">Amerikan Doları ($)</option><option value="EUR">Avro (€)</option><option value="GBP">İngiliz Sterlini (£)</option></select></div>
-      <div id="kurAlan" hidden><label for="kur" id="kurEtiket">Kur (1 birim = ? ₺)</label><input id="kur" inputmode="decimal" autocomplete="off"><p class="not" id="kurNot" style="margin:4px 0 0;font-size:.8rem"></p><button class="k" type="button" id="kurYenile" style="margin-top:4px;justify-self:start">TCMB kurunu getir</button></div>
+        <select id="para"><option value="TRY">Türk Lirası (TL)</option><option value="USD">Amerikan Doları ($)</option><option value="EUR">Avro (€)</option><option value="GBP">İngiliz Sterlini (£)</option></select></div>
+      <div id="kurAlan" hidden><label for="kur" id="kurEtiket">Kur (1 birim = ? TL)</label><input id="kur" inputmode="decimal" autocomplete="off"><p class="not" id="kurNot" style="margin:4px 0 0;font-size:.8rem"></p><button class="k" type="button" id="kurYenile" style="margin-top:4px;justify-self:start">TCMB kurunu getir</button></div>
     </div>
     <div><label for="ekNot">Fatura notu (isteğe bağlı)</label><input id="ekNot" autocomplete="off" placeholder="Ödenecek tutar yazıyla her faturada otomatik eklenir"></div>
     <label class="onay"><input type="checkbox" id="notIrs" checked> “İrsaliye yerine geçer” notu ekle</label>
@@ -599,16 +611,21 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
 
   <section data-sayfa="vd" class="liste" hidden>
   <div class="card" id="vdKart">
-    <div class="kartbas"><h2>Vergi Dairesi</h2><small id="vdMuk"></small></div>
-    <div class="vdsek" id="vdSeg" role="group" aria-label="Vergi Dairesi bölümü"><button class="chip" type="button" data-vd="borc" aria-pressed="true">Borç durumu</button><button class="chip" type="button" data-vd="tebligat" aria-pressed="false">Tebligat</button><button class="chip" type="button" data-vd="trafik" aria-pressed="false">Trafik cezası</button><button class="chip" type="button" data-vd="gelen" aria-pressed="false">Gelen fatura</button><button class="chip" type="button" data-vd="yazi" aria-pressed="false">Borcu yoktur</button><button class="chip" type="button" data-vd="dilekce" aria-pressed="false">Dilekçelerim</button><button class="chip" type="button" data-vd="levha" aria-pressed="false">e-Vergi levhası</button><button class="chip" type="button" data-vd="bt" aria-pressed="false">Beyanname · Tahakkuk</button><button class="chip" type="button" data-vd="yoklama" aria-pressed="false">Yoklama fişi</button><button class="chip" type="button" data-vd="sicil" aria-pressed="false">Sicil bilgisi</button><button class="chip" type="button" data-vd="hesapozeti" aria-pressed="false">Hesap özeti</button><button class="chip" type="button" data-vd="arac" aria-pressed="false">Araçlarım</button><button class="chip" type="button" data-vd="pos" aria-pressed="false">POS</button><button class="chip" type="button" data-vd="haciz" aria-pressed="false">Haciz</button><button class="chip" type="button" data-vd="zrapor" aria-pressed="false">Z raporu</button><button class="chip" type="button" data-vd="kdv" aria-pressed="false">KDV raporu</button></div>
-    <div id="vdBaglan" style="display:grid;gap:8px">
-      <p class="not" style="margin:0">Dijital Vergi Dairesi’ne bağlanmak için resimdeki <b>doğrulama kodunu</b> resimde göründüğü gibi (büyük/küçük harf aynen) yazın. Kullanıcı kodu ve şifre Ayarlar’daki GİB bilgisinden alınır.</p>
-      <button class="btn ikincil" type="button" id="vdKodIste">Doğrulama kodu al</button>
-      <div id="vdKodKutu" style="display:none;gap:8px;align-items:center"><img id="vdKodResim" alt="Doğrulama kodu" style="height:50px;border:1px solid var(--cizgi,#ccc);border-radius:6px;background:#fff"><input id="vdKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:7em"><button class="btn" type="button" id="vdGiris">Bağlan</button></div>
+    <button type="button" id="vdGeri" hidden><i aria-hidden="true"></i>Vergi Dairesi</button>
+    <h2 id="vdBaslik" tabindex="-1">Vergi Dairesi</h2>
+    <div id="vdBaglan" style="display:grid;gap:10px">
+      <div class="vdbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/></svg><span><b>Bağlı değilsiniz</b><small>Kod bir kez yazılır, bütün bölümler açılır.</small></span><button class="btn" type="button" id="vdKodIste">Kod al</button></div>
+      <div id="vdKodKutu" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><small class="not" style="flex:1 1 100%">Resimdeki kodu küçük harfle yazın.</small><img id="vdKodResim" alt="Doğrulama kodu" style="height:50px;border:1px solid var(--line2);border-radius:6px;background:#fff"><input id="vdKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:auto;min-width:0;flex:1 1 4.5em;max-width:9em"><button class="btn" type="button" id="vdGiris" style="flex:1 1 5em">Bağlan</button></div>
     </div>
     <div id="vdBagli" style="display:none;justify-content:space-between;align-items:center;gap:8px"><span class="not" style="margin:0">✓ Dijital Vergi Dairesi’ne bağlı</span><button class="k" type="button" id="vdKapat">Kapat</button></div>
+    <div id="vdSeg">
+      <section class="vdg"><h3>Borç ve bildirim</h3><div><button type="button" data-vd="borc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg><span><b>Borç durumu</b><small></small></span><em></em></button><button type="button" data-vd="tebligat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span><b>Tebligat</b><small></small></span><em></em></button><button type="button" data-vd="trafik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM7 16v2M17 16v2M4 12h16"/></svg><span><b>Trafik cezası</b><small></small></span><em></em></button><button type="button" data-vd="haciz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/></svg><span><b>Haciz</b><small></small></span><em></em></button></div></section>
+      <section class="vdg"><h3>Fatura ve hesap</h3><div><button type="button" data-vd="gelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span><b>Gelen fatura</b><small></small></span><em></em></button><button type="button" data-vd="kdv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M7.5 6a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM16.500 15a1.500 1.500 0 100 3 1.500 1.500 0 000-3z"/></svg><span><b>KDV raporu</b><small></small></span><em></em></button><button type="button" data-vd="hesapozeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span><b>Hesap özeti</b><small></small></span><em></em></button><button type="button" data-vd="zrapor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span><b>Z raporu</b><small></small></span><em></em></button><button type="button" data-vd="pos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18"/></svg><span><b>POS</b><small></small></span><em></em></button></div></section>
+      <section class="vdg"><h3>Belge al</h3><div><button type="button" data-vd="levha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span><b>e-Vergi levhası</b><small></small></span><em></em></button><button type="button" data-vd="yazi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Borcu yoktur yazısı</b><small></small></span><em></em></button><button type="button" data-vd="bt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6zM15 2v5h4M9 14h6M12 11v6"/></svg><span><b>Beyanname · Tahakkuk</b><small></small></span><em></em></button></div></section>
+      <section class="vdg"><h3>Kayıtlarım</h3><div><button type="button" data-vd="sicil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span><b>Sicil bilgisi</b><small></small></span><em></em></button><button type="button" data-vd="arac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM7 16v2M17 16v2M4 12h16"/></svg><span><b>Araçlarım</b><small></small></span><em></em></button><button type="button" data-vd="yoklama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg><span><b>Yoklama fişi</b><small></small></span><em></em></button><button type="button" data-vd="dilekce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg><span><b>Dilekçelerim</b><small></small></span><em></em></button></div></section>
+    </div>
     <p class="not" id="vdNot"></p>
-    <div id="vdHesap" hidden style="display:grid;gap:8px"><div class="kayit" id="hoKart" style="display:grid;gap:8px"><b>Hesap özeti (Defter-Beyan)</b><p class="not" style="margin:0">Seçtiğiniz yılın gelir, gider ve kâr/zarar özeti. Hesaplamayı Defter-Beyan yapar; bu ekran yalnız okur, bir şey kaydetmez. Dijital Vergi Dairesi bağlantısı gerekir. Not: Defter-Beyan’a bağlanmak, o sırada açık olan kendi Defter-Beyan oturumunuzu kapatabilir.</p>
+    <div id="vdHesap" hidden style="display:grid;gap:8px"><div class="kayit" id="hoKart" style="display:grid;gap:8px">
   <div class="vdsek" id="hoHizli" role="group" aria-label="Hızlı dönem"><button class="chip" type="button" data-ho="bu">Bu yıl</button><button class="chip" type="button" data-ho="gecen">Geçen yıl</button><button class="chip" type="button" data-ho="ocak">Ocak’tan bugüne</button></div>
         <div class="satir"><div><label for="hoBas">Başlangıç</label><input id="hoBas" type="date"></div><div><label for="hoBit">Bitiş</label><input id="hoBit" type="date"></div></div>
         <div class="satir"><div><label for="hoMali">Hesaplama</label><select id="hoMali"><option value="1">Mali (vergiye esas)</option><option value="0">Ticari</option></select></div></div>
@@ -618,7 +635,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       <div class="vdsek" id="kdvSeg" role="group" aria-label="Rapor dönemi"><button class="chip" type="button" data-kd="onceki" aria-pressed="true"></button><button class="chip" type="button" data-kd="cari" aria-pressed="false"></button></div>
       <div class="satir"><div><label for="kdvBas">Başlangıç</label><input id="kdvBas" type="date"></div><div><label for="kdvBit">Bitiş</label><input id="kdvBit" type="date"></div></div>
       <p class="not" style="margin:0;font-size:.78rem">Tarih aralığını değiştirerek istediğiniz dönemin raporunu alabilirsiniz (en çok 3 ay). Varsayılan: ayın 28’inden önce önceki ay, 28’inden sonra cari ay.</p>
-      <div hidden style="display:none"><label for="kdvDevir" id="kdvDevirEt">Önceki aydan devreden KDV (₺)</label><input id="kdvDevir" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+      <div hidden style="display:none"><label for="kdvDevir" id="kdvDevirEt">Önceki aydan devreden KDV (TL)</label><input id="kdvDevir" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
       <button class="k" type="button" id="kdvDevirAl" hidden style="display:none">Tahakkuk fişinden otomatik al (Dijital VD)</button>
       <p class="not" id="kdvDevirNot" hidden style="display:none"></p>
       <button class="btn ikincil" type="button" id="kdvHazirla">Raporu hazırla</button><button class="k" type="button" id="kdvIkisi">Önceki ve cari ayı birlikte hazırla</button><button class="k" type="button" id="kdvDur" hidden>Durdur</button>
@@ -686,7 +703,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       <div class="vdsek" id="sgkSis" role="group" aria-label="SGK sistemi"><button class="chip" type="button" data-sis="isveren" aria-pressed="true"><span>Borç sorgulama</span><small>Dönem · cari borç</small></button><button class="chip" type="button" data-sis="eborc" aria-pressed="false"><span>E-Borcu Yoktur</span><small>Belge al</small></button><button class="chip" type="button" data-sis="tesvik" aria-pressed="false"><span>Potansiyel teşvik</span><small>T.C. ile sorgula</small></button><button class="chip" type="button" data-sis="ebildirge" aria-pressed="false"><span>Hizmet · Tahakkuk</span><small>PDF dökümleri</small></button><button class="chip" type="button" data-sis="tescil" aria-pressed="false"><span>İşe giriş / çıkış</span><small>Sigortalı tescil</small></button><button class="chip" type="button" data-sis="rapor" aria-pressed="false"><span>Rapor sorgulama</span><small>İstirahat raporları</small></button><button class="chip" type="button" data-sis="bagkur" aria-pressed="false"><span>Bağ-Kur (4/b)</span><small>Prim borcu</small></button></div>
       <p class="not" id="vdSgkAciklama" style="margin:0"></p>
       <div class="kayit" id="sgkTesvik" style="border-left:4px solid var(--accent)"><b>Potansiyel teşvik sorgulama</b><p class="not" style="margin:4px 0 0">Personel işe almadan önce, adayın T.C. kimlik numarasıyla teşvik durumuna bakın. Bağlandıktan sonra “Teşvik sorgula” düğmesi açılır.</p></div>
-      <p class="not" id="vdSgkEksik" hidden style="margin:0;color:var(--danger)">SSK’lı (4/a) çalışanınız yok ya da SGK şifre bilgileri girili değil. Çalışanınız varsa ofise bildirin; ofis bilgileri Ayarlar → mükellef → “SGK İşveren Sistemi bilgileri” bölümüne girer.</p>
+      <p class="not" id="vdSgkEksik" hidden style="margin:0;padding:12px 14px;border-radius:var(--r);background:var(--accent-soft);color:var(--fg)"></p>
       <p class="not" id="vdSgkOzNot" hidden style="margin:0">İstediğiniz işleme dokunun; SGK güvenlik kodu gerekiyorsa burada sorulur, kodu girince işlem otomatik açılır.</p>
       <div id="vdSgkBaglan" style="display:grid;gap:8px">
         <button class="btn ikincil" type="button" id="vdSgkKodIste">Güvenlik kodu al</button>
@@ -769,7 +786,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <div id="bankaBolum" hidden style="display:grid;gap:10px">
       <p class="not" style="margin:0">Bankaların istediği evraklar: e-Vergi levhası, faaliyet belgesi, imza sirküleri; geçmiş yılların kurumlar / gelir vergisi beyannamesi, bu yılın son geçici vergi beyannamesi ve (bilanço esaslı mükellefte) mizanlar. İşaretleyip <b>toplu paylaşın</b> (WhatsApp vb.) ya da <b>tek e-postayla</b> gönderin.</p>
       <div id="bkBaglan" hidden style="display:grid;gap:8px;padding:12px;border:1px dashed var(--line2);border-radius:var(--r2)">
-        <span class="not" style="margin:0">Levha ve beyannameler Dijital Vergi Dairesi’nden alınır; doğrulama kodu gerekir.</span>
+        <span class="not" style="margin:0">Levha ve beyannameler Dijital Vergi Dairesi’nden alınır; doğrulama kodu gerekir. Resimdeki kodu küçük harfle yazın.</span>
         <button class="btn ikincil" type="button" id="bkKodIste">Doğrulama kodu al</button>
         <div id="bkKodKutu" style="display:none;gap:8px;align-items:center"><img id="bkKodResim" alt="Doğrulama kodu" style="height:50px;min-width:120px;border:1px solid var(--line2);border-radius:6px;background:#fff"><input id="bkKod" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kod" style="width:7em"><button class="btn" type="button" id="bkGiris">Bağlan</button></div>
       </div>
@@ -806,6 +823,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     <p class="not" id="yukleYazi"></p>
     <button class="btn" type="button" id="yukleBtn" hidden>Uygulamayı yükle</button>
   </div>
+  <p class="not" id="surum" style="margin:0;text-align:center;font-size:.82rem"></p>
   </section>
   </div>
 
@@ -971,7 +989,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function acilis(){
     api("/api/durum").then(function(d){
       ofisUygula(d.ofis);
-      kurulu = d.kurulu; eskiKayit = !!d.eski; $("sahte").hidden = !d.sahte; $("surum").textContent = d.surum ? "sürüm " + d.surum : ""; $("girisSurum").textContent = d.surum ? "Sürüm " + d.surum + (ANA_EKRAN ? " · ana ekran kipi" : "") : ""; sifreMin = d.sifreMin || 8; mSifreMin = d.mSifreMin || 8;
+      kurulu = d.kurulu; eskiKayit = !!d.eski; $("sahte").hidden = !d.sahte; $("surum").textContent = d.surum ? "Sürüm " + d.surum : ""; $("girisSurum").textContent = d.surum ? "Sürüm " + d.surum + (ANA_EKRAN ? " · ana ekran kipi" : "") : ""; sifreMin = d.sifreMin || 8; mSifreMin = d.mSifreMin || 8;
       if (d.giris) { rolAta(d.rol); KULLANICI = d.kullanici; SIFRE_ONER = !!d.sifreOner; return basla(); }
       ROL = ""; KULLANICI = ""; $("uyg").hidden = true; $("giris").hidden = false; yedek = null; girisKipi();
       if (!kurulu) YDB.al().then(function(y){ if (y && (y.paket || y.kasa)) yedekKipi(y); });
@@ -1021,7 +1039,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     api("/api/veri").then(function(v){
       V = v; rolAta(v.rol); KULLANICI = v.kullanici; $("giris").hidden = true; $("uyg").hidden = false; yedekle();
       mSec = V.mukellefler.length ? V.mukellefler[0].id : null; F.alici = ""; F.kalemler = [ilkKalem()]; F.tip = tipKalemden(F.kalemler[0]);
-      $("kimlik").textContent = ROL === "ofis" ? (PERSONEL ? "Çalışan · " : "Ofis · ") + KULLANICI : (COKLU ? "Mükellef · " + KULLANICI : V.mukellefler[0] ? V.mukellefler[0].ad : KULLANICI);
+      var tekFirma = ROL !== "ofis" && !COKLU && V.mukellefler[0] && V.mukellefler[0].ad; $("barAd").textContent = tekFirma || "Mükellef Portalı"; $("kimlik").textContent = tekFirma ? "Mükellef Portalı" : ROL === "ofis" ? (PERSONEL ? "Çalışan · " : "Ofis · ") + KULLANICI : "Mükellef · " + KULLANICI;
       /* ayarlar bölümleri kapalı açılır (düzenli görünsün) */
       hepsi(); gecmisYukle(); markaYukle(mSec); postaDurumu();
       sekme("ana");
@@ -1073,7 +1091,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function tarihUyariYaz(){ var m = gecUyariMetni($("tarih").value), e = $("tarihUyari"); if (!e) return; e.hidden = !m; e.textContent = m; }
   function bugunStr(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   var BIRIMLER = [["C62","Adet"],["GRM","gr"],["KGM","Kg"],["TNE","Ton"],["LTR","Litre"],["MTR","Metre"],["MTK","m²"],["MTQ","m³"],["DAY","Gün"],["MON","Ay"],["HUR","Saat"],["PA","Paket"],["BX","Kutu"]];
-  var PARASEM = { TRY: "₺", USD: "$", EUR: "€", GBP: "£" };
+  var PARASEM = { TRY: "TL", USD: "$", EUR: "€", GBP: "£" };
   function birimAd(k){ var b = BIRIMLER.filter(function(x){ return x[0] === k; })[0]; return b ? b[1] : k; }
   /* Yeni satır: miktar 1, birim Adet, KDV %20 otomatik gelir (hazır hizmet seçilirse onun KDV/tevkifat değerleri); hepsi değiştirilebilir */
   function yeniKalem(h){ return { preset: h ? h.id : "", ad: h ? h.ad : "", aciklama: "", miktar: "1", birim: h && (h.ozel === "805" || h.ozel === "808") ? "GRM" : "C62", fiyat: "", kdv: h ? String(h.kdv) : "20", tev: h ? String(h.tev) : "0", kod: h ? (h.kod || "") : "", istisna: h ? (h.istisna || "") : "", ozelNeden: h ? (h.ozel || "") : "", ozelTutar: "", konaklama: h && h.konaklama > 0 ? String(h.konaklama) : "", konaklamaVar: !!(h && h.konaklama > 0) }; }
@@ -1197,7 +1215,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     if (k.aciklamaOto) { k.aciklama = ""; k.aciklamaOto = false; } /* “… gr, külçe gümüş … TL/gr” açıklaması artık kendiliğinden yazılmaz; açıklama alanına elle yazılabilir */
     return true;
   }
-  function tlYaz(x){ return Number(x).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺"; }
+  function tlYaz(x){ return Number(x).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL"; }
   function madenOzet(k){
     if (k.madenHata) return k.madenHata;
     var gr = sayi(k.miktar), kur = sayi(k.gramKur), t = sayi(k.tahsilat), kdv = sayi(k.kdv);
@@ -1278,7 +1296,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function cizKalemler(){ $("kalemler").innerHTML = F.kalemler.map(kalemHtml).join(""); }
   function formDoldur(){
     $("tip").value = F.tip; $("iadeAlan").hidden = F.tip !== "IADE"; $("para").value = F.para; $("kur").value = F.kur;
-    $("kurAlan").hidden = F.para === "TRY"; $("kurEtiket").textContent = "Kur (1 " + F.para + " = ? ₺)";
+    $("kurAlan").hidden = F.para === "TRY"; $("kurEtiket").textContent = "Kur (1 " + F.para + " = ? TL)";
     document.querySelectorAll("[data-dahil]").forEach(function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-dahil") === "1") === F.dahil)); });
   }
   function aliciBilgi(){
@@ -1427,7 +1445,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function onayBaslat(x){
     var t = (x.tarih || "").split("-").reverse().join("-");
     son = { uuid: x.ettn, oid: null, hesap: null, imzali: false, tarih: t, kayit: null, mid: mSec };
-    $("onayBilgi").textContent = (x.belgeNo || "") + (x.tutar ? " · " + fmt(x.tutar) + " " + (PARASEM[x.para] || x.para || "₺") : ""); $("kodGir").value = ""; $("kodAlan").hidden = true;
+    $("onayBilgi").textContent = (x.belgeNo || "") + (x.tutar ? " · " + fmt(x.tutar) + " " + (PARASEM[x.para] || x.para || "TL") : ""); $("kodGir").value = ""; $("kodAlan").hidden = true;
     var od = $("onayDurum"); od.className = "durum"; od.textContent = "";
     $("onayPanel").hidden = false; $("onayPanel").scrollIntoView({ block: "start" }); /* anında: kaydırma animasyonu sürerken dokunuşlar kutuya ulaşmaz */
     var gu = gecUyariMetni(tarihIso(x.tarih));
@@ -1716,7 +1734,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       $("ozTaslak").textContent = taslaklar.length ? taslaklar.length + " bekliyor" : "yok"; tYuklendi = true;
       $("tRozet").hidden = !taslaklar.length; $("tRozet").textContent = taslaklar.length;
       $("tListe").innerHTML = taslaklar.map(function(x, i){
-        return '<div class="kayit' + (x.ettn === vurgula ? " yeni" : "") + '"><div class="ust2"><span>' + esc(x.alici) + " — " + esc(x.vkn) + '<br><small>' + esc(x.tarih) + " · " + esc(x.belgeNo) + (x.tutar ? " · " + fmt(x.tutar) + " " + (PARASEM[x.para] || x.para || "₺") : "") + '</small></span></div>' +
+        return '<div class="kayit' + (x.ettn === vurgula ? " yeni" : "") + '"><div class="ust2"><span>' + esc(x.alici) + " — " + esc(x.vkn) + '<br><small>' + esc(x.tarih) + " · " + esc(x.belgeNo) + (x.tutar ? " · " + fmt(x.tutar) + " " + (PARASEM[x.para] || x.para || "TL") : "") + '</small></span></div>' +
           '<div class="satir3"><button class="k" type="button" data-tg="' + i + '">Görüntüle</button><button class="k" type="button" data-td="' + i + '">Düzenle</button><button class="k" type="button" data-tp="' + i + '">Paylaş</button></div>' +
           '<div class="satir"><button class="btn" type="button" data-to="' + i + '" style="min-height:42px;padding:6px">Onayla</button><button class="btn tehlike" type="button" data-ts="' + i + '" style="min-height:42px;padding:6px">Taslağı sil</button></div></div>';
       }).join("");
@@ -1930,7 +1948,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   }
   function tahBlok(k, i, rozetsiz){
     var d = tahDurum(k); if (!d.uygun) return "";
-    var pb = PARASEM[k.para] || k.para || "₺", rozet = function(metin, renk){ if (rozetsiz) return ""; return '<span style="background:color-mix(in srgb,' + renk + ' 20%,transparent);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:650">' + metin + '</span>'; };
+    var pb = PARASEM[k.para] || k.para || "TL", rozet = function(metin, renk){ if (rozetsiz) return ""; return '<span style="background:color-mix(in srgb,' + renk + ' 20%,transparent);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:650">' + metin + '</span>'; };
     var geri = ' <button class="k" type="button" data-gtg="' + i + '" style="font-size:.76rem">Geri al</button>', ode = '<button class="btn" type="button" data-gth="' + i + '" style="min-height:38px;padding:6px 14px">✓ Tahsil edildi</button>';
     var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between">';
     if (d.tam) {
@@ -1948,7 +1966,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   var gAcik = {};
   function tahOzet(k){
     var d = tahDurum(k); if (!d.uygun) return "";
-    var pb = PARASEM[k.para] || k.para || "₺", m, renk;
+    var pb = PARASEM[k.para] || k.para || "TL", m, renk;
     if (d.tam) { m = "✓ Tahsil edildi"; renk = "#2f7d6b"; }
     else if (d.alinan > 0) { m = "Kısmen tahsil · kalan " + fmt(d.kalan) + " " + pb; renk = "#d68910"; }
     else { var t0 = tarihAl(k.onayZamani || k.tarih), gun = t0 ? Math.max(0, Math.floor((Date.now() - t0.getTime()) / 864e5)) : null; m = "Tahsil bekliyor" + (gun ? " · " + gun + " gündür" : ""); renk = gun !== null && gun >= 30 ? "#c0392b" : "#d68910"; }
@@ -1967,7 +1985,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var ep = Array.isArray(k.epostalar) && k.epostalar.length ? k.epostalar[k.epostalar.length - 1] : null, epz = ep ? tarihAl(ep.zaman) : null;
     var epYazi = ep ? "E-posta gönderildi: " + ep.to + (epz ? " · " + String(epz.getDate()).padStart(2, "0") + "." + String(epz.getMonth() + 1).padStart(2, "0") + " " + String(epz.getHours()).padStart(2, "0") + ":" + String(epz.getMinutes()).padStart(2, "0") : "") + (k.epostalar.length > 1 ? " (" + k.epostalar.length + " kez)" : "") : "";
     var zarf = ep ? ' <svg class="gs-mail" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + esc(epYazi) + '"><title>' + esc(epYazi) + '</title><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>' : "";
-    var ad = '<span class="gs-isim"' + (x.iptal ? ' style="text-decoration:line-through"' : "") + '>' + esc(kel.slice(0, 2).join(" ")) + '</span><span class="gs-tutar">' + fmt(k.hesap.odenecek) + " " + (PARASEM[k.para] || "₺") + "</span>"; /* unvan: ilk iki kelime (tamamı açılınca görünür) */
+    var ad = '<span class="gs-isim"' + (x.iptal ? ' style="text-decoration:line-through"' : "") + '>' + esc(kel.slice(0, 2).join(" ")) + '</span><span class="gs-tutar">' + fmt(k.hesap.odenecek) + " " + (PARASEM[k.para] || "TL") + "</span>"; /* unvan: ilk iki kelime (tamamı açılınca görünür) */
     return '<details class="kayit gsatir' + (x.iptal ? " iptal" : "") + '" data-gid="' + esc(k.id) + '"' + (gAcik[k.id] ? " open" : "") + '><summary>' +
       '<span class="gs-metin"><span class="gs-ad">' + ad + '</span><small>' + esc(t) + " · " + esc(k.belgeNo || "") + zarf + '</small><span class="gs-alt">' + (tahOzet(k) || "<span></span>") + (x.iptal ? '<span class="iptalyazi" style="margin:0">İPTAL</span>' : '<span class="onayliyazi" style="margin:0">ONAYLI</span>') + '</span></span>' +
       '<i class="gs-ok" aria-hidden="true"></i></summary>' +
@@ -2022,7 +2040,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     /* tahsilat özeti ve süzgeci (öteki süzgeçlerden sonra) */
     var bek = {}, tah = {}, nBek = 0, nTah = 0, nUygun = 0;
     liste.forEach(function(x){ var d = tahDurum(x.k); x.td = d; if (!d.uygun) return; nUygun++; var pb = x.k.para || "TRY"; if (d.kalan > 0) { nBek++; bek[pb] = (bek[pb] || 0) + d.kalan; } if (d.alinan > 0) { tah[pb] = (tah[pb] || 0) + d.alinan; } if (d.tam) nTah++; });
-    var topla = function(o){ var a = Object.keys(o).map(function(pb){ return fmt(o[pb]) + " " + (PARASEM[pb] || pb); }); return a.length ? a.join(" + ") : "0,00 ₺"; };
+    var topla = function(o){ var a = Object.keys(o).map(function(pb){ return fmt(o[pb]) + " " + (PARASEM[pb] || pb); }); return a.length ? a.join(" + ") : "0,00 TL"; };
     var kutu = function(b, t, a, c){ return '<div style="flex:1 1 130px;border-left:5px solid ' + c + ';background:color-mix(in srgb,' + c + ' 12%,transparent);border-radius:10px;padding:9px 12px"><div class="not" style="margin:0;font-size:.78rem;font-weight:600">' + b + '</div><div style="font-size:1.02rem;font-weight:700;line-height:1.3">' + esc(t) + '</div><div class="not" style="margin:0;font-size:.76rem">' + a + '</div></div>'; };
     var cip = function(ad, n, a){ return '<button class="chip" type="button" data-gtah="' + a + '" aria-pressed="' + (gTahF === a) + '" style="min-height:34px;padding:5px 12px;font-size:.84rem">' + ad + " " + n + '</button>'; };
     $("gTah").innerHTML = nUygun ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' + cip("Tümü", liste.length, "hepsi") + cip("Bekleyen", nBek, "bekleyen") + cip("Tahsil edildi", nTah, "tahsil") + '</div>' : "";
@@ -2074,7 +2092,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   /* tahsilat penceresi */
   var tahI = -1;
   function tahAc(i){
-    var k = gecmis[i], d = tahDurum(k), pb = PARASEM[k.para] || k.para || "₺"; if (!k || !d.uygun || d.kalan <= 0) return; tahI = i;
+    var k = gecmis[i], d = tahDurum(k), pb = PARASEM[k.para] || k.para || "TL"; if (!k || !d.uygun || d.kalan <= 0) return; tahI = i;
     $("tahAlt").textContent = (k.aliciUnvan || "") + " · " + (k.belgeNo || "") + " · " + fmt(d.kalan) + " " + pb;
     $("tahTarih").value = bugunStr(); $("tahTarih").max = bugunStr(); $("tahYontem").value = d.son ? d.son.yontem : "Havale / EFT"; $("tahNot").value = ""; $("tahDurum").textContent = ""; $("tahDurum").className = "durum";
     $("tahPerde").hidden = false; setTimeout(function(){ $("tahKaydet").focus(); }, 60);
@@ -2784,8 +2802,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !pr.hidden) kapat(); });
   })();
   /* e-Arşiv onayında SMS farklı bir numaraya gidiyorsa numara güncelleme ekranına yönlendirir */
-  $("smsNoGit").addEventListener("click", function(){ mSec = son.mid || mSec; VD.sek = "telefon"; sekme("vd"); window.scrollTo(0, 0); });
-  $("ayarIc").addEventListener("click", function(e){ var b = e.target.closest("[data-smsgit]"); if (!b) return; mSec = b.getAttribute("data-smsgit"); VD.sek = "telefon"; sekme("vd"); window.scrollTo(0, 0); });
+  $("smsNoGit").addEventListener("click", function(){ mSec = son.mid || mSec; vdBolum("telefon"); sekme("vd"); window.scrollTo(0, 0); });
+  $("ayarIc").addEventListener("click", function(e){ var b = e.target.closest("[data-smsgit]"); if (!b) return; mSec = b.getAttribute("data-smsgit"); vdBolum("telefon"); sekme("vd"); window.scrollTo(0, 0); });
   /* ---------- marka: logo, imza (seçili mükellefe ait) ---------- */
   var MARKA0 = { ad: OFISK.ad, unvan: OFISK.unvan, web: OFISK.web, logo: "", imza: "" };
   /* Logo/imza büyük olduğundan listeyle gelmez; seçilen mükellef için /api/marka’dan alınıp bellekte tutulur. Yalnız değişenler kaydedilirken gönderilir. */
@@ -3104,7 +3122,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   var TEKNIK = /^_|^(id|oid|dizin|uuid|ettn)$|(^|\.)(oid|id)$|Oid$|Id$|secure|key$|hash/i;
   function insanAd(k){ if (ETIKET[k]) return ETIKET[k]; var son = String(k).split(".").pop(); if (ETIKET[son]) return ETIKET[son]; var t = son.replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ])/g, "$1 $2").replace(/[_-]+/g, " ").toLocaleLowerCase("tr-TR"); return t.charAt(0).toLocaleUpperCase("tr-TR") + t.slice(1); }
   function degerYaz(k, v, para){
-    if (typeof v === "number" && /tutar|borc|zam|toplam|odenecek|bedel|vergiler/i.test(k)) return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + (dovizMi(para) || "₺");
+    if (typeof v === "number" && /tutar|borc|zam|toplam|odenecek|bedel|vergiler/i.test(k)) return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + (dovizMi(para) || "TL");
     var t = String(v), m = /^(\d{4})-(\d{2})-(\d{2})([T ]00:00:00(\.0+)?)?$/.exec(t); if (m) return m[3] + "." + m[2] + "." + m[1];
     m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(t); if (m) return m[3] + "." + m[2] + "." + m[1] + " " + m[4] + ":" + m[5];
     return t;
@@ -3181,7 +3199,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' + chip + (r.gecikmeZammi ? '<span class="not" style="margin:0;font-size:.76rem">Gecikme zammı dahil: ' + tl(r.gecikmeZammi) + '</span>' : "") + '</div>'
       + (r.belgeNo || r.vdAdi ? '<div class="not" style="margin:0;font-size:.72rem">' + esc([r.vdAdi, r.belgeNo].filter(Boolean).join(" · ")) + '</div>' : "") + '</div>';
   }
-  function tl(n){ return Number(n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺"; }
+  function tl(n){ return Number(n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL"; }
   function vdBorcKart(k){
     function kutu(baslik, x, renk, buyuk){
       return '<div style="flex:1 1 ' + (buyuk ? "100%" : "130px") + ';border-left:5px solid ' + renk + ';background:color-mix(in srgb,' + renk + ' 12%,transparent);border-radius:10px;padding:10px 12px"><div class="not" style="margin:0;font-weight:600">' + baslik + '</div><div style="font-size:' + (buyuk ? "1.6rem" : "1.2rem") + ';font-weight:700;line-height:1.3;margin:2px 0">' + tl(x.toplam) + '</div><div class="not" style="margin:0;font-size:.78rem">Asıl borç ' + tl(x.asil) + '<br>Gecikme zammı ' + tl(x.gz) + (x.adet ? "<br>" + x.adet + " kalem" : "") + '</div></div>';
@@ -3366,7 +3384,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function devirAnahtar(){ return kdvDevirKey(kdvDonemler()[new Date().getDate() >= 28 ? "cari" : "onceki"]); }
   function kdvDevirGoster(){
     var m = mk(); if (!m) return; var dnx; try { dnx = KR.donem === "ozel" ? kdvAralikDn() : kdvDonemler()[KR.donem]; } catch (e) { dnx = kdvDonemler().onceki; } var key = kdvDevirKey(dnx), p = key.split("-"), v = (m.kdvDevir || {})[key];
-    $("kdvDevirEt").textContent = AYLAR_UZUN[+p[1] - 1] + " " + p[0] + " sonunda devreden KDV (₺)"; $("kdvDevir").value = v != null ? String(v).replace(".", ",") : "";
+    $("kdvDevirEt").textContent = AYLAR_UZUN[+p[1] - 1] + " " + p[0] + " sonunda devreden KDV (TL)"; $("kdvDevir").value = v != null ? String(v).replace(".", ",") : "";
     $("kdvDevirNot").textContent = "Önceki ayın KDV beyannamesi tahakkuk fişinde “devreden KDV” görünüyorsa buraya yazın; rapor bu tutarı düşer. Boşsa hesaba katılmaz.";
   }
   /* Önceki ayın KDV tahakkuk fişi Dijital VD'den indirilip metninden "devreden KDV" okunur; bulunursa kaydedilir */
@@ -3786,7 +3804,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     return h;
   }
   $("vdListe").addEventListener("click", function(e){ var c = e.target.closest("[data-bkmod]"); if (!c || !VD.bagli) return; bankaYukle(c.getAttribute("data-bkmod"), false); });
-  $("vdListe").addEventListener("click", function(e){ var g = e.target.closest("[data-bk-git]"); if (!g) return; var hd = g.getAttribute("data-bk-git"); if (hd === "belge") { sekme("belge"); window.scrollTo(0, 0); return; } VD.sek = hd; vdSekmeCiz(); if (VD.bagli && !VD.sonuc[VD.sek] && hd !== "hesapozeti") vdSorgula(); window.scrollTo(0, 0); });
+  $("vdListe").addEventListener("click", function(e){ var g = e.target.closest("[data-bk-git]"); if (!g) return; var hd = g.getAttribute("data-bk-git"); if (hd === "belge") { sekme("belge"); window.scrollTo(0, 0); return; } vdBolum(hd); vdSekmeCiz(); if (VD.bagli && !VD.sonuc[VD.sek] && hd !== "hesapozeti") vdSorgula(); window.scrollTo(0, 0); });
   function vdCiz(){
     var s = VD.sonuc[VD.sek], liste = $("vdListe"), tani = $("vdTani");
     if (VD.sek === "zrapor") { liste.innerHTML = (s && s.bildirimler ? '<p class="not" style="margin:0">' + esc(s.zaman) + "</p>" + vdZHtml(s) : '<p class="not">Yıl ve ayı seçip “Sorgula”ya basın.</p>') + (ROL === "ofis" && VD.bagli ? '<details class="alt2"><summary>Geliştirme aracı</summary><div class="icerik"><button class="k" type="button" id="vdZOku">İnternet VD sayfasını oku (geliştirme)</button></div></details>' : "") + (VD.sonuc.zraporDev ? isvHtml(VD.sonuc.zraporDev, "İnternet Vergi Dairesi · Z raporu") : ""); tani.hidden = true; return; }
@@ -3849,11 +3867,22 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     }
     yedek().catch(hata).then(bitir);
   });
+  /* listede son bilinen borç ve tebligat: yeni sorgu yapılmaz, Ana ekranın elindeki özet kullanılır */
+  function vdListeOzet(){
+    var s = (OZET && OZET.mid === VD.mid && OZET.son) || {}, b = gizliMi("ana", "borc") ? null : s.vdBorc, t = gizliMi("ana", "tebligat") ? null : s.tebligat, yb = VD.sonuc.borc && VD.sonuc.borc.ozetKart && VD.sonuc.borc.ozetKart.toplam;
+    if (yb && !gizliMi("ana", "borc")) b = { toplam: Number(yb.toplam) || 0, zaman: new Date().toISOString() };
+    var yaz = function(k, alt, sag, tur){ var x = $("vdSeg").querySelector('[data-vd="' + k + '"]'); x.querySelector("small").textContent = alt; var e = x.querySelector("em"); e.textContent = sag; e.className = tur; };
+    yaz("borc", b ? anaZaman(b.zaman) + " sorgusu" : "", b ? (b.toplam > 0 ? tl(b.toplam) : "Borç yok") : "", b && b.toplam > 0 ? "kotu" : "iyi");
+    yaz("tebligat", t ? anaZaman(t.zaman) + " sorgusu" : "", t ? (t.okunmadi > 0 ? t.okunmadi + " okunmamış" : "Yeni yok") : "", t && t.okunmadi > 0 ? "kotu" : "iyi");
+  }
+  function vdBolum(sek){ VD.sek = sek; VD.acik = true; }
   function vdSekmeCiz(){
-    var dbm = mBul(VD.mid), dbVar = !!(dbm && dbm.defterBeyan); var dbc = $("vdSeg").querySelector('[data-vd="hesapozeti"]'); if (dbc) dbc.hidden = !dbVar; if (VD.sek === "hesapozeti" && !dbVar) VD.sek = "borc";
+    var dbm = mBul(VD.mid), dbVar = !!(dbm && dbm.defterBeyan); var dbc = $("vdSeg").querySelector('[data-vd="hesapozeti"]'); if (dbc) dbc.hidden = !dbVar; if (VD.sek === "hesapozeti" && !dbVar) { VD.sek = "borc"; VD.acik = false; }
     $("vdSeg").querySelectorAll("[data-vd]").forEach(function(b){ var k = b.getAttribute("data-vd"); if (k !== "hesapozeti") b.hidden = gizliMi("vd", k, dbm); });
-    if (gizliMi("vd", VD.sek, dbm) || ($("vdSeg").querySelector('[data-vd="' + VD.sek + '"]') || {}).hidden) { var ilkc = [].filter.call($("vdSeg").querySelectorAll("[data-vd]"), function(b){ return !b.hidden; })[0]; if (ilkc) VD.sek = ilkc.getAttribute("data-vd"); }
-    $("vdSeg").querySelectorAll("[data-vd]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-vd") === VD.sek ? "true" : "false"); });
+    if (gizliMi("vd", VD.sek, dbm) || ($("vdSeg").querySelector('[data-vd="' + VD.sek + '"]') || {}).hidden) { var ilkc = [].filter.call($("vdSeg").querySelectorAll("[data-vd]"), function(b){ return !b.hidden; })[0]; if (ilkc) VD.sek = ilkc.getAttribute("data-vd"); VD.acik = false; }
+    /* iki hâl: bölüm listesi (VD.acik = false) ya da tek bölüm + geri düğmesi */
+    $("vdKart").classList.toggle("vd-l", !VD.acik); $("vdGeri").hidden = !VD.acik; var vdb = $("vdSeg").querySelector('[data-vd="' + VD.sek + '"] b'); $("vdBaslik").textContent = !VD.acik ? "Vergi Dairesi" : vdb ? vdb.textContent : VD.sek === "telefon" ? "Fatura onay telefonu" : "Evraklar";
+    $("vdSeg").querySelectorAll(".vdg").forEach(function(g){ g.hidden = !g.querySelector("[data-vd]:not([hidden])"); }); vdListeOzet();
     $("vdNot").textContent = VDNOT[VD.sek]; $("vdTarih").hidden = VD.sek !== "gelen" && VD.sek !== "dilekce"; $("vdDilYaz").hidden = VD.sek !== "dilekce" || !VD.bagli; $("vdTebIlet").hidden = VD.sek !== "tebligat" || !VD.bagli; $("vdYazi").hidden = VD.sek !== "yazi" || !VD.bagli; if (VD.sek === "yazi" && VD.bagli) vdYaziAlan(); $("vdYil").hidden = VD.sek !== "levha" || !VD.bagli; if (VD.sek === "levha") vdYilCiz();
     $("vdTahakkuk").hidden = VD.sek !== "bt" || !VD.bagli; $("vdArac").hidden = VD.sek !== "arac" || !VD.bagli; $("vdPos").hidden = (VD.sek !== "pos" && VD.sek !== "zrapor") || !VD.bagli; $("vdTel").hidden = VD.sek !== "telefon" || !VD.bagli; $("vdKdv").hidden = VD.sek !== "kdv"; $("vdHesap").hidden = VD.sek !== "hesapozeti"; $("vdHaciz").hidden = VD.sek !== "haciz" || !VD.bagli; $("vdHacizDerin").hidden = ROL !== "ofis"; if (VD.sek === "kdv") kdvEtiket(); if (VD.sek === "hesapozeti") vdHoAlan(); if (VD.sek === "bt") vdTahakkukAlan(); if (VD.sek === "pos" || VD.sek === "zrapor") vdPosAlan(); if (VD.sek === "telefon" && VD.bagli) vdTelAc(); $("vdTani").hidden = true; $("vdDurum").textContent = ""; $("vdDurum").className = "durum"; vdBagDurum(); vdCiz();
   }
@@ -3861,7 +3890,6 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var l = V && V.mukellefler || [], ofis = ROL === "ofis";
     var m = l.filter(function(x){ return x.id === mSec; })[0] || l[0];
     if (m && m.id !== VD.mid) { if (VD.mid && VD.bagli) api("/api/vd/cikis", "POST", { mukellefId: VD.mid }).catch(function(){}); if (VD.mid && Object.keys(VD.sgkB).some(function(q){ return VD.sgkB[q]; })) api("/api/sgk/cikis", "POST", { mukellefId: VD.mid }).catch(function(){}); VD.sgkB = {}; VD.sgkIx = 0; VD.bilYuklendi = false; VD.mid = m.id; VD.sonuc = {}; VD.bagli = false; $("vdKodKutu").style.display = "none"; vdRozet(); }
-    $("vdMuk").textContent = m ? m.ad : "";
     if (!$("vdBit").value) { var dt = new Date(); $("vdBit").value = bugunStr(); dt.setDate(dt.getDate() - 30); $("vdBas").value = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
     vdSekmeCiz();
   }
@@ -3887,7 +3915,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var eb = gor === "eborc", tv = gor === "tesvik"; $("isvBorcK").style.display = eb || tv ? "none" : "grid"; $("isvTesvik").style.display = tv ? "grid" : "none"; $("isvEborcK").style.display = eb ? "grid" : "none"; $("isvEborcK").hidden = !eb; $("isvBorcsuzAc").style.display = "none"; $("isvBorcsuz").hidden = !eb; $("isvBorcsuz").style.display = eb ? "grid" : "none";
     var bagkur = sis === "bagkur", rapor = sis === "rapor" || bagkur, oz = sis === "isveren" || sis === "tescil" || rapor; /* bu iki sistemde işlemler baştan görünür; güvenlik kodu, bir işleme dokununca istenir */
     $("vdSgkBaglan").style.display = (b || rapor || (oz && !VD.sgkBekleyen && !eksik)) ? "none" : "grid"; $("vdSgkOzNot").hidden = !(oz && !rapor && !b && !VD.sgkBekleyen && !eksik); $("vdSgkRapor").hidden = sis !== "rapor"; $("vdSgkBagkur").hidden = !bagkur; if (rapor) $("vdSgkBagli").style.display = "none"; $("vdSgkBagli").style.display = b ? "flex" : "none";
-    $("vdSgkEksik").hidden = !eksik; $("vdSgkKodIste").disabled = eksik; if (b) $("vdSgkKodKutu").style.display = "none";
+    $("vdSgkEksik").hidden = !eksik; if (eksik) $("vdSgkEksik").textContent = ROL === "ofis" ? "Bu mükellefin SGK şifresi girili değil. Çalışanı varsa Ayarlar → mükellef → “SGK İşveren Sistemi bilgileri” bölümüne girin." : "SGK işveren bilginiz kayıtlı değil. Çalışanınız varsa ofisinize bildirin; bu bölümler açılır."; $("vdSgkKodIste").disabled = eksik; $("vdSgkKodIste").hidden = eksik; if (b) $("vdSgkKodKutu").style.display = "none";
     $("sgkTesvik").hidden = true; $("vdSgkIsv").hidden = sis !== "isveren"; $("vdSgkTescil").hidden = sis !== "tescil"; $("tescilDev").hidden = ROL !== "ofis"; if (!(sis === "tescil" && b)) { $("tescilSonuc").innerHTML = ""; $("tescilForm").style.display = "none"; } if (!(sis === "isveren" && b)) $("isvSonuc").innerHTML = "";
     var bilGoster = sis === "ebildirge" && b; $("vdSgkBildirge").hidden = !bilGoster; if (bilGoster && !VD.bilYuklendi) bilDonemleriYukle(); if (!b && sis === "ebildirge") { VD.bilYuklendi = false; $("bilSonuc").innerHTML = ""; }
     $("vdSgkBagli").querySelector("span").textContent = "✓ SGK’ya bağlı";
@@ -4242,7 +4270,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       r.zaman = new Date().toLocaleString("tr-TR"); VD.sonuc[sek] = r; d.textContent = ""; if (sek === "tebligat" || sek === "trafik") tebOzetGonder(VD.mid, r); vdRozet(); if (VD.sek === sek) { vdCiz(); sonucaGit("vdListe"); }
     }, function(er){ VD.sonuc[sek] = null; if (VD.sek === sek) vdCiz(); vdHata(er, d); }).then(function(){ b.disabled = false; });
   }
-  $("vdSeg").addEventListener("click", function(e){ var b = e.target.closest("[data-vd]"); if (!b) return; VD.sek = b.getAttribute("data-vd"); vdSekmeCiz(); if (VD.bagli && !VD.sonuc[VD.sek]) vdSorgula(); });
+  $("vdSeg").addEventListener("click", function(e){ var b = e.target.closest("[data-vd]"); if (!b) return; VD.listeY = window.scrollY; vdBolum(b.getAttribute("data-vd")); vdSekmeCiz(); window.scrollTo(0, 0); $("vdBaslik").focus({ preventScroll: true }); if (VD.bagli && !VD.sonuc[VD.sek]) vdSorgula(); });
+  $("vdGeri").addEventListener("click", function(){ VD.acik = false; vdSekmeCiz(); window.scrollTo(0, VD.listeY || 0); var b = $("vdSeg").querySelector('[data-vd="' + VD.sek + '"]'); if (b) b.focus({ preventScroll: true }); });
   $("vdSorgula").addEventListener("click", vdSorgula);
   $("vdListe").addEventListener("click", function(e){
     var f = e.target.closest("[data-tebf]"); if (f) { VD.tebF = f.getAttribute("data-tebf"); vdCiz(); return; }
@@ -4273,8 +4302,8 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     if (dk.length < 4) { d.className = "durum hata"; d.textContent = "Resimdeki kodu yazın."; return; }
     b.disabled = true; d.className = "durum"; d.textContent = "Bağlanılıyor… (10–30 sn sürebilir)";
     api("/api/vd/giris", "POST", { mukellefId: VD.mid, dk: dk }).then(function(){
-      VD.bagli = true; $("vdKod").value = ""; $("vdKodIste").textContent = "Doğrulama kodu al"; d.textContent = ""; vdSekmeCiz(); vdSorgula();
-    }, function(er){ $("vdKodKutu").style.display = "none"; $("vdKodIste").textContent = "Yeni doğrulama kodu al"; vdHata(er, d); }).then(function(){ b.disabled = false; });
+      VD.bagli = true; $("vdKod").value = ""; $("vdKodIste").textContent = "Kod al"; d.textContent = ""; vdSekmeCiz(); if (VD.acik) vdSorgula();
+    }, function(er){ $("vdKodKutu").style.display = "none"; $("vdKodIste").textContent = "Yeni kod al"; vdHata(er, d); }).then(function(){ b.disabled = false; });
   }
   /* Doğrulama kodları hep küçük harf: yazarken otomatik küçültülür */
   ["gVdKod", "vdKod"].forEach(function(id){ var e = $(id); if (!e) return; e.setAttribute("autocapitalize", "off"); e.style.textTransform = "lowercase"; e.addEventListener("input", function(){ var v = this.value.toLowerCase(); if (v !== this.value) this.value = v; }); });
@@ -4303,7 +4332,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   /* taslak sayısı rozeti ana e-Arşiv düğmesinde de görünsün */
   new MutationObserver(function(){ var t = $("tRozet"); $("eRozet").hidden = t.hidden; $("eRozet").textContent = t.textContent; }).observe($("tRozet"), { attributes: true, childList: true, characterData: true, subtree: true });
   $("sekmeler").addEventListener("click", function(e){
-    var b = e.target.closest("[data-sekme]"); if (!b) return;
+    var b = e.target.closest("[data-sekme]"); if (!b) return; if (b.getAttribute("data-sekme") === "vd") VD.acik = false; /* alt menüden hep listeye gelinir */
     sekme(b.getAttribute("data-sekme")); window.scrollTo(0, 0);
   });
   /* mükellef değişince taslak listesi yeniden yüklensin */
@@ -4717,7 +4746,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     var gv = e.target.closest("[data-ana-gorunum]"); if (gv) { ANA_GORUNUM = gv.getAttribute("data-ana-gorunum"); try { localStorage.setItem("anaGorunum", ANA_GORUNUM); } catch (x) { /* kayıt yok */ } anaCiz(OZET || {}); window.scrollTo(0, 0); return; }
     var ga = e.target.closest("[data-gunc-ac]"); if (ga) { var gm = mk(); if (!gm) return; GUNC.zorla[gm.id] = true; GUNC.gizle[gm.id] = false; guncGoster((OZET && OZET.son) || {}); window.scrollTo(0, 0); return; }
     var dk = e.target.closest("[data-dy-kapat]"); if (dk) { var kl = duyuruKapali(); kl.push(dk.getAttribute("data-dy-kapat")); try { localStorage.setItem("duyuruKapali", JSON.stringify(kl.slice(-50))); } catch (x) {} anaCiz(OZET || {}); return; }
-    var b = e.target.closest("[data-git]"); if (!b) return; var g = b.getAttribute("data-git"); if (b.getAttribute("data-vdsek")) VD.sek = b.getAttribute("data-vdsek");
+    var b = e.target.closest("[data-git]"); if (!b) return; var g = b.getAttribute("data-git"); if (b.getAttribute("data-vdsek")) vdBolum(b.getAttribute("data-vdsek")); else if (g === "vd") VD.acik = false;
     if (g === "talep") { BS = "talepler"; sekme("belge"); } else if (g === "banka") { BS = "banka"; sekme("belge"); } else { if (g === "belge") BS = "belgeler"; sekme(g); }
     window.scrollTo(0, 0);
   });
