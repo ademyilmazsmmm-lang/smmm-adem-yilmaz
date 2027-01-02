@@ -145,7 +145,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .a2 details.a2-not summary{cursor:pointer;color:var(--muted);font-size:.78rem;list-style:none}.a2 details.a2-not p{font-size:.76rem;color:var(--muted);margin:6px 0 0}
 @media (min-width:900px){
   [data-sayfa=ana].liste{max-width:none}
-  .a2.iki{display:block;columns:2;column-gap:16px}.a2.iki>*{break-inside:avoid;margin:0 0 14px}.a2.iki>.a2-gun,.a2.iki>.a2-uy,.a2.iki>.hizli,.a2.iki>.kayit,.a2.iki>[role=alert],.a2.iki>.a2-alt{column-span:all}}
+  .a2.iki{display:block;columns:2;column-gap:16px}.a2.iki>*{break-inside:avoid;margin:0 0 14px}.a2.iki>.a2-gun,.a2.iki>.kayit,.a2.iki>[role=alert],.a2.iki>.a2-alt{column-span:all}}
 /* parmakla rahat basılsın: metin bağlantılarının dokunma alanı */
 .a2-lnk{min-height:44px;display:inline-flex;align-items:center;margin:-8px 0}.a2-sat small .a2-lnk{min-height:36px;margin:-7px 0}
 #tListe .satir3{grid-template-columns:repeat(3,minmax(0,1fr))}#tListe .satir3 .k{padding-left:6px;padding-right:6px}
@@ -165,9 +165,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .hizli button.ana1{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.hizli button.ana1 svg{stroke:currentColor}.hizli em{position:absolute;top:6px;right:calc(50% - 26px);font-style:normal;font-size:.68rem;font-weight:700;line-height:18px;min-width:18px;padding:0 5px;border-radius:99px;background:var(--danger);color:#fff}.hizli em.say{background:var(--accent-soft);color:var(--accent)}
 .hizli.yat button{flex-direction:row;min-height:54px;font-size:.92rem;gap:9px;padding:8px}.hizli.yat em{position:static}.hizli.yat button[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 .a2-gun{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.86rem;color:var(--muted);padding:0 2px}.a2-gun button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;margin:-8px 0;min-height:44px;display:flex;align-items:center;gap:7px;cursor:pointer;text-align:right}.a2-gun button svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.a2-gun button.eski{color:var(--warn);font-weight:600}
-.a2-uy{font:inherit;width:100%;text-align:left;border:0;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:56px;border-radius:var(--r);background:var(--warn-soft);color:var(--warn)}.a2-uy>svg{stroke:currentColor}.a2-uy>span{flex:1;min-width:0;display:grid}.a2-uy small{font-size:.82rem}.a2-uy::after{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:2px}
 .a2-kart.a2-g{background:none;border:0;box-shadow:none;padding:0;gap:6px}.a2-g>h3{margin:0 2px;font-size:.86rem;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;gap:10px}.a2-g>h3 small{font-weight:500}.a2-g>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:0 14px}.a2-g .a2-sat{padding:13px 0}.a2-g .a2-sat:first-of-type{padding-top:13px}.a2-g .a2-sat span{font-size:1rem;font-weight:600}.a2-g .a2-tar{padding:10px 0}.a2-g .a2-tar:first-of-type{padding-top:10px}.a2-g .a2-tar b{font-size:.98rem}.a2-g .a2-tar small{font-size:.8rem}.a2-g details.a2-not{border-top:1px solid var(--line)}.a2-g details.a2-not>summary{min-height:44px;display:flex;align-items:center;color:var(--accent)!important;font-weight:600;font-size:.86rem!important}
-.a2-g .ms>summary,.a2-g .ms-bos{position:relative;padding-left:34px}.a2-g .ms>summary>svg,.a2-g .ms-bos>svg{position:absolute;left:0;top:19px}.a2-g .ms.iki>summary{padding-left:0}.a2-g .ms.iki .ms-ad{padding-left:34px}.a2-g .ms-tut{font-size:1.12rem}
+.a2-g .ms>summary,.a2-g .ms-bos{position:relative;padding-left:34px}.a2-g .ms>summary>svg,.a2-g .ms-bos>svg{position:absolute;left:0;top:19px}.a2-g .ms.iki>summary{padding-left:0}.a2-g .ms.iki>summary>svg{top:11px}.a2-g .ms.iki .ms-ad{padding-left:34px}.a2-g .ms-tut{font-size:1.12rem}
 .gkod{display:flex;align-items:center;gap:12px}.gkod>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.gkod>span{flex:1;min-width:0;display:grid}.gkod small{color:var(--muted);font-size:.84rem}.gkod .btn{flex:none;min-height:44px}#gGuncelle[hidden]{display:none}#gButonlar:has(#gGuncelle[hidden]){display:none!important}#gSimdiDegil{font:inherit;color:var(--muted);background:none;border:0;min-width:36px;min-height:44px;margin:0 -10px 0 -6px;cursor:pointer}
 .liste>#anaGunc{background:var(--accent-soft);border:0;box-shadow:none;padding:12px 14px}
 .altsek{gap:0;padding:3px;border-radius:12px;background:var(--open)}.altsek .chip{min-height:44px;border:0;background:none;border-radius:9px;color:var(--muted)}.altsek .chip[aria-pressed=true]{background:var(--field);color:var(--accent);box-shadow:0 1px 3px rgba(16,30,25,.18)}
@@ -197,7 +196,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .sbas{margin:0;font-size:1.45rem;letter-spacing:-.02em;outline:none}
 .geri{font:inherit;font-size:.95rem;font-weight:600;color:var(--accent);background:none;border:0;padding:0 8px 0 2px;min-height:40px;margin:-8px 0 -10px;display:flex;align-items:center;gap:8px;justify-self:start;align-self:flex-start;cursor:pointer}.geri i{width:9px;height:9px;border:solid currentColor;border-width:0 0 2.4px 2.4px;transform:rotate(45deg);margin-left:3px}
 .vdbag{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--accent-soft)}.vdbag>span{flex:1;min-width:0;display:grid}.vdbag small{color:var(--muted);font-size:.84rem;line-height:1.3}.vdbag .btn{min-height:44px;flex:none}
-.vdbag>svg,.vdg>div>button>svg,.vdg>div>details>summary>svg,.a2-uy>svg,.hizli svg,.a2-g svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vdbag>svg,.vdg>div>button>svg,.vdg>div>details>summary>svg,.hizli svg,.a2-g svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #vdSeg,#sgkSis{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}.vdg{display:grid;gap:6px}.vdg h3{margin:0 2px;font-size:.86rem;font-weight:600;color:var(--muted)}
 .vdg>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 .vdg>div>button,.vdg>div>details>summary{font:inherit;color:inherit;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 14px;min-height:52px;display:flex;align-items:center;gap:13px;cursor:pointer}.vdg>div>:last-child,.vdg>div>details:not([open])>summary{border-bottom:0}.vdg>div>button:active{background:var(--surface2)}.vdg>div>button:focus-visible,.vdg>div>details>summary:focus-visible{outline-offset:-3px}.vdg>div>details{border-bottom:1px solid var(--line)}
@@ -4661,7 +4660,7 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
   function anaCizYeni(r){
     r = r || {}; var son = r.son || {}, ofis = ROL === "ofis", m = mk(), now = new Date();
     var gB = gizliMi("ana", "borc"), gT = gizliMi("ana", "tebligat"), vb = son.vdBorc, sb = son.sgkBorc, tb = son.tebligat, sgkVar = !!(m && m.sgk && m.sgk.kullanici) && !gizliMi("ana", "sgkborc");
-    var tVb = vb && vb.toplam > 0 ? "kotu" : "iyi", tSb = sb && sb.toplam > 0 ? "kotu" : "iyi", zam = [gB ? null : vb, sgkVar ? sb : null, gT ? null : tb].filter(Boolean).map(function(x){ return new Date(x.zaman).getTime(); }).filter(Boolean), enEski = zam.length ? Math.min.apply(null, zam) : 0;
+    var tVb = vb && vb.toplam > 0 ? "kotu" : "iyi", tSb = sb && sb.toplam > 0 ? "kotu" : "iyi", zam = (gB || !vb) && !(sgkVar && sb) ? [gT ? null : tb] : [gB ? null : vb, sgkVar ? sb : null], enEski = 0; zam = zam.filter(Boolean).map(function(x){ return new Date(x.zaman).getTime(); }).filter(Boolean); if (zam.length) enEski = Math.min.apply(null, zam);
     var h = '<div class="a2 iki">' + yedekUyariHtml();
     var kapali = duyuruKapali(); (DUYURU || []).filter(function(d){ return kapali.indexOf(d.id) < 0; }).forEach(function(d){
       h += '<div class="kayit" style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;border-left:4px solid var(--warn);background:var(--warn-soft)"><div><b style="font-size:.85rem">Ofisten duyuru</b><div style="overflow-wrap:anywhere;margin-top:2px">' + esc(d.metin) + '</div>' + (d.bitis ? '<small class="not">Son gün: ' + esc(d.bitis.split("-").reverse().join(".")) + '</small>' : "") + '</div><button class="k" type="button" data-dy-kapat="' + esc(d.id) + '" aria-label="Duyuruyu kapat" style="min-height:34px;padding:2px 10px">✕</button></div>';
@@ -4669,8 +4668,12 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
     /* ilk satır: gün ve son yenileme (dokununca yenilenir); firma adı üst başlıkta ya da mükellef seçicide */
     var ayniGun = enEski && new Date(enEski).toDateString() === now.toDateString(), yz = !enEski ? "Henüz yenilenmedi" : ayniGun ? p2(new Date(enEski).getHours()) + ":" + p2(new Date(enEski).getMinutes()) + " yenilendi" : new Date(enEski).getDate() + " " + AYLAR_UZUN[new Date(enEski).getMonth()] + " yenilendi";
     h += '<div class="a2-gun"><span>' + now.getDate() + ' ' + AYLAR_UZUN[now.getMonth()] + ' ' + GUNLER[now.getDay()] + '</span>' + (m ? '<button type="button" data-gunc-ac="1" aria-label="Bilgileri yenile"' + (enEski && Date.now() - enEski > 7 * 864e5 ? ' class="eski"' : '') + '><span>' + yz + '</span>' + ikn("yen") + '</button>' : '') + '</div>';
-    /* dikkat şeridi yalnız okunmamış tebligat varsa görünür */
-    if (!gT && tb && tb.okunmadi > 0) h += '<button type="button" class="a2-uy" data-git="vd" data-vdsek="tebligat">' + ikn("zil") + '<span><b>' + tb.okunmadi + ' okunmamış tebligat</b><small>' + (tb.onemli > 0 ? tb.onemli + " önemli · " : "") + 'Açılmasa da süresi işler</small></span></button>';
+    /* mali özet: kâr, KDV devri, fatura gelir / gider */
+    var satirlar = "";
+    if (m && !gizliMi("ana", "kar")) satirlar += m.defterBeyan ? karSatirlari(son) : geciciKarSatir(son);
+    if (m && !gizliMi("ana", "devir")) satirlar += kdvSatirlari(son, m);
+    satirlar += faturaSatirlari(son, m);
+    if (satirlar) h += '<section class="a2-kart a2-g"><h3>Mali özet</h3><div>' + satirlar + '</div></section>';
     /* hızlı işlemler */
     var ea = m && m.earsiv !== false, bT = ofis ? r.bekleyenToplam : r.acikTalep, hd = function(git, ikon, ad, ek, sinif){ return '<button type="button" data-git="' + git + '"' + (sinif ? ' class="' + sinif + '"' : "") + '>' + ikn(ikon) + '<span>' + ad + '</span>' + (ek || "") + '</button>'; };
     var hz = (ea ? hd("yeni", "fat", "Fatura kes", "", "ana1") + hd("gecmis", "saat", "Faturalarım") : "") + (gizliMi("belge", "belgeler") ? "" : hd("belge", "bel", "Belgelerim", r.belge ? '<em class="say">' + r.belge + '</em>' : "")) + (ea || gizliMi("belge", "banka") ? "" : hd("banka", "ev", "Banka evrakı")) + (gizliMi("belge", "talepler") ? "" : hd("talep", "yaz", ofis ? "Talepler" : "Ofise yaz", bT > 0 ? '<em' + (ofis ? "" : ' class="say"') + '>' + bT + '</em>' : ""));
@@ -4680,12 +4683,6 @@ details.gsatir[open] .gs-ok{transform:rotate(-135deg);margin:11px 4px 0 0}
       (gB ? "" : !vb ? msBos("Vergi", "Sorgulanmadı", "vd") : msSat("vb", "Vergi", anaZaman(vb.zaman) + " sorgusu", vb.toplam > 0 ? anaTl(vb.toplam) : "Borç yok", tVb, (vb.toplam > 0 ? (vb.asil != null ? msKv("Vergi aslı", anaTl(vb.asil)) : "") + (vb.gz ? msKv("Gecikme zammı", anaTl(vb.gz)) : "") + (vb.adet ? msKv("Kayıt", vb.adet) : "") : "") + '<div class="ms-dug">' + msGit("vd", "borc", "Borç ayrıntısı") + '</div>')) +
       (!sgkVar ? "" : !sb ? msBos("SGK", "Sorgulanmadı", "sgk") : msSat("sb", "SGK", anaZaman(sb.zaman) + " sorgusu", sb.toplam > 0 ? anaTl(sb.toplam) : "Borç yok", tSb, '<div class="ms-dug">' + msGit("sgk", "", "SGK borcu ekranını aç") + '</div>')) +
       '</div></section>';
-    /* mali özet: kâr, KDV devri, fatura gelir / gider */
-    var satirlar = "";
-    if (m && !gizliMi("ana", "kar")) satirlar += m.defterBeyan ? karSatirlari(son) : geciciKarSatir(son);
-    if (m && !gizliMi("ana", "devir")) satirlar += kdvSatirlari(son, m);
-    satirlar += faturaSatirlari(son, m);
-    if (satirlar) h += '<section class="a2-kart a2-g"><h3>Mali özet</h3><div>' + satirlar + '</div></section>';
     if (KIRA && !gizliMi("ana", "kira")) h += kiraKartHtml(son); /* Kira: Yaklaşan tarihlerin üstünde */
     /* yaklaşan tarihler: ilk 3 görünür, gerisi açılır */
     var tl = yaklasanTarihler(), tsat = function(x){ var g = x.kalan === 0 ? "Bugün" : x.kalan === 1 ? "Yarın" : x.kalan + " gün"; return '<div class="a2-tar' + (x.kalan <= 3 ? " yakin" : x.kalan <= 7 ? " orta" : "") + '"><div style="min-width:0"><b>' + esc(x.ad) + '</b><small>' + x.d.getDate() + ' ' + AYLAR[x.d.getMonth()] + ' ' + GUNLER[x.d.getDay()] + (x.donem ? ' · ' + x.donem : '') + '</small></div><span class="gun">' + g + '</span></div>'; };
